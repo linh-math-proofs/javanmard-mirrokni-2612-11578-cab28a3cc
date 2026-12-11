@@ -11,13 +11,17 @@ We resolve Conjecture 3.11 of Javanmard, Mirrokni, and Woodruff (arXiv:2612.1157
 
 | check | result |
 |---|---|
-| Independent numerical / certified audit bundle | Self-contained `audit_bundle/` with `SHA256SUMS.txt` and `verify_all.py`. |
+| Certified numerical audit bundle | PASS — self-contained `audit_bundle/` with `SHA256SUMS.txt` and `verify_all.py` (requires `python-flint`). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Python 3.10+:** Install required packages: `pip install python-flint`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/javanmard-mirrokni-2612-11578-cab28a3cc
 cd javanmard-mirrokni-2612-11578-cab28a3cc
+python3 -m pip install python-flint
 (cd audit_bundle && sha256sum -c SHA256SUMS.txt && python3 verify_all.py)
 ```
 

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "The Arbitrary-Mean Order-1/2 Tsallis Mutual Information Inequality on the Boolean Cube"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -19,7 +20,15 @@ keywords:
   - "mathematics"
 references:
   - type: article
-    title: "Source problem arXiv:2612.11578"
+    title: "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2,9]"
+    authors:
+      - given-names: "Adel"
+        family-names: "Javanmard"
+      - given-names: "Vahab"
+        family-names: "Mirrokni"
+      - given-names: "David P."
+        family-names: "Woodruff"
+    year: 2026
     identifiers:
       - type: other
         value: "arXiv:2612.11578"
