@@ -1234,7 +1234,7 @@ def verify_cell_rigorous(cell):
 def certify_upper(json_path: str | None = None):
     ctx.prec = 64
     if json_path is None:
-        json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "upper_decks.json")
+        json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "upper_11_cells.json")
 
     t_start = time.time()
     with open(json_path) as f:
@@ -1292,7 +1292,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--json",
-        default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "upper_decks.json"),
+        default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "upper_11_cells.json"),
     )
     args = parser.parse_args()
     certify_upper(args.json)

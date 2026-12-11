@@ -1,0 +1,80 @@
+# Clean-room receipt: verify_all.py --check-sha256
+# Command: sha256sum -c SHA256SUMS.txt && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 verify_all.py --check-sha256
+
+HOW_TO_VERIFY.md: OK
+REVIEW_GUIDE.md: OK
+cert_lower.py: OK
+cert_upper.py: OK
+certs/midband_elem_19.json: OK
+certs/upper_11_cells.json: OK
+verify_all.py: OK
+verify_obstructions.py: OK
+
+================================================================================
+STANDALONE ZERO-TRUST ELEMENTARY VERIFIER FOR CONJECTURE 3.11 (arXiv:2612.11578v1)
+================================================================================
+
+=== SHA-256 Manifest Verification (SHA256SUMS.txt) ===
+  [PASS] SHA-256 manifest verified: 8/8 files OK
+
+=== PART 0: AST Self-Audit (Zero Complex Quadrature / Zero Special Functions) ===
+  [PASS] AST audit across 3 files (3327 LOC): stdlib + flint.arb/arb_poly ONLY, sqrt/ln ONLY
+
+=== PART A: Global [0, 1]^2 flint.arb Certification of Elementary Envelope B_elem(c) ===
+  [PASS] Part A: Elementary B_elem(c) (`sqrt` & `ln` ONLY!) certified on ALL [0, 1]^2
+                 (small-b + corner + diag=58 + 2d=1670 arb leaves) + B_elem^2<=c(1-c) + kink (1-m/5) in 0.24s
+
+=== PART B: Exact Rational Regime Stitching Around Anchor rho_0 = 493/1000 ===
+  [PASS] 11-cell, 2-deck upper r-cover: [599/500, 547/400] => rho in [0.49295245, 0.90033187]
+  [PASS] Exact right overlap with Theorem 3.10 [9/10, 1]: (r_min^2-1)^2 = 11837657601/62500000000 < 19/100
+  [PASS] Exact left overlap past rho_0 = 493/1000:        (r_max^2-1)^2 = 19379145681/25600000000 > 1 - (493/1000)^2 (rho_min < 0.49295245)
+  [PASS] Pure rectangular lower-half split on (0, 493/1000]: c in (0, 23/500] | [23/500, 1/4] (split at rho=1/8) | [1/4, 1/2)
+
+=== PART C: Upper-Half Asymmetric Profile Induction [0.49295, 0.90033] (11 cells, 2 decks, b4 & b6 ONLY) ===
+=== RIGOROUS python-flint (arb, prec=64) VERIFICATION ===
+Input: upper_11_cells.json (11 cells)
+
+[PASS] A-0  (b4, b=0.000) r=[1.1980,1.2500] rho=[0.82680,0.90033] (5.05s) | S1:OK(5050L) S2:OK(+0.065) S3:OK(2667L,+3.12e-05) S4:OK(779P,+5.65e-05) S5:+0.1461 S6:True S7:OK(+3.02e-08)
+[PASS] A-1  (b4, b=0.000) r=[1.2500,1.2880] rho=[0.75219,0.82680] (6.41s) | S1:OK(6102L) S2:OK(+0.564) S3:OK(3438L,+1.46e-06) S4:OK(280P,+2.08e-05) S5:+0.0874 S6:True S7:OK(+1.40e-09)
+[PASS] A-2  (b4, b=0.000) r=[1.2880,1.3100] rho=[0.69800,0.75219] (5.14s) | S1:OK(4578L) S2:OK(+0.530) S3:OK(4051L,+2.30e-06) S4:OK(138P,+5.53e-05) S5:+0.0495 S6:True S7:OK(+9.19e-10)
+[PASS] C-0  (b6, b=0.015) r=[1.3100,1.3220] rho=[0.66405,0.69800] (3.96s) | S1:OK(3522L) S2:OK(+0.197) S3:OK(1904L,+5.90e-06) S4:OK(3523P,+1.15e-06) S5:+0.0630 S6:True S7:OK(+1.07e-08)
+[PASS] C-1  (b6, b=0.015) r=[1.3220,1.3340] rho=[0.62633,0.66405] (5.15s) | S1:OK(4741L) S2:OK(+0.064) S3:OK(2668L,+9.32e-07) S4:OK(3345P,+1.00e-05) S5:+0.0443 S6:True S7:OK(+2.14e-08)
+[PASS] C-2  (b6, b=0.015) r=[1.3340,1.3485] rho=[0.57457,0.62633] (13.00s) | S1:OK(10586L) S2:OK(+0.648) S3:OK(8950L,+5.42e-07) S4:OK(4249P,+1.44e-06) S5:+0.0230 S6:True S7:OK(+3.36e-08)
+[PASS] C-3  (b6, b=0.015) r=[1.3485,1.3570] rho=[0.54034,0.57457] (9.26s) | S1:OK(6287L) S2:OK(+0.641) S3:OK(9471L,+1.20e-07) S4:OK(2713P,+6.50e-06) S5:+0.0171 S6:True S7:OK(+1.41e-08)
+[PASS] C-4  (b6, b=0.015) r=[1.3570,1.3614] rho=[0.52124,0.54034] (6.85s) | S1:OK(4463L) S2:OK(+0.612) S3:OK(6125L,+1.07e-06) S4:OK(1563P,+2.25e-06) S5:+0.0111 S6:True S7:OK(+2.28e-08)
+[PASS] C-5  (b6, b=0.015) r=[1.3614,1.3650] rho=[0.50482,0.52124] (8.56s) | S1:OK(4191L) S2:OK(+0.607) S3:OK(15259L,+1.22e-07) S4:OK(1343P,+2.67e-06) S5:+0.0097 S6:True S7:OK(+1.83e-08)
+[PASS] C-6  (b6, b=0.015) r=[1.3650,1.3665] rho=[0.49775,0.50482] (6.16s) | S1:OK(3800L) S2:OK(+0.636) S3:OK(8049L,+1.57e-07) S4:OK(603P,+1.03e-04) S5:+0.0097 S6:True S7:OK(+8.85e-07)
+[PASS] C-7  (b6, b=0.015) r=[1.3665,1.3675] rho=[0.49295,0.49775] (6.13s) | S1:OK(3655L) S2:OK(+0.634) S3:OK(8397L,+1.78e-07) S4:OK(416P,+6.88e-05) S5:+0.0095 S6:True S7:OK(+4.71e-07)
+
+================ GLOBAL CERTIFICATION SUMMARY ================
+Cells PASSED (rigorous arb): 11/11
+Exact rational r-interval:   [599/500, 547/400] (contiguous=True)
+Meets rho >= 9/10 (exact Q): True  ((r_min^2-1)^2 = 11837657601/62500000000 <= 19/100)
+Certified rho_hi (arb):      [0.900331871247486162 +/- 5.85e-19]
+Certified rho_min (arb):     [0.49295245393033343 +/- 3.11e-18]  (rigorous upper bound: 0.49295245)
+Total runtime:               75.66s
+VERDICT: 100% RIGOROUSLY CERTIFIED (ZERO FLOAT-GRID GAPS)!
+
+=== PART D: Lower-Half Central Bias (0, 1/2] x [1/4, 1/2) (3 polys, algebraic Psi_{s1}'' >= 0, 7 rho-cells) ===
+  [PASS] Stage D1: 3 Rademacher majorant polynomials certified on [0, inf)
+  [PASS] Stage D2: Global nonnegativity Psi_{s1}(z; m) >= 0 certified via pure convexity (353 1D leaves, ZERO integrals!) in 0.0080s
+  [PASS] Stage D3: Analytic bottom strip rho in (0, 1/20], m in [0, 1/2] certified with B_elem
+  [PASS] Stage D4: All 7 contiguous rho-cells on [1/20, 1/2] x [0, 1/2] certified (1179 arb leaves) in 0.11s (Part D total 0.12s)
+
+=== PART E: Lower-Half Large Imbalance (0, 493/1000] x (0, 1/4] (c_A=23/500, closed-form C_4(m), 19 F_alg 2D boxes) ===
+  [PASS] Stage E1 (Band A): Direct Borell q=1/2 RHC certified on ALL (0, 1/2] x (0, 23/500] (3925 1D leaves)
+  [PASS] Stage E2 (Bottom Strip): ALL (0, 1/8] x [23/500, 1/4] certified via SINGLE closed-form C_4(m) (52611+79 leaves, ZERO integrals!) in 5.76s
+  [PASS] Stage E3 (Midband [1/8, 493/1000] x [23/500, 1/4]): F_alg'<sqrt(phi') (924 1D leaves) + Exact tiling (42 atomic cells) + ALL 19 ZERO-SPLIT 2D boxes (2 infeas, 17 energy, 100 mu-subs: 92 gamma_o=1 + 8 gamma_o>1) certified in 7.91s (Part E total 13.69s)
+
+=== PART F: Independent Direct Boolean Hypercube Sanity Checks (flint.arb) ===
+  [PASS] Part F: All M(4)=168 monotone functions x 8 rhos (1344 checks) + n=5 PASSED (min gap = 6.927986e-05) in 0.04s
+
+================================================================================
+ALL PARTS 0 & A-F PASSED 100% RIGOROUSLY IN 89.85s (EXIT CODE 0)!
+Elementary (sqrt/ln-only) Proof of Conjecture 3.11 (arXiv:2612.11578v1) FULLY VERIFIED.
+================================================================================
+real 90.07
+user 89.83
+sys 0.16
+
+EXIT_CODE=0

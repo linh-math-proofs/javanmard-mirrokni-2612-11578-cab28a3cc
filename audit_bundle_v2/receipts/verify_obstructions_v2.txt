@@ -1,0 +1,37 @@
+# Clean-room receipt: verify_obstructions.py
+# Command: sha256sum -c SHA256SUMS.txt && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 verify_obstructions.py
+
+HOW_TO_VERIFY.md: OK
+REVIEW_GUIDE.md: OK
+cert_lower.py: OK
+cert_upper.py: OK
+certs/midband_elem_19.json: OK
+certs/upper_11_cells.json: OK
+verify_all.py: OK
+verify_obstructions.py: OK
+
+================================================================================
+COMPANION ZERO-TRUST flint.arb VERIFIER FOR 5 MATHEMATICAL OBSTRUCTION REMARKS
+================================================================================
+
+  [PASS Obstruction 1] Biased reversible Markov channel (q=1/10, rho=1/10) exceeds uniform dictator bound:
+                       ratio = 1.565872 > 1
+  [PASS Obstruction 2] Finite geodesic length int_-1^1 sqrt(phi'(t)) dt = int_0^1 sqrt(|s1''(p)|) dp:
+                       in [3.508509, 3.509189] < 3.51 < inf
+  [PASS Obstruction 3] Pointwise balanced lift at c=1/4 forces E[u0] >= 1/3:
+                       finite boundary slope s1'(1/3) = 0.253653 < 13/50 (vs s1'(0^+) = +inf)
+  [PASS Obstruction 4a] Boolean AND_3 at c=1/8 exceeds Gaussian isoperimetric profile:
+                        W_1(AND_3) = 0.046875 > I(1/8)^2 = 0.042376
+  [PASS Obstruction 4b] Sturm-Liouville ODE limit B_sharp(x)=lam_* I(x/lam_*) (lam_* in [1.312, 1.313])
+                        violates discrete 2-point at (27/250, 1/2): gap = -6.375797e-04 < 0
+  [PASS Obstruction 5]  3-point 1D marginal law at (rho=493/1000, c=89/1000) satisfies crossing +
+                        variance + all 1D RHC/FHC yet 1D energy/K_flow = 0.984853 < 1
+
+================================================================================
+ALL 5 OBSTRUCTION WITNESSES VERIFIED RIGOROUSLY IN 0.01s (EXIT CODE 0)!
+================================================================================
+real 0.21
+user 0.10
+sys 0.04
+
+EXIT_CODE=0
