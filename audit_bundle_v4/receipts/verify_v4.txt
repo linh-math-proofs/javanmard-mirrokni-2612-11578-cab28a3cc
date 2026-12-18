@@ -1,0 +1,113 @@
+========================================================================================
+STANDALONE ZERO-TRUST SELF-CONTAINED VERIFIER FOR `versions/v4.md` (1 BAND, 1 SHEET, 1 ZONE, 0 BOXES)
+========================================================================================
+
+=== PART 0: Runtime Python AST Self-Audit (Stdlib + flint.arb/arb_poly ONLY, sqrt/ln ONLY) ===
+  [PASS] AST audit across 5 verifier files (6959 LOC): stdlib + flint.arb/arb_poly ONLY, sqrt/ln ONLY (0 external solver/CAS dependencies)
+
+  [PASS] Strict Pure-sqrt AST Self-Audit on w3_r1_cert_high_rho_sqrt.py (1896 LOC: ZERO log/exp)
+
+=== PART 0b: 128-bit Finite-Difference Derivative & Hessian Self-Audits ===
+  [PASS] Part 0b (128-bit FD Audit): B_elem_left_derivs, b_derivs_arb, AD1 & AD2 verified to <= 1e-10
+  [PASS] Part 0b (AD2 128-bit FD Self-Audit across all 5 AD2 maps + chart consistency): matched < 1e-8 (0.005s)
+
+=== PART A: Global [0, 1]^2 flint.arb Certification of Elementary Envelope B_elem(c) ===
+  [PASS] Part A: B_elem(c) certified globally on [0, 1]^2 in 410 2-point leaves (small-b=16, near-diag=73, interior=321; vs 1,728 in v3) + B_elem^2<=c(1-c) + kink in 0.065s
+
+=== PART B: Exact Rational Stitching (1-Band High-rho + 1-Sheet Upper + 1-Zone Midband) & Cone Identities ===
+  [PASS] 1-band universal pure-sqrt high-rho cover H_univ on d in (0, 1/20] => |rho| in [9/10, 1)
+  [PASS] 1-sheet upper r-cover [599/500, 5481/4000] => rho in [0.47942096, 0.90033187]
+  [PASS] Exact right/left overlaps: (r_min^2-1)^2 = 11837657601/62500000000 < 19/100; (r_max^2-1)^2 = 197159818732321/256000000000000 > 481/625
+  [PASS] 0-box, 1-zone lower-half cover on (0, 12/25] x (0, 1/2]: Band A | Bottom | Pure-1D (A+ & 16-int/500 Zone B) | Central
+  [PASS] Exact C_{s_1}^+ cone identities (Tsallis q=9/2, Arimoto q=1/2, Renyi q_R=(sqrt(22)-2)/4, H_JS Padé) & Maj_3/AND_2 counterexamples
+
+=== PART H: Self-Contained Pure-sqrt 1-Band Universal [9/10, 1) Certification (H_univ) ===
+=== PART 1: Check 0 (Kernel Concavity & 128-bit FD / QTM3 Identity Self-Audits) ===
+  [PASS] 128-bit FD & exact identity self-audits (Jet4 G/psi/phi1/w0/K_ode + ALL QTM3 Case 1,2,3 bulk/polar + QTM3 grad/Hess)
+  [PASS] Check 0 (288 ivs, 0.04s): G'' < 0 on (0,1) (w0 >= 0.59657, 1-t^2*w0 >= 0.95124, -G'' >= 0.91818), phi1_[0,1/16] <= 5.54302, phi1_[0,1/8] <= 5.54302
+
+=== PART 2: Pure-sqrt Profile S_sqrt(c), Curvature K_sup, & Profile-to-Deficit ===
+  [PASS] Algebraic collar constants: rho_iso = [1.0081551935651 +/- 3.44e-14], kappa0 = [6.7271370053599 +/- 1.01e-14]
+  [PASS] Concavity & K_sup < 7925/10000 (220 centered leaves): K in [0.731534, 0.792383], K_eff <= 0.79786736
+  [PASS] Profile-to-Deficit at d=1/20 (17 leaves, 0.02s): H_def'' >= +0.002444 > 0 on [1/256, 1/2] (analytic on (0, 1/256))
+
+=== PART 3: Check 1 (Small-x & Linear Half-Collar on 1 Universal Band H_univ) ===
+  [PASS] Universal Band H_univ d in (0, 1/20] (mu0=161/200, Lam0=203/250, p2=(237/1000,23/100)):
+         alpha(s) in [0.67803, 0.80756] subset (1/2, 1), C1 margin >= +0.002112 (64 s-ivs, 0.00s)
+
+=== PART 4: Check 3 (All 15 Strict M(3) Monotone Orbits on d in (0, 1/20]) ===
+  [PASS] All 15 strict M(3) orbits certified on d in (0, 81/1600] supset (0, 1/20] (32 u-slices, 0.05s): min margin = +0.028239
+
+=== PART 5: Check 4 (Continuous 2D Bulk Inequality on 1 Universal Band H_univ) ===
+  [PASS] 1-BAND UNIVERSAL CHECK 4 CERTIFIED (3.45s): 3757 leaves (3661 splits, hint_hits=3104, segs=[2095, 1511, 151]), min_leaf_abs = +4.224e-12, exact dyadic area = 3/3
+
+=== PART 6: Check 2 (Unified 1-Band QTM3 3-Box Cover on ALL of d in (0, 784/15625] supset (0, 1/20]) ===
+    [PASS] Case1A (d>=1/8)           :   570 leaves ( 1.90s), min_Z=8.413e-02, min_E=4.776e-05
+    [PASS] Case1B (u>=1/8,d<=1/8)    :   437 leaves ( 1.38s), min_Z=8.443e-02, min_E=2.235e-05
+    [PASS] Case1C-i (u<=d<=1/8)      :    28 leaves ( 0.09s), min_Z=1.496e-01, min_E=3.506e-02
+    [PASS] Case1C-ii (d<=u<=1/8)     :    28 leaves ( 0.09s), min_Z=1.568e-01, min_E=4.344e-02
+    [PASS] Case2A (d>=1/8)           :   639 leaves ( 1.55s), min_Z=1.103e-01, min_E=3.850e-05
+    [PASS] Case2B (u>=1/8,d<=1/8)    :   560 leaves ( 1.37s), min_Z=1.114e-01, min_E=4.176e-05
+    [PASS] Case2C-i (u<=d<=1/8)      :    26 leaves ( 0.06s), min_Z=4.049e-01, min_E=5.689e-03
+    [PASS] Case2C-ii (d<=u<=1/8)     :    28 leaves ( 0.07s), min_Z=4.087e-01, min_E=1.535e-02
+    [PASS] Case3A (d>=1/16)          :  2812 leaves ( 3.61s), min_Z=8.273e-01, min_E=4.277e-06
+    [PASS] Case3A2 (u<=1/32,d in 1/32..1/16):  1673 leaves ( 2.10s), min_Z=3.506e+01, min_E=1.498e-06
+    [PASS] Case3B-i (l,u>=1/32,d<=1/16):  2589 leaves ( 3.25s), min_Z=8.668e-01, min_E=5.761e-05
+    [PASS] Case3B-ii (l<=1/32,d in 1/32..1/16):   891 leaves ( 1.12s), min_Z=1.906e+00, min_E=2.041e-04
+    [PASS] Case3B-iii (l,d<=1/32,u>=1/32):    60 leaves ( 0.05s), min_Z=1.657e+00, min_E=3.303e-03
+    [PASS] Case3C-i (u<=d<=1/32,l>=1/32):   876 leaves ( 1.19s), min_Z=1.588e+00, min_E=6.857e-03
+    [PASS] Case3C-i (u<=d<=1/32,l<=1/32):    10 leaves ( 0.01s), min_Z=1.590e+00, min_E=9.535e-05
+    [PASS] Case3C-ii (d<=u<=1/32,l>=1/32):   741 leaves ( 0.98s), min_Z=1.589e+00, min_E=7.955e-03
+    [PASS] Case3C-ii (d<=u<=1/32,l<=1/32):     8 leaves ( 0.01s), min_Z=1.590e+00, min_E=3.852e-04
+  [PASS] 1-BAND UNIVERSAL CHECK 2 CERTIFIED (18.84s): 11976 total leaves [Case1=1063, Case2=1253, Case3=9660], exact 3-box volume conservation = 3/3
+
+  [PASS] Part H ([9/10, 1) pure-sqrt 1-band H_univ, 15733 Check2+4 leaves) certified in 22.40s
+
+=== PART C: 1-Sheet Upper-Half Bivariate Induction `S-0480-fast` [0.47942, 0.90033] (1 Sheet, 48 Coeffs) ===
+=== PART 0: AST Self-Audit PASS (1898 LOC, stdlib + flint.arb/arb_poly ONLY, sqrt/ln ONLY) ===
+=== RIGOROUS python-flint (arb, prec=64) FAST QTM3 BIVARIATE SHEET VERIFICATION ===
+Input: w2_r2_upper_1sheet_0480.json (1 sheet(s))
+
+[PASS] S-0480-fast (b6, deg_r=1, deg_m=24, den=1000000) r=[599/500, 5481/4000] rho=[0.479421, 0.900332] (27.66s)
+  S1: OK (6670L, 16.09s, minE=+3.03e-07)
+  S2: OK (12L, 0.001s, minP=+0.1810)
+  S3: OK (60619L, 8.99s, minS3=+6.89e-08, min1mkC=+0.132)
+  S4: OK (207 orb, 23760P, 2.57s, minGap=+1.62e-07)
+  S5: OK (3L, 0.000s, minS5=+0.00173, minMu=0.21389)
+  S6: OK (d=[51/1024, 1067/4096])
+  S7: OK (204L, 0.01s, minS7=+5.35e-06)
+
+================ GLOBAL CERTIFICATION SUMMARY ================
+Sheets PASSED (rigorous arb): 1/1
+Exact rational r-interval:    [599/500, 5481/4000] (contiguous=True)
+Meets rho > 9/10 (exact Q):   True  ((r_min^2-1)^2 = 11837657601/62500000000 < 19/100)
+Meets rho < 12/25 (exact Q): True  ((r_max^2-1)^2 = 197159818732321/256000000000000 > 481/625)
+Certified rho_hi (arb):       [0.900331871247486162 +/- 5.85e-19]
+Certified rho_min (arb):      [0.479420961240610645 +/- 9.00e-19]  (rigorous upper bound: 0.47942096)
+Total runtime:                27.69s
+VERDICT: 100% RIGOROUSLY CERTIFIED (ZERO FLOAT-GRID GAPS)!
+
+=== PART D: Zero-Cell Central Bias (0, 1/2] x [7/40, 1/2] (0-Leaf SOS, Lemma 4.3, phi_rho & D5 Conv) ===
+  [PASS] Stage D1 (0 arb leaves): 1 single Rademacher SOS majorant P(z) >= max(|z|, 1/3) over QQ
+  [PASS] Stage D2 (Lemma 4.3 Case 3, 0 arb leaves): 25/25 positive deg-24 Bernstein coeffs (min=+0.000904) (0.006s)
+  [PASS] Stage D3a (0 arb leaves, vs 392 in v3): Global phi_rho(xi) certified on [0, 1/2] x [0, 1] via 90/90 positive bidegree-(9, 8) rational Bernstein coeffs (min = +8.8500) in 0.003s
+  [PASS] Stage D3b (Analytic Strip): rho in (0, 1/20], m in [0, 1/2] certified
+  [PASS] Stage D4 (ZERO-CELL): [1/20, 1/2] x [0, 1/2] x [0, 1] certified in 160 leaves (mono=28 + {'Belem': 20, 'Rad_all': 0, 'nd0_all': 0, 'split_jensen': 92, 'split_box': 19, 'nd': 1}; vs 3,326 in v3) in 0.028s
+  [PASS] Stage D5 (c_1=7/40 (m_1=13/20)): 0 arb convexity leaves (3 exact int-Bernstein boxes, vs 190 in v3) + 4 1D AD1 energy leaves (vs 64 in v3) in 0.069s
+
+=== PART E: ZERO-BOX Large Imbalance (0, 12/25] x (0, 7/40] (0-Leaf Band A, E2 Conv & F*_4, 1-Zone Midband) ===
+  [PASS] Stage E1 (Band A (0, 1/2] x (0, 23/500], 0 arb leaves): exact 6-term deg-7 P_bA(u) > 0 (0.000s)
+  [PASS] Stage E2 (rho_bot=7/25): 0 arb convexity leaves (1+8=9 exact int-Bernstein boxes, vs 885 in v3) + 20 1D AD1 energy leaves (vs 245 in v3) in 0.474s
+  [PASS] Stage E3.0 (0 arb leaves): Exact R_4 SOS + 0-leaf 4-term F*_4 (147/1000, -2/5, 7/1000): 45/45 positive deg-44 Bernstein coeffs on [0, 293/1000] (min=+0.000716) (0.032s)
+  [PASS] Stage E3.1 (Zone A+ [7/25, 12/25] x [23/500, 67/1000], 0 params): certified in 20 2D leaves (exact area) (0.006s)
+  [PASS] Stage E3.2 (SINGLE Zone B [67/1000, 7/40], 16 ints / 500, gam=111/100): C2>0 & C14>0 (0L exact disc.), Phi>0 (2177 2D L), R>0 (603 2D L) (exact areas) in 1.277s
+  [PASS] Entire Midband [7/25, 12/25] x [23/500, 7/40] certified PURE-1D (0-leaf F*_4 [0L], 0-param Zone A+ [20L], 1 SINGLE Zone B [2177+603L, 16 ints/500]; total 2800 2D leaves) in 1.315s
+
+
+=== PART F: Direct Boolean, Bounded [0, 1]-Valued & C_{s_1}^+ Cone Sanity Checks (flint.arb) ===
+  [PASS] Part F: M(4)=168 x 9 rhos (1512 checks, min gap = 6.927986e-05) + n=5 + bounded [0,1]-valued + 360 C_{s_1}^+ named-entropy checks PASSED in 0.05s
+
+========================================================================================
+ALL PARTS 0, A, B, H, C, D, E, F OF `versions/v4.md` PASSED 100% RIGOROUSLY IN 52.33s (EXIT CODE 0)!
+100% Self-Contained (0 External 2026 Imports), 1 Band + 1 Sheet + 1 Zone + 0 2D Boxes, C_{s_1}^+ Cone VERIFIED.
+========================================================================================

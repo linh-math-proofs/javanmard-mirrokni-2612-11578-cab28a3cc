@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.86in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,mathtools,microtype}
@@ -7,85 +7,93 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Overview: Order-1/2 Tsallis Mutual Information on the Boolean Cube},
+  pdftitle={Overview: Arbitrary-Mean Tsallis, Symmetric Phi-Entropy, and Courtade-Kumar Stability},
   pdfauthor={Linh V. H. Le}
 }
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{1.5pt}
+\abovedisplayskip=3pt
+\belowdisplayskip=3pt
 
 \newcommand{\E}{\mathbb{E}}
+\newcommand{\calC}{\mathcal{C}}
 
 \begin{document}
 
-{\large\textbf{The Arbitrary-Mean Order-$1/2$ Tsallis Mutual Information Inequality}}\\[2pt]
+{\large\textbf{Arbitrary-Mean Order-$1/2$ Tsallis and Symmetric $\Phi$-Entropy Stability}}\\[1pt]
 Linh V. H. Le \hfill \textit{Overview (Conjecture~3.11 of arXiv:2612.11578v1)}
+\vspace{3pt}\hrule\vspace{4pt}
 
-\textbf{Sharpest claim.} For every dimension $n \ge 1$, noise parameter $\rho \in [-1,1]$ with flip rate $d = (1-|\rho|)/2$, and Boolean $g \colon \{-1,1\}^n \to \{0,1\}$ of arbitrary mean $c = \E[g] \in [0,1]$,
+\textbf{Sharpest claim.} For every $n \ge 0$, $\rho \in [-1, 1]$ ($d = (1-|\rho|)/2$), bounded $g \colon \{-1,1\}^n \to [0,1]$, and symmetric $H \in \calC_{s_1}^+$ (continuous, $H(1-p)=H(p)$, $H(0)=0$, strictly increasing and convex in $s_1(p) = \sqrt{p}+\sqrt{1-p}-1$, \emph{not necessarily concave}),
 \[
-  s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] \;\le\; s_1(1/2) - s_1(d),
-  \qquad s_1(p) = \sqrt{p} + \sqrt{1-p} - 1,
+  H\bigl(\E[g]\bigr) - \E\bigl[H(T_\rho g)\bigr] \;\le\; H(1/2) - H(d),
 \]
-with strict inequality on $0 < |\rho| < 1$ unless $g$ is a dictator or anti-dictator (trivial at $\rho = 0$; balanced extremizers at $|\rho| = 1$). Relative convexity of binary entropy $h_2$ over $s_1$ recovers the full unbalanced Courtade--Kumar bound $I(g(X); Y) \le 1 - h_2(d)$ (first proved in 2026) via an alternative direct order-$1/2$ Tsallis argument.
+strictly on $0 < |\rho| < 1$ unless $n \ge 1$ and $g$ is a dictator or anti-dictator. This settles Conjecture~3.11 of Javanmard--Mirrokni--Woodruff (\texttt{arXiv:2612.11578v1}), reproves their balanced $q = 1/2$ and high-$\rho$ theorems from first principles, classifies five families---Tsallis $q \in [1/2, 9/2]$ (Courtade--Kumar at $q=1$), sharp Arimoto $[1/2, \infty]$, R\'enyi $[(\sqrt{22}-2)/4, \infty]$ (including non-concave $q > 2$ and min-entropy), Jensen--Shannon, and Vincze--Le Cam---refines Hellinger stability quantitatively, and transfers to $(\mathbb{R}^n, \gamma_n, U_\rho)$ with strict non-attainment when $H \circ s_1^{-1}$ is strictly convex.
 
-\textbf{What blocked prior work.} Javanmard, Mirrokni, and Woodruff (\texttt{arXiv:2612.11578v1}) proved the balanced case across all $\rho$ and arbitrary means on $|\rho| \ge 9/10$. Below $9/10$, unshifted ($\beta = 0$) $b_4$-induction with their kernel stalls near $\rho \approx 0.621$ as its pair surrogate vanishes at $p \to 1^-$ (while general unshifted 1D asymmetric induction hits an ODE wall near $\rho \approx 0.425$); low-correlation continuation faces five structural walls: biased reversible semigroups violate the bound, finite Riemannian length breaks Bellman ODEs, balanced lifts destroy the boundary cusp, subcubes exceed the Gaussian isoperimetric curve, and one-dimensional marginals miss antipodal parity energy.
+\textbf{What blocked prior work.} On $|\rho| \ge 9/10$, holding $\alpha$ constant forced nineteen bands in~\texttt{arXiv:\allowbreak 2612.11578v1} (a single constant-$\alpha$ band fails at $d \ge 0.0063$; affine $\alpha(s)$ with slope $> 0.072$ breaks $s$-concavity). Below $9/10$, unshifted $b_4$-induction stalls near $0.621$, pure 1D continuation fails above $0.484$, biased reversible channels violate the bound, and finite metric length breaks Bellman ODEs.
 
+\vspace{-5pt}
 \begin{center}
-\begin{tikzpicture}[x=13.2cm,y=5.0cm,>=stealth]
-  % Regions on [0, 1] x [0, 0.5]
-  \fill[black!13] (0.90,0) rectangle (1.00,0.50);
-  \fill[blue!10] (0.493,0) rectangle (0.90,0.50);
-  \fill[green!12] (0,0.25) rectangle (0.493,0.50);
-  \fill[yellow!22] (0,0.046) rectangle (0.125,0.25);
-  \fill[red!10] (0.125,0.046) rectangle (0.493,0.25);
-  \fill[orange!18] (0,0) rectangle (0.493,0.046);
+\begin{tikzpicture}[x=12.8cm,y=3.15cm,>=stealth]
+  \fill[violet!12] (0.85,0) rectangle (1.00,1.00);
+  \fill[blue!10] (0.54,0) rectangle (0.85,1.00);
+  \fill[green!12] (0,0.50) rectangle (0.54,1.00);
+  \fill[yellow!22] (0,0.14) rectangle (0.27,0.50);
+  \fill[red!11] (0.27,0.27) rectangle (0.54,0.50);
+  \fill[red!22] (0.27,0.14) rectangle (0.54,0.27);
+  \fill[orange!18] (0,0) rectangle (0.54,0.14);
 
-  % Outer frame and pure rectangular grid
-  \draw[thick] (0,0) rectangle (1.00,0.50);
-  \draw[thick] (0.90,0) -- (0.90,0.50);
-  \draw[thick,blue!75!black] (0.493,0) -- (0.493,0.50);
-  \draw[thick] (0,0.25) -- (0.493,0.25);
-  \draw[thick] (0,0.046) -- (0.493,0.046);
-  \draw[thick] (0.125,0.046) -- (0.125,0.25);
+  \draw[thick] (0,0) rectangle (1.00,1.00);
+  \draw[thick] (0.85,0) -- (0.85,1.00);
+  \draw[very thick,blue!75!black] (0.54,0) -- (0.54,1.00);
+  \draw[thick] (0,0.50) -- (0.54,0.50);
+  \draw[thick] (0,0.14) -- (0.54,0.14);
+  \draw[thick] (0.27,0.14) -- (0.27,0.50);
+  \draw[dashed,red!65!black] (0.27,0.27) -- (0.54,0.27);
+  \draw[dotted,green!45!black] (0,0.70) -- (0.54,0.70);
 
-  % Deck split dashed guide inside upper half
-  \draw[dashed,blue!55!black] (0.698,0) -- (0.698,0.50);
+  \draw[<->,blue!75!black,thick] (0.01,1.06) -- (0.53,1.06);
+  \node[above,font=\scriptsize,blue!75!black] at (0.27,1.06) {OU continuation (direct Band~A, Zone~A+)};
+  \draw[<->,violet!70!black,thick] (0.55,1.06) -- (0.99,1.06);
+  \node[above,font=\scriptsize,violet!70!black] at (0.77,1.06) {Direct coordinate induction};
 
-  % Labels
-  \node[align=center,font=\footnotesize] at (0.95,0.25) {\rotatebox{90}{\textbf{Thm.~3.10}}};
-  \node[align=center,font=\scriptsize] at (0.5955,0.25) {\textbf{Upper Deck~2}\\$8$ shifted $b_6$\\$\beta = \tfrac{3}{200}$};
-  \node[align=center,font=\scriptsize] at (0.799,0.25) {\textbf{Upper Deck~1}\\$3$ unshifted\\$b_4$ cells};
-  \node[align=center,font=\footnotesize] at (0.2465,0.375) {\textbf{Central Bias} ($7$ $\rho$-cells + strip)\\Zero-integral $\partial_z^2\Psi_{s_1} \ge 0$\\+ supermodular decoupling + $3$ polys};
-  \node[align=center,font=\scriptsize] at (0.0625,0.148) {\textbf{Bottom}\\single\\$C_4(m)$};
-  \node[align=center,font=\scriptsize] at (0.309,0.148) {\textbf{Midband} ($19$ mean-only boxes)\\Algebraic $F_{\mathrm{alg}}$ + Harris--FKG cap\\+ $2$D antipodal pair LP duals};
-  \node[align=center,font=\scriptsize] at (0.2465,0.023) {\textbf{Band A:} Direct Borell $q{=}1/2$ RHC};
+  \node[align=center,font=\scriptsize] at (0.925,0.50) {\textbf{High-$\rho$}\\\textbf{Band}\\pure-$\sqrt{\cdot}$};
+  \node[align=center,font=\scriptsize] at (0.695,0.50) {\textbf{Upper Sheet}\\single linear-shifted\\bivariate profile};
+  \node[align=center,font=\scriptsize] at (0.27,0.85) {\textbf{Central Bias}\\supermodular decoupling + SOS + convexity};
+  \node[align=center,font=\scriptsize] at (0.27,0.60) {Shifted convexity (exact Bernstein)};
+  \node[align=center,font=\scriptsize] at (0.135,0.32) {\textbf{Bottom Strip}\\quartic weight\\+ FKG $(4,2)$-HC};
+  \node[align=center,font=\scriptsize] at (0.405,0.385) {\textbf{Midband Zone~B}\\1D moment dual + $F^*_4$};
+  \node[align=center,font=\scriptsize] at (0.405,0.205) {\textbf{Zone~A+}: RHC/FHC};
+  \node[align=center,font=\scriptsize] at (0.27,0.07) {\textbf{Band~A}: direct Borell $q=1/2$ RHC};
 
-  % Ticks
-  \foreach \x/\lbl in {0/0, 0.125/{\tfrac{1}{8}}, 0.493/{\rho_0 = 0.493}, 0.698/0.698, 0.90/0.9, 1.00/1} {
-    \draw (\x,0) -- (\x,-0.018);
-    \node[below,font=\footnotesize] at (\x,-0.018) {$\lbl$};
+  \foreach \x/\lbl in {0/0, 0.27/{\tfrac{7}{25}}, 0.54/{\rho_0=\tfrac{12}{25}}, 0.85/{\tfrac{9}{10}}, 1.00/1} {
+    \draw (\x,0) -- (\x,-0.025);
+    \node[below,font=\footnotesize] at (\x,-0.025) {$\lbl$};
   }
-  \foreach \y/\lbl in {0.25/{\tfrac{1}{4}}, 0.50/{\tfrac{1}{2}}} {
+  \foreach \y/\lbl in {0/0, 0.50/{\tfrac{7}{40}}, 0.70/{\tfrac{1}{4}}, 1.00/{\tfrac{1}{2}}} {
     \draw (0,\y) -- (-0.010,\y);
     \node[left,font=\footnotesize] at (-0.010,\y) {$\lbl$};
   }
-  \draw (0,0.046) -- (-0.010,0.046);
-  \node[left,font=\footnotesize,yshift=2pt] at (-0.010,0.046) {$\tfrac{23}{500}$};
-  \draw (0,0) -- (-0.010,0);
-  \node[left,font=\footnotesize,yshift=-2pt] at (-0.010,0) {$0$};
-  \node[below,font=\small] at (0.50,-0.105) {Correlation $\rho$};
-  \node[left,font=\small,rotate=90,anchor=south] at (-0.068,0.25) {Mean $c = \E[g]$};
+  \draw (0,0.14) -- (-0.010,0.14);
+  \node[left,font=\scriptsize,yshift=-0.5pt] at (-0.010,0.14) {$\tfrac{23}{500}$};
+  \draw (0,0.27) -- (-0.010,0.27);
+  \node[left,font=\scriptsize,yshift=1pt] at (-0.010,0.27) {$\tfrac{67}{1000}$};
+
+  \node[below,font=\small] at (0.50,-0.155) {Correlation $\rho$ \footnotesize(schematic, not to scale)};
+  \node[left,font=\small,rotate=90,anchor=south] at (-0.082,0.50) {Mean $c = \E[g]$};
 \end{tikzpicture}
 \end{center}
+\vspace{-6pt}
 
-\textbf{Purely elementary mechanism ($\sqrt{\cdot}$ and $\ln$ only, zero quadrature or special functions).} Symmetries and monotone compression reduce the conjecture to strict margin on $(0, 9/10) \times (0, 1/2)$, closed on a clean rectangular grid stitched at $\rho_0 = 493/1000$:
-\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=0pt]
-\item \textbf{Unified elementary Fourier envelope.} $B_{\mathrm{elem}}(c) = x\sqrt{1 + 2L - \frac{7}{8}\ln(1 + \frac{2}{3}L)}$ ($x = \min(c,1-c)$, $L = \ln\frac{1}{2x}$) obeys $-B_{\mathrm{elem}} B_{\mathrm{elem}}'' > 1$ via a positive cubic, replacing Gaussian special functions everywhere.
-\item \textbf{Linear-shifted $11$-cell upper anchor.} Adding $+\beta p$ lifts the $p \to 1^-$ surrogate floor from $0$ to $\beta > 0$ while remaining invariant under coordinate averaging, spanning $[0.49295, 0.90033]$ in $2$ decks ($b_4, b_6$).
-\item \textbf{Zero-integral convexity below $\rho_0$.} Differentiating $\Psi_{s_1}(z; m)$ twice cancels its hyperelliptic antiderivative identically; Reverse-Minkowski concavity on $|z| \to 1$ closes both central bias ($7$ cells) and the bottom strip via one closed-form weight $C_4(m) = \frac{11}{250}(m^2 - \frac{6}{25})(1-m)^{-7/2}$.
-\item \textbf{Algebraic $F_{\mathrm{alg}}$ and 19 mean-only 2D duals.} A 4-term algebraic lower antiderivative paired with the two-line Harris--FKG even-Parseval cap $\E[A^2] \le c^2 + \frac{1}{2}\rho^4 c(1-c)$ avoids conditioning on individual coordinate influences, closing the midband in 19 mean-only $(\rho, c)$ boxes.
+\textbf{Self-contained mechanism (four classical inequalities; $\sqrt{\cdot}$ and $\ln$ only).} Monotone compression reduces the Boolean theorem (including $c = 1/2$) to strict inequality for monotone non-dictators on $(0, 1) \times (0, 1/2]$:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=0pt,parsep=0pt]
+\item \textbf{One pure-$\sqrt{\cdot}$ band on $[9/10, 1)$.} Pairing $4d(1-d) = s^2(1+s/4)^2$ ($s = b_T(d)$) with affine $p_2(s) = (1-\alpha(s))/\Lambda(s) = \frac{237}{1000} + \frac{23}{100}s$ preserves $s$-concavity on $(0, 1/20]$, collapsing nineteen bands into one.
+\item \textbf{One linear-shifted sheet on $[0.47942, 0.90033]$.} Setting $r = \sqrt{1 + \sqrt{1 - \rho^2}}$, adding $+\beta p$ ($\beta = 19/1000$) lifts the $p \to 1^-$ floor without altering averaging, spanning $r \in [599/500, 5481/4000]$ in one affine-in-$r$ $b_6$ sheet ($48$ integers/$10^6$) past $\rho_0 = 12/25$.
+\item \textbf{Exact algebraic lower half and pure-1D midband.} All seven algebraic, antiderivative, curvature, and 2D convexity lemmas ($\phi_\rho$, SOS Rademacher, Band~A, $(y,x)$ convexity, 4-term $F^*_4$) are exact rational/integer Bernstein proofs; reaching $\rho_0 = 12/25$ eliminates 2D LP boxes, leaving direct Zone~A+ and one 16-integer 1D dual Zone~B.
+\item \textbf{Bounded lift, $\calC_{s_1}^+$ cone, and Gaussian transfer.} Dyadic hypersimplex lifting extends Boolean stability to $[0,1]$-valued functions, elementary calculus classifies all five families, and a block CLT transfers to $(\mathbb{R}^n, \gamma_n, U_\rho)$.
 \end{enumerate}
 
-\textbf{Trust boundary.} Analytic reductions build only on Theorems~1.1--1.2, Theorem~3.10, and Lemmas~3.8 and~4.4 of \texttt{arXiv:2612.11578v1}. All finite bounds are certified continuously over exact real intervals in outward-rounded \texttt{python-flint} (\texttt{Arb}) ball arithmetic (\texttt{tsallis\_half\_audit\_bundle\_v2.tar.zst}, SHA-256 \texttt{e8648a39...}, 90.07s clean-room replay, AST-audited for $\sqrt{\cdot}/\ln$-only operations and zero floating-point grid trust); no Lean proof is claimed.
+\textbf{Trust boundary.} Zero 2026 imports; relies solely on Bonami--Beckner, Borell, Harris--FKG, Bobkov--Chang, exact rational/integer Bernstein proofs, and outward-rounded \texttt{flint.arb} ball arithmetic in \texttt{tsallis\_half\_audit\_\allowbreak bundle\_v4.tar.zst} ($52.33\text{s}$, $87{,}085$ leaves, SHA-256 \texttt{cc0cdb70...}, AST-audited for $\sqrt{\cdot}/\ln$ only and zero float-grid trust).
 
 \end{document}

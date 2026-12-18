@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tikz}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={The Arbitrary-Mean Order-1/2 Tsallis Mutual Information Inequality on the Boolean Cube},
+  pdftitle={Arbitrary-Mean Order-1/2 Tsallis, Symmetric Phi-Entropy, and Courtade-Kumar Stability on the Boolean Cube and Gaussian Space},
   pdfauthor={Linh V. H. Le}
 }
 
@@ -18,11 +18,12 @@
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\calE}{\mathcal{E}}
-\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calC}{\mathcal{C}}
 \newcommand{\Belem}{B_{\mathrm{elem}}}
-\newcommand{\Falg}{F_{\mathrm{alg}}}
 \newcommand{\Kflow}{K_{\mathrm{flow}}}
+\newcommand{\Kode}{K_{\mathrm{ode}}}
 \newcommand{\Gmid}{G_{\mathrm{mid}}}
 \newcommand{\Dmid}{D_{\mathrm{mid}}}
 \newcommand{\Kmid}{K_{\mathrm{mid}}}
@@ -30,14 +31,16 @@
 \newcommand{\Tmid}{\Theta_{\mathrm{mid}}}
 \newcommand{\Beven}{\widehat{B}_{\mathrm{even}}}
 \newcommand{\Qeven}{Q_{\mathrm{even}}}
-\newcommand{\kelem}{\kappa_{\mathrm{elem}}}
-\newcommand{\rlo}{\rho_{\mathrm{lo}}}
-\newcommand{\Podd}{P_{\mathrm{odd}}}
-\newcommand{\He}{H_{\mathrm{e}}}
-\newcommand{\Ho}{H_{\mathrm{o}}}
+\newcommand{\Ssqrt}{S_{\mathrm{sqrt}}}
+\newcommand{\Ysqrt}{Y_{\mathrm{sqrt}}}
+\newcommand{\Ffour}{F^*_4}
+\newcommand{\Hjs}{H_{\mathrm{JS}}}
+\newcommand{\Hvl}{H_{\mathrm{VL}}}
+\newcommand{\Vfkg}{V_{\mathrm{FKG}}}
 \newcommand{\Var}{\operatorname{Var}}
+\newcommand{\act}{\operatorname{act}}
 
-\title[Order-$1/2$ Tsallis Mutual Information on the Boolean Cube]{The Arbitrary-Mean Order-$1/2$ Tsallis Mutual Information Inequality on the Boolean Cube}
+\title[Arbitrary-Mean Tsallis and $\Phi$-Entropy Stability]{Arbitrary-Mean Order-$1/2$ Tsallis, Symmetric $\Phi$-Entropy, and Courtade--Kumar Stability on the Boolean Cube and Gaussian Space}
 \author{Linh V. H. Le}
 \address{Unaffiliated, USA}
 \email{vhlinhle@gmail.com}
@@ -45,560 +48,793 @@
 \begin{document}
 
 \begin{abstract}
-We prove Conjecture~3.11 of Javanmard--Mirrokni--Woodruff (arXiv:2612.11578v1): for every $n \ge 1$, $\rho \in [-1,1]$, and Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$, the order-$1/2$ Tsallis mutual information satisfies $b_T(\E[g]) - \E[b_T(T_\rho g)] \le b_T(1/2) - b_T((1-|\rho|)/2)$, where $b_T(p) = 2(\sqrt{p}+\sqrt{1-p}-1)$, with equality on $0 < |\rho| < 1$ if and only if $g$ is a dictator or an anti-dictator. By relative convexity of binary Shannon entropy over $b_T$, this gives an alternative direct order-$1/2$ Tsallis proof of the full unbalanced Courtade--Kumar inequality. Every analytic bound and outward-rounded ball-arithmetic certificate uses only algebra, square roots, and logarithms, stitching an 11-cell, 2-deck upper-half induction anchor to downward Ornstein--Uhlenbeck continuation across a pure rectangular partition of $(0, 493/1000] \times (0, 1/2)$.
+We resolve Conjecture~3.11 of Javanmard--Mirrokni--Woodruff (arXiv:2612.11578v1) and extend it to arbitrary bounded functions, a broad cone of symmetric $\Phi$-entropies, and Gaussian space. For every dimension $n \ge 0$, correlation $\rho \in [-1, 1]$ with flip rate $d = (1 - |\rho|)/2$, Bonami--Beckner noise operator $T_\rho$, and function $g \colon \{-1,1\}^n \to [0, 1]$ of arbitrary mean $c = \E[g]$, the order-$1/2$ Tsallis entropy $b_T(p) = 2(\sqrt{p} + \sqrt{1-p} - 1)$ satisfies $b_T(c) - \E[b_T(T_\rho g)] \le b_T(1/2) - b_T(d)$, with equality on $0 < |\rho| < 1$ if and only if $n \ge 1$ and $g$ is a dictator or an anti-dictator. Every symmetric continuous function $H$ on $[0, 1]$ with $H(0) = 0$ that is strictly increasing and convex as a function of $b_T$ inherits the same bounded inequality and exact equality characterization without requiring concavity of $H$. We classify five canonical families completely: Tsallis stability on $[1/2, 9/2]$ (recovering the unbalanced Courtade--Kumar inequality at $q = 1$), sharp Arimoto stability on $[1/2, \infty]$, R\'enyi stability on $[(\sqrt{22}-2)/4, \infty]$ (including non-concave orders $q > 2$ and min-entropy), and binary Jensen--Shannon and Vincze--Le Cam stability, together with a quantitative Hellinger refinement and Gaussian Mehler transfer with strict non-attainment. Our proof is self-contained from four classical inequalities (Bonami--Beckner, Borell, Harris--FKG, and Bobkov--Chang), imports no 2026 results, uses only algebra, square roots, and logarithms, and collapses the parameter plane into one universal high-correlation band, one bivariate upper-half sheet, and a pure one-dimensional lower half.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction and proof overview}
+\section{Introduction and main results}
 
-The Courtade--Kumar conjecture~\cite{CK14}, originally posed in 2013--2014 and resolved in full generality in 2026~\cite{CGJLMNW26,KT26,MB26}, asked which Boolean function $g$ on the discrete cube $\{-1,1\}^n$ maximizes the mutual information $I(g(X); Y)$ when $X$ is uniform and $Y$ flips each coordinate independently with probability $d = (1 - |\rho|)/2$. For balanced functions, Javanmard, Mirrokni, and Woodruff~\cite{JMW26} (arXiv:2612.11578v1) established the stronger symmetric order-$1/2$ stability bound across all correlations (Theorems~1.1--1.2 of~\cite{JMW26}). Writing $T_\rho$ for the Bonami--Beckner noise operator and $b_T(p) = 2s_1(p) = 2(\sqrt{p} + \sqrt{1-p} - 1)$ for order-$1/2$ Tsallis entropy, they proved (Lemma~3.8 of~\cite{JMW26}) that binary Shannon entropy $h_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ is a strictly increasing, strictly convex function of $s_1$, so an arbitrary-mean order-$1/2$ Tsallis bound recovers the unbalanced Courtade--Kumar inequality directly. Their Theorem~3.10 proved this bound on $|\rho| \in [9/10, 1]$, leaving the open range $0 < |\rho| < 9/10$ as Conjecture~3.11.
+The Courtade--Kumar conjecture~\cite{CK14}, posed in 2013--2014 and resolved in 2026~\cite{CGJLMNW26,KT26,MB26}, asked which Boolean function $g \colon \{-1, 1\}^n \to \{0, 1\}$ maximizes the mutual information $I(g(X); Y)$ when $X$ is uniform on $\{-1, 1\}^n$ and $Y$ flips each coordinate independently with probability $d = (1 - |\rho|)/2$. Writing $T_\rho$ for the Bonami--Beckner noise operator, $s_1(p) = \sqrt{p} + \sqrt{1-p} - 1$, and $b_T(p) = 2s_1(p)$ for the order-$1/2$ Tsallis entropy~\cite{Tsa88}, Javanmard, Mirrokni, and Woodruff~\cite{JMW26} (arXiv:2612.11578v1) established symmetric order-$q$ stability for balanced Boolean functions across $q \in [1/2, 9]$ (Theorems~1.1--1.3 and Corollary~3.6 of~\cite{JMW26}) and showed (Lemma~3.8 of~\cite{JMW26}) that relative convexity of binary Shannon entropy $H_1(p) = -p\ln p - (1-p)\ln(1-p)$ over $s_1$ turns arbitrary-mean order-$1/2$ Tsallis stability directly into the unbalanced Courtade--Kumar bound. Their Theorem~3.10 proved the arbitrary-mean order-$1/2$ Tsallis inequality on $|\rho| \in [9/10, 1]$ via a nineteen-band geometric-mean induction, leaving the remaining range $0 < |\rho| < 9/10$ open as Conjecture~3.11.
 
-Closing the remaining range confronts two complementary obstacles. Above moderate correlation, the balanced inductive profiles of~\cite{JMW26} (Proposition~4.16) cover unbalanced means only down to $\rho \approx 0.845$, and unshifted ($\beta = 0$) $b_4$-induction with the~\cite{JMW26} kernel stalls near $\rho \approx 0.621$ because the $\eta \to 0$, $\xi \to 1$ corner of the pair inequality forces the ceiling $\mu \le L_G^2/2$ as $\Gmid(p) \sim \sqrt{1-p}$ near $p = 1$ (while general unshifted one-dimensional asymmetric induction hits an ODE wall near $\rho \approx 0.425$). Below moderate correlation, downward Ornstein--Uhlenbeck continuation converts a putative counterexample into a crossing with bounded Dirichlet energy, yet near-dictators concentrate influence along a single coordinate while strongly biased functions require separating even and odd Fourier modes rather than reasoning on one-dimensional marginals alone. We overcome both obstacles and settle Conjecture~3.11 completely.
+Closing the full correlation range---and doing so without importing any 2026 results or special functions---confronts two complementary barriers. At moderate and high correlations, unshifted asymmetric induction stalls descending near $\rho \approx 0.621$ before reaching moderate $\rho$ because the pair surrogate vanishes as $p \to 1^-$, while naive variable-weight schedules break concavity in the noise scale $s = b_T(d)$ and force many separate bands. Below moderate correlation, downward Ornstein--Uhlenbeck continuation converts a putative violation into a crossing with bounded Dirichlet energy, yet near-dictators concentrate influence in one coordinate, global nonnegativity of the basic spectral-gap residual fails for sufficiently biased means ($c \le 0.217$, i.e., $m \ge 0.566$), and one-dimensional moment relaxations fail above $\rho \approx 0.484$. We resolve Conjecture~3.11 completely and strengthen it to all bounded functions, the full $s_1$-relative-convexity cone $\calC_{s_1}^+$, and Gaussian space.
 
-\begin{theorem}[Conjecture~3.11 of Javanmard, Mirrokni, and Woodruff~\cite{JMW26}]\label{thm:main}
-Let $n \ge 1$ be an integer, let $\rho \in [-1, 1]$ with $d = (1 - |\rho|)/2$, and let $g \colon \{-1,1\}^n \to \{0,1\}$ be any Boolean function of arbitrary mean $c = \E[g] \in [0, 1]$. Then
+\begin{theorem}[Arbitrary-mean order-$1/2$ Tsallis stability for bounded functions]\label{thm:bounded}
+Let $n \ge 0$ be an integer, let $\rho \in [-1, 1]$ with $d = (1 - |\rho|)/2$, and let $g \colon \{-1, 1\}^n \to [0, 1]$ be any bounded function of arbitrary mean $c = \E[g] \in [0, 1]$ under the uniform measure on $\{-1, 1\}^n$ (with the $n = 0$ convention $\{-1, 1\}^0 = \{\emptyset\}$ and $(T_\rho g)(\emptyset) = g(\emptyset)$). Set $s_1(p) = \sqrt{p} + \sqrt{1-p} - 1$ and $b_T(p) = 2s_1(p)$. Then
 \begin{equation}\label{eq:s1-target}
-  b_T(c) - \E\bigl[b_T(T_\rho g)\bigr] \le b_T(1/2) - b_T(d),
-  \qquad\text{equivalently}\qquad
-  s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] \le s_1(1/2) - s_1(d).
+\begin{aligned}
+  b_T\bigl(\E[g]\bigr) - \E\bigl[b_T(T_\rho g)\bigr] &\le b_T(1/2) - b_T(d), \\
+  \text{equivalently}\qquad
+  s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] &\le s_1(1/2) - s_1(d).
+\end{aligned}
 \end{equation}
-For $0 < |\rho| < 1$, equality holds in~\eqref{eq:s1-target} if and only if $g$ is a dictator ($g(x) = (1+x_i)/2$) or an anti-dictator ($g(x) = (1-x_i)/2$) for some $i \in \{1, \dots, n\}$. For $\rho = 0$, both sides vanish for every $g$; for $|\rho| = 1$, equality holds if and only if $g$ is balanced ($c = 1/2$).
+Equality holds across all $n \ge 0$ and $\rho \in [-1, 1]$ precisely as follows:
+\begin{enumerate}
+\item For $\rho = 0$, equality holds in~\eqref{eq:s1-target} for every bounded $g \colon \{-1, 1\}^n \to [0, 1]$ (both sides vanish).
+\item For $|\rho| = 1$, equality holds in~\eqref{eq:s1-target} if and only if $n \ge 1$, $g$ is Boolean ($g(x) \in \{0, 1\}$ for all $x$), and $g$ is balanced ($c = 1/2$).
+\item For $0 < |\rho| < 1$, equality holds in~\eqref{eq:s1-target} if and only if $n \ge 1$ and $g$ is a dictator ($g(x) = (1 + x_i)/2$) or an anti-dictator ($g(x) = (1 - x_i)/2$) for some $i \in \{1, \dots, n\}$.
+\end{enumerate}
 \end{theorem}
 
-Applying Lemma~3.8 of~\cite{JMW26} to Theorem~\ref{thm:main} recovers the full unbalanced Courtade--Kumar inequality~\cite{CGJLMNW26,KT26,MB26} via a direct order-$1/2$ Tsallis argument.
+Restricting Theorem~\ref{thm:bounded} to integers $n \ge 1$ and Boolean functions $g \colon \{-1, 1\}^n \to \{0, 1\}$ settles Conjecture~3.11 of Javanmard, Mirrokni, and Woodruff~\cite{JMW26} verbatim across all $\rho \in [-1, 1]$ and $c \in [0, 1]$ with its exact dictator and anti-dictator equality characterization, while independently reproving their balanced $q = 1/2$ Theorems~1.1--1.2 and high-correlation Theorem~3.10 from classical first principles. Moreover, writing $S(p) = s_1(p) + 1 = \sqrt{p} + \sqrt{1-p}$ and squaring $S(p)^2 = 1 + 2\sqrt{p(1-p)}$ yields an immediate quantitative variance-and-bias refinement and bounded-function extension of the Hellinger conjecture of Anantharam, Bogdanov, Chakrabarti, Jayram, and Nair~\cite{ABCJN17} (proved for arbitrary-bias Boolean functions in 2026~\cite{OpenAI26}; see also~\cite{DFR26}).
 
-\begin{corollary}\label{cor:ck}
-For every $n \ge 1$, every $\rho \in [-1,1]$, and every Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$, we have $h_2(\E[g]) - \E[h_2(T_\rho g)] \le 1 - h_2((1-|\rho|)/2)$, with equality on $0 < |\rho| < 1$ if and only if $g$ is a dictator or an anti-dictator.
+\begin{corollary}[Quantitative Hellinger inequality]\label{cor:hellinger}
+For every $n \ge 0$, every $\rho \in [-1, 1]$ with $d = (1 - |\rho|)/2$, and every bounded $g \colon \{-1, 1\}^n \to [0, 1]$ of mean $c = \E[g]$, setting $h_H(p) = 2\sqrt{p(1-p)}$, $S(p) = \sqrt{p} + \sqrt{1-p}$, and $\Delta_\rho = \sqrt{2} - S(d)$, we have
+\begin{equation}\label{eq:hellinger}
+  1 - \sqrt{1 - \rho^2} - \bigl(h_H(c) - \E[h_H(T_\rho g)]\bigr) \ge 2\Delta_\rho\bigl(\sqrt{2} - S(c)\bigr) + \Var\bigl(S(T_\rho g)\bigr) \ge 0,
+\end{equation}
+with the exact same equality characterization across $\rho = 0$, $|\rho| = 1$, and $0 < |\rho| < 1$ as in Theorem~\ref{thm:bounded}.
+\end{corollary}
+
+Because $s_1$ restricts to a strictly increasing homeomorphism from $[0, 1/2]$ onto $[0, \sqrt{2} - 1]$, any symmetric continuous function $H \colon [0, 1] \to \R$ ($H(1-p) = H(p)$, $H(0) = 0$) admits a unique continuous representation $H(p) = \Psi_H(s_1(p))$ on $[0, 1]$. Define the $s_1$-relative-convexity cone
+\begin{multline*}
+  \calC_{s_1}^+ = \Bigl\{H \in C^0([0, 1]) : H(1 - p) = H(p),\; H(0) = 0, \\
+  \Psi_H \text{ is strictly increasing and convex on } [0, \sqrt{2} - 1]\Bigr\}.
+\end{multline*}
+Every element of $\calC_{s_1}^+$ inherits Theorem~\ref{thm:bounded}---notably without requiring $H$ itself to be concave---and elementary calculus classifies five classical entropy families: Tsallis~\cite{Tsa88}, Arimoto~\cite{Ari71}, R\'enyi~\cite{Ren61}, binary Jensen--Shannon~\cite{Lin91}, and Vincze--Le Cam~\cite{Vin81,LC86}.
+
+\begin{theorem}[Symmetric $\Phi$-entropy cone $\calC_{s_1}^+$ and five-family classification]\label{thm:cone}
+The cone $\calC_{s_1}^+$ obeys the following stability theorem and exact classifications.
+\begin{enumerate}
+\item \emph{Differential criterion and bounded stability without concavity.} A symmetric function $H \in C^0([0, 1]) \cap C^2((0, 1/2))$ with $H(0) = 0$ lies in $\calC_{s_1}^+$ if and only if $H'(p) > 0$ and $H''(p)s_1'(p) - H'(p)s_1''(p) \ge 0$ on $(0, 1/2)$ (note that $H$ need not be concave; if $H \in C^4$ near $1/2$ with $H''(1/2) < 0$, membership requires $H^{(4)}(1/2) \ge 15 H''(1/2)$, and convexity at $0$ requires $\limsup_{p \to 0^+} H(p)/\sqrt{p} < \infty$). For every $H \in \calC_{s_1}^+$, every $n \ge 0$, every $\rho \in [-1, 1]$ with $d = (1 - |\rho|)/2$, and every bounded $g \colon \{-1, 1\}^n \to [0, 1]$,
+\begin{equation}\label{eq:cone-target}
+  H\bigl(\E[g]\bigr) - \E\bigl[H(T_\rho g)\bigr] \le H(1/2) - H(d),
+\end{equation}
+with the exact same equality characterization across $\rho = 0$, $|\rho| = 1$, and $0 < |\rho| < 1$ as in Theorem~\ref{thm:bounded}.
+
+\item \emph{Sharp classification across five canonical families.} With $H_1(p) = -p\ln p - (1-p)\ln(1-p)$ ($0\ln 0 = 0$; binary Shannon entropy $h_2(p) = H_1(p)/\ln 2$):
+\begin{itemize}
+\item \emph{Tsallis~\cite{Tsa88} and Courtade--Kumar~\cite{CK14}:} $H_q(p) = \frac{1 - p^q - (1-p)^q}{q - 1}$ ($q > 0$, $q \ne 1$) satisfies $H_q \in \calC_{s_1}^+$ if and only if $q \in [1/2, 9/2]$ (with $\Psi_{H_q}'' > 0$ on $(1/2, 9/2]$, recovering the full unbalanced Courtade--Kumar inequality at $q = 1$). Unlike balanced $q$-stability on $[1/2, 9]$~\cite{JMW26}, unbalanced Boolean functions violate~\eqref{eq:cone-target} well below $q = 9$: on $n = 2$ at $q = 6$ and $\rho = 1/5$ ($d = 2/5$), $\mathrm{AND}_2(x_1, x_2) = \frac{1+x_1}{2}\frac{1+x_2}{2}$ ($c = 1/4$) gives
+\[
+  \bigl(H_6(1/2) - H_6(2/5)\bigr) - \bigl(H_6(1/4) - \E[H_6(T_{1/5}\mathrm{AND}_2)]\bigr) = -\frac{2136813251}{2500000000000} < 0.
+\]
+\item \emph{Arimoto~\cite{Ari71} (sharp on the cube):} $A_q(p) = \frac{q}{q - 1}(1 - (p^q + (1-p)^q)^{1/q})$ ($q \in (0, \infty) \setminus \{1\}$, $A_1 = H_1$, $A_\infty(p) = \min(p, 1-p)$) satisfies $A_q \in \calC_{s_1}^+$ if and only if $q \in [1/2, \infty]$ (with $\Psi_{A_q}'' > 0$ for $q \in [1/2, \infty)$). This threshold is globally sharp: for every $q \in (0, 1/2)$, balanced odd majorities $\mathrm{Maj}_{2k+1}$ violate~\eqref{eq:cone-target} for $A_q$ as $\rho \to 1^-$ (explicitly, $\mathrm{Maj}_3$ violates~\eqref{eq:cone-target} at $q = 1/4$ and $\rho = 499/500$).
+\item \emph{R\'enyi~\cite{Ren61} (including non-concave $q > 2$ and min-entropy):} $R_q(p) = \frac{1}{1 - q}\ln(p^q + (1-p)^q)$ ($q \in (0, \infty) \setminus \{1\}$, $R_1 = H_1$, $R_\infty(p) = -\ln\max(p, 1-p)$) satisfies $R_q \in \calC_{s_1}^+$ if and only if $q \in [q_R, \infty]$, where $q_R = (\sqrt{22} - 2)/4 \approx 0.672604$ is the positive root of $8q^2 + 8q - 9 = 0$ ($\Psi_{R_q}'' > 0$ on $[q_R, \infty]$, even though $R_q$ is non-concave in $p$ for every $q > 2$; $\mathrm{Maj}_{2k+1}$ violates~\eqref{eq:cone-target} for all $q \in (0, 1/2)$).
+\item \emph{Jensen--Shannon~\cite{Lin91} and Vincze--Le Cam~\cite{Vin81,LC86}:} Both normalized symmetric entropies from uniform,
+\[
+  \Hjs(p) = \frac{1}{2}H_1(p) + 2\ln 2 - \frac{3}{4}\ln 3 - H_1\!\left(\frac{2p+1}{4}\right),
+  \qquad
+  \Hvl(p) = \frac{32p(1-p)}{3\bigl(3 + 4p(1-p)\bigr)},
+\]
+satisfy $\Hjs(0) = \Hvl(0) = 0$ and belong to $\calC_{s_1}^+$ with $\Psi_H'' > 0$ on $(0, \sqrt{2} - 1)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Because Theorem~\ref{thm:cone} applies to all bounded functions in arbitrary dimension $n$, block Rademacher discretization transfers~\eqref{eq:cone-target} to standard Gaussian space $(\R^n, \gamma_n)$ under the Ornstein--Uhlenbeck (Mehler) semigroup $(U_\rho g)(x) = \E_{Z \sim \gamma_n}[g(\rho x + \sqrt{1 - \rho^2}\,Z)]$, where smoothness turns equality into strict non-attainment.
+
+\begin{corollary}[Gaussian Mehler transfer and strict non-attainment]\label{cor:gaussian}
+Let $n \ge 1$, let $\gamma_n$ be the standard Gaussian measure on $\R^n$, and let $\rho \in [-1, 1]$ with $d = (1 - |\rho|)/2$. For every $H \in \calC_{s_1}^+$ and every measurable function $g \colon \R^n \to [0, 1]$,
+\begin{equation}\label{eq:gaussian}
+  H\bigl(\E_{\gamma_n}[g]\bigr) - \E_{\gamma_n}\bigl[H(U_\rho g)\bigr] \le H(1/2) - H(d).
+\end{equation}
+At $\rho = 0$, equality holds for all measurable $g$; at $|\rho| = 1$, equality holds if and only if $g \in \{0, 1\}$ $\gamma_n$-almost everywhere and $\E_{\gamma_n}[g] = 1/2$. For every $0 < |\rho| < 1$ and every $H \in \calC_{s_1}^+$ with strictly convex $\Psi_H$ (including Tsallis $H_q$ on $(1/2, 9/2]$, Shannon $H_1$, Arimoto $A_q$ on $[1/2, \infty)$, R\'enyi $R_q$ on $[q_R, \infty]$, $\Hjs$, and $\Hvl$), strict inequality holds in~\eqref{eq:gaussian} for every measurable $g \colon \R^n \to [0, 1]$ (never attained even by halfspaces).
 \end{corollary}
 
 \subsection*{Proof architecture and trust boundary}
-Symmetries and monotone compression (Lemma~4.4 of~\cite{JMW26}) reduce Theorem~\ref{thm:main} to strict inequality in~\eqref{eq:s1-target} for monotone Boolean $g$ with $(\rho, c) \in (0, 9/10) \times (0, 1/2)$. Throughout, we use only algebra, square roots, and logarithms (zero quadrature, complex arithmetic, Gaussian special functions, or trigonometry) alongside four classical inequalities: Bonami--Beckner forward hypercontractivity~\cite{Bon70,Bec75}, Borell reverse hypercontractivity~\cite{Bor82,MOS13}, the Harris--FKG correlation inequality~\cite{Har60,FKG71}, and Bobkov--Chang two-point level-1 induction~\cite{Bob97,Cha02}, plus Reverse Minkowski concavity. An elementary level-1 Fourier envelope $\Belem$ obeying $-\Belem \Belem'' > 1$ (Lemma~\ref{lem:belem}) supplies the global small-bias control, while adding a linear shift $+\beta p$ to the asymmetric pair surrogate lifts its $p \to 1^-$ floor without altering coordinate averaging, yielding an 11-cell, 2-deck upper-half anchor on $[0.49295, 0.90033]$ that strictly overlaps both $9/10$ and $\rho_0 = 493/1000$ (Proposition~\ref{prop:upper}).
 
-From the anchor $\rho_0 = 493/1000$, downward Ornstein--Uhlenbeck continuation (Proposition~\ref{prop:flow}) closes $(0, 493/1000] \times (0, 1/2)$ across the four-rectangle partition shown in Figure~\ref{fig:partition}, cut along $c_A = 23/500$, $c = 1/4$, and $\rho = 1/8$. Central bias $(0, 1/2] \times [1/4, 1/2)$ is closed by supermodular decoupling (Lemma~\ref{lem:supermod}), three degree-$6$ Rademacher majorants (Lemma~\ref{lem:rademacher}), and an integral-free proof of $\partial_z^2 \Psi_{s_1}(z; m) \ge 0$ (Lemma~\ref{lem:psi-convex}, Proposition~\ref{prop:smallm}). On large imbalance $(0, 493/1000] \times (0, 1/4]$, extreme bias $c \le 23/500$ falls directly to Borell $q = 1/2$ reverse hypercontractivity, the bottom strip $\rho \le 1/8$ is closed by a single closed-form quartic weight $C_4(m)$, and the midband $[1/8, 493/1000] \times [23/500, 1/4]$ is closed by a four-term algebraic antiderivative $\Falg$, a two-line Harris--FKG even-Parseval cap (Lemma~\ref{lem:fkg-even}), and 19 mean-only two-dimensional antipodal pair dual boxes depending solely on $(\rho, c)$ (Proposition~\ref{prop:largem}).
+Coordinate monotone compression with equality tracking (Lemma~\ref{lem:compress}) reduces Boolean stability across all means $c \in [0, 1]$ (including $c = 1/2$) to strict inequality for monotone non-dictators on $(\rho, c) \in (0, 1) \times (0, 1/2]$. Across the entire parameter plane (Figure~\ref{fig:partition}), our proof imports zero 2026 results and relies on only four classical inequalities---Bonami--Beckner forward hypercontractivity~\cite{Bon70,Bec75}, Borell reverse hypercontractivity~\cite{Bor82,MOS13}, the Harris--FKG correlation inequality~\cite{Har60,FKG71}, and Bobkov--Chang two-point level-$1$ induction~\cite{Bob97,Cha02}---using solely exact rationals, $\sqrt{\cdot}$, and $\ln/\exp$.
+
+Above the anchor $\rho_0 = 12/25$, direct coordinate induction closes the entire upper range: on $[9/10, 1)$, an exact cancellation of $\Kode(d) = (1 + b_T(d)/4)^2$ paired with an affine reciprocal dual ratio $p_2(s)$ collapses all nineteen high-correlation bands of~\cite{JMW26} into a single universal pure-$\sqrt{\cdot}$ band (Section~3), while on $[0.47942, 0.90033]$, one linear-shifted bivariate polynomial sheet bridges $[9/10, 1)$ past $\rho_0 = 12/25$ (Section~4). Below $\rho_0 = 12/25$, the lower half uses purely one-dimensional bounds without a grid of $\rho$-cells or two-dimensional linear-programming boxes: central bias $c \in [7/40, 1/2]$ combines exact algebraic proofs of supermodular decoupling, a single sum-of-squares Rademacher majorant, and shifted two-dimensional convexity (Section~5), while large imbalance $c \in (0, 7/40]$ combines direct Borell and hypercontractive bounds (Band~A and Zone~A+), quartic compensation on the bottom strip $\rho \le 7/25$, and an explicit one-dimensional moment-dual midband driven by a four-term algebraic antiderivative $\Ffour$ (Section~6). Dyadic hypersimplex lifting, elementary cone classifications, and a Lindeberg--Wasserstein block CLT then deliver Theorems~\ref{thm:bounded} and~\ref{thm:cone} and Corollaries~\ref{cor:hellinger} and~\ref{cor:gaussian} (Section~7).
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=11.4cm,y=4.8cm,>=stealth]
-  \fill[black!13] (0.90,0) rectangle (1.00,0.50);
-  \fill[blue!10] (0.493,0) rectangle (0.90,0.50);
-  \fill[green!12] (0,0.25) rectangle (0.493,0.50);
-  \fill[yellow!22] (0,0.046) rectangle (0.125,0.25);
-  \fill[red!10] (0.125,0.046) rectangle (0.493,0.25);
-  \fill[orange!18] (0,0) rectangle (0.493,0.046);
+\begin{tikzpicture}[x=11.0cm,y=5.4cm,>=stealth]
+  % Schematic (not to scale) coordinates for clear labels:
+  % x-cuts: 0 -> 0.00, 7/25 -> 0.27, 12/25 -> 0.54, 9/10 -> 0.85, 1 -> 1.00
+  % y-cuts: 0 -> 0.00, 23/500 -> 0.14, 67/1000 -> 0.27, 7/40 -> 0.50, 1/4 -> 0.70, 1/2 -> 1.00
+  \fill[violet!12] (0.85,0) rectangle (1.00,1.00);
+  \fill[blue!10] (0.54,0) rectangle (0.85,1.00);
+  \fill[green!12] (0,0.50) rectangle (0.54,1.00);
+  \fill[yellow!22] (0,0.14) rectangle (0.27,0.50);
+  \fill[red!11] (0.27,0.27) rectangle (0.54,0.50);
+  \fill[red!22] (0.27,0.14) rectangle (0.54,0.27);
+  \fill[orange!18] (0,0) rectangle (0.54,0.14);
 
-  \draw[thick] (0,0) rectangle (1.00,0.50);
-  \draw[thick] (0.90,0) -- (0.90,0.50);
-  \draw[thick,blue!75!black] (0.493,0) -- (0.493,0.50);
-  \draw[thick] (0,0.25) -- (0.493,0.25);
-  \draw[thick] (0,0.046) -- (0.493,0.046);
-  \draw[thick] (0.125,0.046) -- (0.125,0.25);
-  \draw[dashed,blue!55!black] (0.698,0) -- (0.698,0.50);
+  % Outer frame and rectangular cuts
+  \draw[thick] (0,0) rectangle (1.00,1.00);
+  \draw[thick] (0.85,0) -- (0.85,1.00);
+  \draw[very thick,blue!75!black] (0.54,0) -- (0.54,1.00);
+  \draw[thick] (0,0.50) -- (0.54,0.50);
+  \draw[thick] (0,0.14) -- (0.54,0.14);
+  \draw[thick] (0.27,0.14) -- (0.27,0.50);
+  \draw[dashed,red!65!black] (0.27,0.27) -- (0.54,0.27);
+  \draw[dotted,green!45!black] (0,0.70) -- (0.54,0.70);
 
-  \node[align=center,font=\scriptsize] at (0.95,0.25) {\rotatebox{90}{\textbf{Thm.~3.10}}};
-  \node[align=center,font=\scriptsize] at (0.5955,0.25) {\textbf{Upper Deck~2}\\8 shifted $b_6$\\$\beta = \tfrac{3}{200}$};
-  \node[align=center,font=\scriptsize] at (0.799,0.25) {\textbf{Upper Deck~1}\\3 unshifted\\$b_4$ cells};
-  \node[align=center,font=\scriptsize] at (0.2465,0.375) {\textbf{Central Bias} (7 $\rho$-cells + strip)\\$\partial_z^2\Psi_{s_1} \ge 0$ + decoupling + 3 polys};
-  \node[align=center,font=\scriptsize] at (0.0625,0.148) {\textbf{Bottom}\\single\\$C_4(m)$};
-  \node[align=center,font=\scriptsize] at (0.309,0.148) {\textbf{Midband} (19 boxes)\\$\Falg$ + Harris--FKG\\+ 2D antipodal duals};
-  \node[align=center,font=\scriptsize] at (0.2465,0.023) {\textbf{Band A:} Direct Borell $q{=}1/2$ RHC};
+  % Top regime arrows at anchor rho_0 = 12/25
+  \draw[<->,blue!75!black,thick] (0.01,1.055) -- (0.53,1.055);
+  \node[above,font=\scriptsize,blue!75!black] at (0.27,1.055) {OU continuation (direct Band~A, Zone~A+)};
+  \draw[<->,violet!70!black,thick] (0.55,1.055) -- (0.99,1.055);
+  \node[above,font=\scriptsize,violet!70!black] at (0.77,1.055) {Direct coordinate induction};
 
-  \foreach \x/\lbl in {0/0, 0.125/{\tfrac{1}{8}}, 0.493/{\rho_0 = 0.493}, 0.698/0.698, 0.90/0.9, 1.00/1} {
-    \draw (\x,0) -- (\x,-0.020);
-    \node[below,font=\scriptsize] at (\x,-0.020) {$\lbl$};
+  % Region labels (plain conceptual labels)
+  \node[align=center,font=\scriptsize] at (0.925,0.50) {\textbf{High-$\rho$}\\\textbf{Band}\\(\S3)\\pure-$\sqrt{\cdot}$};
+  \node[align=center,font=\scriptsize] at (0.695,0.50) {\textbf{Upper Sheet} (\S4)\\single linear-shifted\\bivariate profile};
+  \node[align=center,font=\scriptsize] at (0.27,0.85) {\textbf{Central Bias} (\S5)\\supermodular decoupling + SOS + convexity};
+  \node[align=center,font=\scriptsize] at (0.27,0.60) {Shifted convexity (exact Bernstein)};
+  \node[align=center,font=\scriptsize] at (0.135,0.32) {\textbf{Bottom Strip}\\(\S6.2)\\quartic weight\\+ FKG $(4,2)$-HC};
+  \node[align=center,font=\scriptsize] at (0.405,0.385) {\textbf{Midband Zone~B}\\(\S6.3)\\1D moment dual + $\Ffour$};
+  \node[align=center,font=\scriptsize] at (0.405,0.205) {\textbf{Zone~A+}: RHC/FHC};
+  \node[align=center,font=\scriptsize] at (0.27,0.07) {\textbf{Band~A} (\S6.1): direct Borell $q=1/2$ RHC};
+
+  % X-axis ticks
+  \foreach \x/\lbl in {0/0, 0.27/{\tfrac{7}{25}}, 0.54/{\rho_0=\tfrac{12}{25}}, 0.85/{\tfrac{9}{10}}, 1.00/1} {
+    \draw (\x,0) -- (\x,-0.025);
+    \node[below,font=\scriptsize] at (\x,-0.025) {$\lbl$};
   }
-  \foreach \y/\lbl in {0.25/{\tfrac{1}{4}}, 0.50/{\tfrac{1}{2}}} {
+  % Y-axis ticks
+  \foreach \y/\lbl in {0/0, 0.14/{\tfrac{23}{500}}, 0.27/{\tfrac{67}{1000}}, 0.50/{\tfrac{7}{40}}, 0.70/{\tfrac{1}{4}}, 1.00/{\tfrac{1}{2}}} {
     \draw (0,\y) -- (-0.012,\y);
     \node[left,font=\scriptsize] at (-0.012,\y) {$\lbl$};
   }
-  \draw (0,0.046) -- (-0.012,0.046);
-  \node[left,font=\scriptsize,yshift=2pt] at (-0.012,0.046) {$\tfrac{23}{500}$};
-  \draw (0,0) -- (-0.012,0);
-  \node[left,font=\scriptsize,yshift=-2pt] at (-0.012,0) {$0$};
-  \node[below,font=\footnotesize] at (0.50,-0.115) {Correlation $\rho$};
-  \node[left,font=\footnotesize,rotate=90,anchor=south] at (-0.072,0.25) {Mean $c = \E[g]$};
+
+  \node[below,font=\footnotesize] at (0.50,-0.125) {Correlation $\rho$};
+  \node[left,font=\footnotesize,rotate=90,anchor=south] at (-0.095,0.50) {Mean $c = \E[g]$};
 \end{tikzpicture}
-\caption{Axis-aligned rectangular partition of $[0,1] \times [0, 1/2]$ stitching Theorem~3.10 of~\cite{JMW26} and the two upper inductive decks (overlapping past $\rho_0 = 493/1000$) to downward continuation across Central Bias, Band~A, the Bottom Strip, and the Midband.}
+\caption{Schematic partition (not to scale) of $[0, 1] \times [0, 1/2]$ at the continuation anchor $\rho_0 = 12/25$ (Section~1).}
 \label{fig:partition}
 \end{figure}
 
-Our trusted computing base has three layers: (i)~only four named imports from~\cite{JMW26} (Theorems~1.1--1.2 and~3.10, and Lemmas~3.8 and~4.4); (ii)~all reductions, functional inequalities, boundary desingularizations, convexity identities, and rational overlaps proved analytically below; and (iii)~continuous outward-rounded real ball-arithmetic certification (\texttt{flint.arb} via \texttt{python-flint}) from exact rational data in our companion archive for every finite parameter-space inequality---the compact core of $\Belem$, the 11 upper-half cells, the central-bias and bottom-strip bounds, the derivative check for $\Falg$, and the 19 midband dual boxes---with zero floating-point grid assumptions and a runtime syntax audit confirming strictly elementary square-root and logarithm operations.
+Our trusted computing base has two layers beyond the four classical inequalities above: (i)~all reductions, exact algebraic identities, and exact rational and integer Bernstein polynomial proofs verified in exact arithmetic; and (ii)~continuous outward-rounded real ball-arithmetic certification (\texttt{python-flint} \texttt{flint.arb} and \texttt{flint.arb\_poly}) in the companion archive \texttt{tsallis\_half\_audit\_\allowbreak bundle\_v4.tar.zst}, with SHA-256 digest
+\[
+  \texttt{\footnotesize cc0cdb7085bbd0fb8a06db5ae83a1373ed5b289a13655a74e3c05fc60ec51da8},
+\]
+replayed cleanly in $52.33$ seconds across $87{,}085$ total ball-arithmetic leaves with zero floating-point grid trust and a runtime Python AST self-audit confirming standard-library plus \texttt{flint.arb} and \texttt{arb\_poly} operations using only $\sqrt{\cdot}$ and $\ln/\exp$, and strictly $\sqrt{\cdot}$ on $[9/10, 1)$.
 
 \section{Reductions, the elementary level-1 envelope, and semigroup continuation}
 
-We equip $\{-1,1\}^n$ with the uniform probability measure, index coordinates by $1, \dots, n$, use base-$2$ logarithms in $h_2$, and use natural logarithms $\ln$ everywhere else. For a Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$ of mean $c = \E[g] \in [0,1]$, we set $f = 2g - 1 \in \{-1,1\}$ and signed imbalance $m = -\E[f] = 1 - 2c \in [-1,1]$. On $[-1,1]$, define the even strictly concave profile $D(t) = \sqrt{(1+t)/2} + \sqrt{(1-t)/2} = s_1((1+t)/2) + 1$ and $D_2(t) = \sqrt{2}\,D(t) = \sqrt{1+t} + \sqrt{1-t}$, with $D(0) = \sqrt{2}$, $D(\pm 1) = 1$, and derivatives on $(-1,1)$ given by
+We equip $\{-1, 1\}^n$ with the uniform probability measure and use natural logarithms $\ln$ throughout. For a Boolean function $g \colon \{-1, 1\}^n \to \{0, 1\}$ ($n \ge 1$) of mean $c = \E[g] \in [0, 1]$, set $f = 2g - 1 \in \{-1, 1\}$ and $m = -\E[f] = 1 - 2c \in [-1, 1]$. On $[-1, 1]$, define the even strictly concave function $D(t) = \sqrt{(1+t)/2} + \sqrt{(1-t)/2} = s_1((1+t)/2) + 1$ and $D_2(t) = \sqrt{2}\,D(t) = \sqrt{1+t} + \sqrt{1-t}$, with $D(0) = \sqrt{2}$, $D(\pm 1) = 1$, and derivatives on $(-1, 1)$ given by
 \begin{align*}
   \varphi(t) &= -D'(t) = \frac{1}{4}\!\left(\left(\frac{1-t}{2}\right)^{-1/2} - \left(\frac{1+t}{2}\right)^{-1/2}\right), \\
-  b(t) &= \sqrt{\varphi'(t)} = \frac{1}{4}\sqrt{\left(\frac{1-t}{2}\right)^{-3/2} + \left(\frac{1+t}{2}\right)^{-3/2}} > 0.
+  b(t) &= \sqrt{\varphi'(t)} = \frac{1}{4}\sqrt{\left(\frac{1-t}{2}\right)^{-3/2} + \left(\frac{1+t}{2}\right)^{-3/2}}.
 \end{align*}
-Writing $v(\rho) = D(0) - D(|\rho|) = s_1(1/2) - s_1(d)$ and noting $T_\rho g = (1 + T_\rho f)/2$, our target~\eqref{eq:s1-target} is identically $D(m) - \E[D(T_\rho f)] \le v(|\rho|)$.
+Putting $v(\rho) = D(0) - D(|\rho|) = s_1(1/2) - s_1(d)$ and noting $T_\rho g = (1 + T_\rho f)/2$, inequality~\eqref{eq:s1-target} is identically $D(m) - \E[D(T_\rho f)] \le v(|\rho|)$.
 
-Standard symmetries reduce Theorem~\ref{thm:main} to strict inequality on $(0, 9/10) \times (0, 1/2)$. At $\rho = 0$, $T_0 g \equiv c$ and $d = 1/2$, so both sides of~\eqref{eq:s1-target} vanish; at $|\rho| = 1$, $T_\rho g \in \{0,1\}$ and $d = 0$, so~\eqref{eq:s1-target} becomes $s_1(c) \le s_1(1/2)$ with equality precisely when $c = 1/2$. Because $(T_{-\rho} g)(x) = (T_\rho g)(-x)$, antipodal reflection restricts attention to $\rho \in (0, 1)$, and Theorem~3.10 of~\cite{JMW26} resolves $[9/10, 1)$ including equality cases.
+To make our proof self-contained and track equality cases down to the balanced line $c = 1/2$, we first record coordinate monotone compression with exact equality characterization (cf.\ Lemma~4.4 of~\cite{JMW26}).
 
-For the mean $c$, Theorems~1.1--1.2 of~\cite{JMW26} resolve $c = 1/2$ including equality cases, constant functions ($c \in \{0, 1\}$) give $0 < v(\rho)$ on $(0, 1)$, and complementation $g \mapsto 1 - g$ maps $c > 1/2$ to $1 - c < 1/2$ while leaving both sides of~\eqref{eq:s1-target} unchanged. By Lemma~4.4 of~\cite{JMW26}, coordinate shifting produces a monotone Boolean function of the same mean $c$ without increasing $\E[s_1(T_\rho g)]$. Proving the strict inequality
+\begin{lemma}[Coordinate monotone compression]\label{lem:compress}
+For $f \colon \{-1, 1\}^n \to \{-1, 1\}$ and $i \in \{1, \dots, n\}$, write $f(x) = \bar{f}_i(x_{-i}) + x_i \delta_i(x_{-i})$, where $\bar{f}_i = (f|_{x_i = 1} + f|_{x_i = -1})/2$ and $\delta_i = (f|_{x_i = 1} - f|_{x_i = -1})/2 \in \{-1, 0, 1\}$, and define $(\mathcal{S}_i f)(x) = \bar{f}_i(x_{-i}) + x_i |\delta_i(x_{-i})|$. Then $\tilde{f} = \mathcal{S}_n \cdots \mathcal{S}_1 f$ is monotone Boolean with $\E[\tilde{f}] = \E[f]$, and for every $\rho \in (0, 1)$,
+\[
+  \E\bigl[D(T_\rho \tilde{f})\bigr] \le \E\bigl[D(T_\rho f)\bigr],
+\]
+with equality if and only if $f(x) = \tilde{f}(\sigma_1 x_1, \dots, \sigma_n x_n)$ for some $\sigma \in \{-1, 1\}^n$.
+\end{lemma}
+
+\begin{proof}
+Since $(\mathcal{S}_i f)|_{x_i = \pm 1}$ equals $\max/\min(f|_{x_i = 1}, f|_{x_i = -1}) \in \{-1, 1\}$, each operator $\mathcal{S}_i$ preserves $\E[f]$ and monotonicity in every coordinate $j \ne i$; hence $\tilde{f}$ is monotone Boolean with $\E[\tilde{f}] = \E[f]$.
+
+Write $T_\rho'$ for the noise operator on $\{-1, 1\}^{n-1}$. Then $T_\rho f = T_\rho' \bar{f}_i + \rho x_i T_\rho' \delta_i$ and $T_\rho(\mathcal{S}_i f) = T_\rho' \bar{f}_i + \rho x_i T_\rho' |\delta_i|$, with $|T_\rho' \delta_i| \le T_\rho' |\delta_i|$ pointwise. Strict concavity of $D$ on $[-1, 1]$ implies $D(c_0 + w_2) + D(c_0 - w_2) \le D(c_0 + w_1) + D(c_0 - w_1)$ whenever $0 \le |w_1| \le w_2$, strictly if $|w_1| < w_2$. Because every transition weight of $T_\rho'$ is strictly positive on $(0, 1)$, equality $|T_\rho' \delta_i| = T_\rho' |\delta_i|$ holds everywhere if and only if $\delta_i$ never takes both $+1$ and $-1$, meaning $\mathcal{S}_i f$ equals either $f$ or $f$ with coordinate $i$ negated. Iterating over $i = 1, \dots, n$ finishes the proof.
+\end{proof}
+
+Symmetries and Lemma~\ref{lem:compress} reduce the Boolean case of Theorem~\ref{thm:bounded} across all means $c \in [0, 1]$ (including $c = 1/2$) to strict inequality on monotone non-dictators. Indeed, $\rho = 0$ gives $0 = 0$; $|\rho| = 1$ gives $s_1(c) \le s_1(1/2)$ with equality if and only if $c = 1/2$; and constant $g$ ($c \in \{0, 1\}$) gives $0 < v(\rho)$ for $0 < |\rho| < 1$. Because $(T_{-\rho} g)(x) = (T_\rho g)(-x)$ and $s_1(1 - p) = s_1(p)$, we may assume $\rho \in (0, 1)$ and $c \in (0, 1/2]$ ($m = 1 - 2c \in [0, 1)$). Denote by $\act(h)$ the set of active coordinates on which a function $h$ depends. Letting $\tilde{g} = (1 + \tilde{f})/2$ be the monotone compression of $g$ from Lemma~\ref{lem:compress}, if $\tilde{g}$ is a dictator $\tilde{g}(x) = (1 + x_k)/2$ (forcing $c = 1/2$), then $\E[s_1(T_\rho g)] \ge \E[s_1(T_\rho \tilde{g})] = s_1(d)$, with equality by Lemma~\ref{lem:compress} if and only if $g(x) = (1 + \sigma_k x_k)/2$. Otherwise $\tilde{g}$ is a monotone non-dictator Boolean function ($|\act(\tilde{g})| \ge 2$) of mean $c \in (0, 1/2]$. Proving the strict inequality
 \begin{equation}\label{eq:strict-goal}
   s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] < s_1(1/2) - s_1(d),
   \qquad\text{equivalently}\qquad
   D(m) - \E\bigl[D(T_\rho f)\bigr] < v(\rho),
 \end{equation}
-for every monotone Boolean $g$ with $c \in (0, 1/2)$ and every $\rho \in (0, 9/10)$ therefore establishes Theorem~\ref{thm:main} and its exact equality characterization.
+for every monotone non-dictator Boolean $g \colon \{-1, 1\}^n \to \{0, 1\}$ with $c \in (0, 1/2]$ and every $\rho \in (0, 1)$ therefore establishes the entire Boolean case of Theorem~\ref{thm:bounded}.
 
-We next construct a single elementary level-$1$ Fourier envelope covering all $c \in [0, 1]$. Write $W_1(h) = \sum_{i=1}^n \widehat{h}(\{i\})^2$ (so $W_1(f) = 4W_1(g)$ for $f = 2g - 1$). Discrete subcubes exceed the Gaussian isoperimetric profile $I(c)$, and pure rescalings $\lambda I(c/\lambda)$ obeying $\lambda I(1/(2\lambda)) = 1/2$ fail the discrete two-point inequality (Remark~\ref{rem:obstructions}(4)). Rather than perturbing $I(c)$ with special functions, we match the second-order small-$x$ asymptotic $I(x) = x\sqrt{2\ln(1/x) - \ln\ln(1/x) + O(1)}$ directly by an elementary formula. Replacing the Gaussian coefficient $1$ in front of the doubly logarithmic term by $7/8 < 1$ opens a strictly positive $O(1/L)$ Sturm--Liouville margin $-B_s B_s'' - 1 > 0$ needed for discrete two-point induction, while scaling $L$ by $2/3$ inside the logarithm keeps the endpoint slope $\kelem = B_s'(1/2) = 7/24$ steep enough that $2\kelem > 1/5$. For $c \in [0, 1]$, put $x = \min(c, 1-c) \in [0, 1/2]$, set $\Belem(0) = \Belem(1) = 0$, and for $x \in (0, 1/2]$ define
+We next construct a single elementary level-$1$ Fourier envelope covering all $c \in [0, 1]$. Write $W_1(h) = \sum_{i=1}^n \widehat{h}(\{i\})^2$ (so $W_1(f) = 4 W_1(g)$). Because discrete subcubes exceed the Gaussian isoperimetric profile $I(c)$ and pure rescalings $\lambda I(c/\lambda)$ fail the discrete two-point inequality (Remark~\ref{rem:obstructions}), we match the small-$x$ asymptotic $I(x) = x\sqrt{2\ln(1/x) - \ln\ln(1/x) + O(1)}$ directly by an elementary branch $B_s(x) = x\sqrt{V(L(x))}$ on $(0, 55/100]$, where for $c \in [0, 1]$ we put $x = \min(c, 1-c) \in [0, 1/2]$, set $\Belem(0) = \Belem(1) = 0$, and for $x \in (0, 1/2]$ define
 \begin{equation}\label{eq:belem-def}
   L(x) = \ln\!\left(\frac{1}{2x}\right) \in [0, \infty),
   \qquad
   V(L) = 1 + 2L - \frac{7}{8}\ln\!\left(1 + \frac{2}{3}L\right),
   \qquad
-  \Belem(c) = x\sqrt{V(L(x))}.
+  \Belem(c) = B_s(x).
 \end{equation}
-Then $\Belem(1/2) = 1/2$ identically and $\lim_{x \to 0^+} x\sqrt{V(L(x))} = 0$. Write $B_s(x) = x\sqrt{V(L(x))}$ for the smooth left branch on $x \in (0, 55/100]$. Because $\frac{\sqrt{2}}{8} = \frac{1}{2}\varphi'(0) = \lim_{\rho \to 0^+} Q_1(\rho)$ is the small-$\rho$ dictator spectral-gap limit of Proposition~\ref{prop:flow}, the third bound in Lemma~\ref{lem:belem} supplies linear-in-$m$ slack that closes the small-$\rho$ non-balanced regime.
+Here replacing the Gaussian coefficient $1$ of the doubly logarithmic term by $7/8 < 1$ creates the asymptotic ($L \to \infty$) Sturm--Liouville margin $-B_s B_s'' - 1 > 0$. Meanwhile, scaling $L$ by $\kappa = 2/3$ sits just below the $L = 0$ positivity threshold ($\kappa_{\mathrm{crit}} \approx 0.676$ for $V(L) = 1 + 2L - \frac{7}{8}\ln(1 + \kappa L)$) so that $-B_s B_s'' - 1 > 0$ holds all the way up to $x = 1/2$ without shrinking the endpoint slope $B_s'(1/2) = 7/24$ below what the linear-in-$m$ small-$\rho$ slack requires.
 
-\begin{lemma}\label{lem:belem}
-Every Boolean function $h \colon \{-1,1\}^n \to \{0,1\}$ of mean $c = \E[h] \in [0, 1]$ satisfies $\sqrt{W_1(h)} \le \Belem(c)$. In addition, $\Belem(c)^2 \le c(1 - c)$ for all $c \in [0, 1]$, and $2 b(m)^2 \Belem((1 - m)/2)^2 \le \frac{\sqrt{2}}{8}(1 - m/5)$ for all $m \in (0, 1/2]$.
+\begin{lemma}[Elementary global level-$1$ envelope]\label{lem:belem}
+Every Boolean function $h \colon \{-1, 1\}^n \to \{0, 1\}$ of mean $c = \E[h] \in [0, 1]$ satisfies $\sqrt{W_1(h)} \le \Belem(c)$. Moreover, $\Belem(c)^2 \le c(1 - c)$ on $[0, 1]$, $2 b(m)^2 \Belem((1 - m)/2)^2 \le \frac{\sqrt{2}}{8}(1 - m/5)$ on $m \in [0, 1/2]$, and $c \mapsto b(1 - 2c)^2 \Belem(c)^2$ is strictly increasing on $[7/40, 1/2]$.
 \end{lemma}
 
 \begin{proof}
-Set $w = 1 + \frac{2}{3}L > 0$ and $S = \sqrt{V}$. Using $L'(x) = -1/x$, $V'(L) = 2 - \frac{7}{12w}$, and $V''(L) = \frac{7}{18w^2} > 0$, differentiation of $B_s(x) = x S(L(x))$ gives
-\[
-  B_s'(x) = S(L) - \frac{V'(L)}{2S(L)},
-  \qquad
-  -B_s(x)B_s''(x) = S(L)\bigl(S'(L) - S''(L)\bigr) = \frac{1}{2}V'(L) - \frac{1}{2}V''(L) + \frac{(V'(L))^2}{4V(L)}.
-\]
-At $x = 1/2^-$ ($L = 0, w = 1$), $V(0) = 1$ and $V'(0) = 17/12$, so $\kelem = B_s'(1/2) = 1 - 17/24 = 7/24 \in (0, 1)$. For all $L \ge 0$, set $y = \frac{2}{3}L \ge 0$ ($w = 1 + y$). Since $\frac{d}{dy}[\ln(1+y) - \frac{2y}{2+y}] = \frac{y^2}{(1+y)(2+y)^2} \ge 0$, we have $\ln(1+y) \ge \frac{2y}{2+y}$, whence $V(L) \le 1 + 3y - \frac{7y}{4(2+y)}$. Clearing the positive denominator yields
+Set $y = \frac{2}{3}L \ge 0$ and $S = \sqrt{V}$. Using $V'(L) = 2 - \frac{7}{12(1+y)}$, $V''(L) = \frac{7}{18(1+y)^2}$, and $\ln(1 + y) \ge \frac{2y}{2 + y}$ (as the derivative of their difference is $\frac{y^2}{(1+y)(2+y)^2} \ge 0$), differentiating $B_s(x) = x S(L(x))$ gives $B_s'(1/2) = 7/24$ and
 \begin{equation}\label{eq:belem-cubic}
-  576(1+y)^2(2+y)\,V(L)\bigl(-B_s(x)B_s''(x) - 1\bigr) \ge 72 y^3 + 246 y^2 + 115 y + 18 \ge 18 > 0
+  576(1+y)^2(2+y)\,V(L)\bigl(-B_s(x)B_s''(x) - 1\bigr) \ge 72y^3 + 246y^2 + 115y + 18 \ge 18 > 0
 \end{equation}
-for all $y \ge 0$. Thus $-B_s(x)B_s''(x) > 1$ and $B_s''(x) < 0$ across $(0, 1/2]$, so $\Belem$ is strictly concave and strictly increasing on $[0, 1/2]$ (as $B_s'(x) \ge \kelem = 7/24 > 0$).
+for all $y \ge 0$. Hence $-B_s B_s'' > 1$, $B_s'' < 0$, and $B_s'(x) \ge 7/24 > 0$ on $(0, 1/2]$.
 
-By Bobkov--Chang two-point induction and the symmetry $\Belem(1-c) = \Belem(c)$, the inequality $\sqrt{W_1(h)} \le \Belem(c)$ follows once
+By Bobkov--Chang two-point induction~\cite{Bob97,Cha02} and symmetry $\Belem(1-c) = \Belem(c)$, the bound $\sqrt{W_1(h)} \le \Belem(c)$ reduces to certifying
 \[
-  G_{\mathrm{el}}(a, b) = \Belem(q)^2 - t^2 - \left(\frac{\Belem(a) + \Belem(b)}{2}\right)^2 \ge 0
-  \qquad (0 \le a < b \le 1 - a),
+  G_{\mathrm{el}}(a, b) = \Belem\!\left(\frac{a+b}{2}\right)^2 - \left(\frac{b-a}{2}\right)^2 - \left(\frac{\Belem(a) + \Belem(b)}{2}\right)^2 \ge 0
+  \qquad (0 \le a < b \le 1 - a).
 \]
-where $q = (a+b)/2 \le 1/2$ and $t = (b-a)/2$. We cover this triangle by four overlapping regions.
+We cover this triangle by four regions, certified across $410$ \texttt{Arb} leaves in our companion archive. First, on $0 \le a < b \le 1/5$, we verify $B_s'(x) > -B_s(x)B_s''(x) > 1$ (analytically on $(0, 1/10]$ and across $16$ one-dimensional leaves on $[1/10, 1/5]$). Fixing $q = (a+b)/2$ and setting $M(t) = (B_s(q-t) + B_s(q+t))/2$, inequality~\eqref{eq:belem-cubic} gives
+\[
+  -M(t)M''(t) > 1 + \sinh^2\!\left(\frac{1}{2}\ln\frac{B_s(q+t)}{B_s(q-t)}\right),
+  \qquad
+  \ln\frac{B_s(q+t)}{B_s(q-t)} = \int_{q-t}^{q+t} \frac{B_s'(x)}{B_s(x)}\,dx > -2M'(t).
+\]
+Since $\sinh u > u$ for $u > 0$, we obtain $\frac{d^2}{dt^2}(B_s(q)^2 - t^2 - M(t)^2) > 0$, and positivity follows by integrating twice from $t = 0$.
 
-First, on the small-$b$ region $0 \le a < b \le 1/10$, we have $L \ge \ln 5$, $V(L) \ge V(\ln 5)$, $V'(L) \in [17/12, 2)$, and $V''(L) > 0$, giving
-\[
-  B_s'(x) > \sqrt{V(L)} - \frac{1}{\sqrt{V(L)}} \ge \sqrt{V(\ln 5)} - \frac{1}{\sqrt{V(\ln 5)}} > 1 + \frac{1}{V(\ln 5)} \ge 1 + \frac{1}{V(L)} > -B_s(x)B_s''(x) > 1,
-\]
-where the strict middle inequality is checked directly in \texttt{Arb}. Fixing $q \in (0, 1/10)$ and varying $t \in (0, q)$ with $a = q - t$ and $b = q + t$, set $M(t) = (B_s(a) + B_s(b))/2$ and $J_q(t) = B_s(q)^2 - t^2 - M(t)^2$. By~\eqref{eq:belem-cubic}, $-B_s''(x) > 1/B_s(x)$, so
-\[
-  -M(t)M''(t) > \frac{B_s(a) + B_s(b)}{4}\!\left(\frac{1}{B_s(a)} + \frac{1}{B_s(b)}\right) = 1 + \sinh^2\!\left(\frac{1}{2}\ln\frac{B_s(b)}{B_s(a)}\right).
-\]
-Meanwhile, $B_s'(x)/B_s(x) > -B_s''(x)$ on $(0, 1/10]$ gives
-\[
-  \ln\frac{B_s(b)}{B_s(a)} = \int_a^b \frac{B_s'(x)}{B_s(x)}\,dx > \int_a^b \bigl(-B_s''(x)\bigr)\,dx = B_s'(a) - B_s'(b) = -2M'(t) > 0.
-\]
-Since $\sinh u > u$ for $u > 0$, we obtain $J_q''(t) = 2(-M(t)M''(t) - 1 - M'(t)^2) > 0$. As $J_q(0) = J_q'(0) = 0$, integrating twice gives $J_q(t) > 0$ (extending to $a = 0$ by continuity).
-
-Second, near the corner $(0, 1)$ where $s = a + (1-b) \in (0, s_0]$ with $s_0 = 1/100$, the bounds $B_s'(x) > 1$ and $B_s'(x) > -B_s(x)B_s''(x)$ on $(0, 1/10]$ give $\frac{d^2}{dx^2}[B_s(x)^2] = 2((B_s')^2 + B_s B_s'') > 0$, so $\Belem(x)^2$ is strictly convex on $[0, 1/10]$ with $\Belem(0)^2 = 0$.
-
-Setting $c' = 1 - b \ge a$ and $d' = c' - a \in [0, s]$, concavity of $\Belem$ on $[0, 1/2]$ and convexity of $\Belem^2$ on $[0, s_0/2] = [0, 1/200]$ yield
-\[
-  \left(\frac{\Belem(a) + \Belem(c')}{2}\right)^2 \le \Belem(s/2)^2 \le \frac{\Belem(s_0/2)^2}{s_0}\,s.
-\]
-Moreover, $q = (1 - d')/2 \in [495/1000, 1/2]$ and $t = (1-s)/2$. Setting $M_2 = \max_{[495/1000, 1/2]} |B_s''|$, Taylor's theorem gives $\Belem(q) \ge \frac{1}{2} - \frac{\kelem}{2}s - \frac{M_2}{8}s^2 > 0$ and
-\[
-  \Belem(q)^2 - \left(\frac{1-s}{2}\right)^2 \ge \left(\frac{1 - \kelem}{2} - \left(\frac{1}{4} + \frac{M_2}{8} - \frac{\kelem^2}{4}\right)s_0\right)s,
-\]
-which our companion \texttt{Arb} script certifies exceeds $(\Belem(s_0/2)^2/s_0)\,s$.
-
-Third, on the near-diagonal strip $0 < b - a \le 1/100$ with $a \in [9/100, 1/2]$, ball arithmetic certifies $B_s'(x) > 0$ on $[1/2, 51/100]$, so $\Belem(b) = B_s(1-b) < B_s(b)$ whenever $b \in (1/2, 51/100]$. Replacing $\Belem$ by $B_s$ only weakens $G_{\mathrm{el}} > 0$ when $q \le 1/2$, and our archive certifies $-B_s B_s'' - 1 - O((b-a)^2) > 0$ across $58$ \texttt{Arb} leaves. Fourth, second-order Taylor \texttt{Arb} subdivision certifies the compact remainder across $1{,}670$ leaves (with a one-dimensional $b$-centered enclosure along $a = 0$).
-
-Finally, on $(0, 1/200]$, convexity of $\Belem^2$ gives $\Belem(c)^2 \le (200\,\Belem(1/200)^2)\,c < \frac{199}{200}c \le c(1-c)$. On $c \in [495/1000, 1/2]$ ($m = 1 - 2c \in [0, 1/100]$), $2\kelem = 7/12 > 1/5$ closes both $\Belem(c)^2 \le c(1-c)$ and $2 b(m)^2 \Belem((1-m)/2)^2 \le \frac{\sqrt{2}}{8}(1 - m/5)$ via Taylor bounds, and one-dimensional \texttt{Arb} subdivision certifies the remaining compact intervals $[1/200, 495/1000]$ and $[1/4, 495/1000]$.
+Second, near the corner $(0, 1)$ where $s = a + (1-b) \in (0, 1/10]$, we have $(B_s^2)''(x) = 2V - 3V' + V'' > 2V(L(1/20)) - 6 > 0$, so convexity of $\Belem^2$ on $[0, 1/20]$ closes the corner analytically. Third, $73$ two-dimensional second-order automatic-differentiation leaves certify the near-diagonal strip $(q, t) \in [3/20, 1/2] \times [0, 1/20]$ (using $B_s' > 0$ past $1/2$ so $\Belem(b) \le B_s(b)$). Fourth, $321$ third-order nine-point degree-$(2, 2)$ Bernstein Taylor leaves certify the remaining compact interior. The three auxiliary properties are certified by one-dimensional automatic differentiation ($28$ leaves for strict monotonicity of $b(1-2c)^2\Belem(c)^2$ on $[7/40, 1/2]$).
 \end{proof}
 
-To run downward semigroup continuation below an anchor $\rho_0 \in (0, 1)$, we track the deficit margin $\Delta(\rho) = v(\rho) - (D(m) - \E[D(T_\rho f)])$, the dictator energy cap $\Kflow(\rho) = \rho\varphi(\rho)$, and the discrete order-$1/2$ Tsallis Dirichlet energy
-\[
-  \calE_{s_1}(u) = \frac{1}{4}\sum_{i=1}^n \E\Bigl[\bigl(\varphi(u(x)) - \varphi(u(x^{\oplus i}))\bigr)\bigl(u(x) - u(x^{\oplus i})\bigr)\Bigr] \ge 0
-\]
-for $u \colon \{-1,1\}^n \to (-1, 1)$. Let $F(t) = \int_0^t b(s)\,ds$ be the exact odd antiderivative on $[-1, 1]$ (continuous up to $\pm 1$ since $b(s) = O((1 - |s|)^{-3/4})$), and let $V_m(z) = D(m) - D(z) - \varphi(m)(z - m) \ge 0$ be the Bregman divergence. Completing the square on Fourier levels $|S| \ge 2$ of $H = F(u) - F(m)$ with spectral gap at least $2$ yields the cross-term $2b(m)(u - m)H - \frac{1}{2}b(m)^2(u - m)^2$. Expanding around $z = m$ produces the leading quadratic term $\frac{3}{2}b(m)^2(z - m)^2$, which matches $3V_m(z)$ to second order at $z = m$; we therefore define the spectral-gap residual
-\[
-  \Psi_{s_1}(z; m) = 2 b(m)(z - m)\bigl(F(z) - F(m)\bigr) - \frac{1}{2}b(m)^2(z - m)^2 - 3 V_m(z).
-\]
-A key simplification of our proof is that $F$ disappears completely upon taking two $z$-derivatives of $\Psi_{s_1}$, converting global nonnegativity of $\Psi_{s_1}(z; m) + C(z-m)^4$ into a purely algebraic second-derivative check.
+To run downward semigroup continuation below an anchor $\rho_0 \in (0, 1)$, write $x^{\oplus i}$ for $x \in \{-1, 1\}^n$ with coordinate $i$ negated, and define $\Delta(\rho) = v(\rho) - (D(m) - \E[D(T_\rho f)])$, $\Kflow(\rho) = \rho\varphi(\rho)$, $V_m(z) = D(m) - D(z) - \varphi(m)(z - m) \ge 0$, and the nonlinear and $L^2$ Dirichlet forms
+\begin{align*}
+  \calE_{s_1}(u) &= \frac{1}{4}\sum_{i=1}^n \E\Bigl[\bigl(\varphi(u(x)) - \varphi(u(x^{\oplus i}))\bigr)\bigl(u(x) - u(x^{\oplus i})\bigr)\Bigr] \ge 0, \\
+  \calE_2(h) &= \frac{1}{4}\sum_{i=1}^n \E\Bigl[\bigl(h(x) - h(x^{\oplus i})\bigr)^2\Bigr] = \sum_{|S| \ge 1} |S|\,\widehat{h}(S)^2
+\end{align*}
+for $u \colon \{-1, 1\}^n \to (-1, 1)$ and $h \colon \{-1, 1\}^n \to \R$. Introducing the antiderivative $F(t) = \int_0^t b(s)\,ds$ converts the nonlinear form $\calE_{s_1}(u)$ via edge Cauchy--Schwarz into the $L^2$ form $\calE_2(F(u))$, whose level-$\ge 2$ spectral gap peels off only the level-$1$ weight $W_1(g)$. For $\gamma > 0$ and $\lambda \in (2, 4]$, define the shifted spectral-gap residual and normalized flow surplus
+\begin{equation}\label{eq:psi-Q-def}
+\begin{aligned}
+  \Psi_{\gamma, \lambda}(z; m) &= 2\gamma b(m)(z - m)\bigl(F(z) - F(m)\bigr) - \frac{1}{2}\gamma^2 b(m)^2(z - m)^2 - \lambda V_m(z), \\
+  Q_\lambda(\rho) &= \frac{\lambda v(\rho) - \Kflow(\rho)}{\rho^2},
+\end{aligned}
+\end{equation}
+writing $\Psi_{s_1} = \Psi_{1, 3}$ and $Q_1 = Q_3$. The canonical choice $(\gamma, \lambda) = (1, 3)$ saturates the diagonal curvature ceiling $\partial_z^2\Psi_{\gamma, \lambda}(m; m) = (4\gamma - \gamma^2 - \lambda)b(m)^2 \ge 0$ at $\gamma = 1$, while $\lambda \in (2, 4]$ is the exact range where $Q_\lambda(0^+) > 0$ ($\lambda > 2$) and $Q_\lambda' < 0$ ($\lambda \le 4$); allowing $(\gamma, \lambda) \ne (1, 3)$ adapts the local curvature at larger bias $m > 1/2$, and taking two $z$-derivatives eliminates the hyperelliptic integral $F$ completely.
 
-\begin{proposition}\label{prop:flow}
-Let $g \colon \{-1,1\}^n \to \{0,1\}$ have mean $c \in (0, 1/2)$, set $f = 2g - 1$ ($m = -\E[f] = 1 - 2c \in (0, 1)$), and write $u = -T_\rho f = 1 - 2 T_\rho g$ (so $\E[u] = m$). Suppose $\Delta(\rho_0) > 0$ at an anchor $\rho_0 \in (0, 1)$. If $\Delta(\rho_1) \le 0$ for some $\rho_1 \in (0, \rho_0)$, then there exists a crossing $\rho \in [\rho_1, \rho_0)$ satisfying simultaneously
+\begin{proposition}[Semigroup continuation and shifted spectral gap]\label{prop:flow}
+Let $g \colon \{-1, 1\}^n \to \{0, 1\}$ be a monotone non-dictator of mean $c \in (0, 1/2]$, set $f = 2g - 1$ with signed imbalance $m = 1 - 2c \in [0, 1)$, and write $u = -T_\rho f = 1 - 2T_\rho g$ (so $\E[u] = m$). Suppose $\Delta(\rho_0) > 0$ at an anchor $\rho_0 \in (0, 1)$. If $\Delta(\rho_1) \le 0$ for some $\rho_1 \in (0, \rho_0)$, then there exists a crossing $\rho \in [\rho_1, \rho_0)$ satisfying simultaneously
 \begin{equation}\label{eq:crossing}
   D(m) - \E[D(u)] = v(\rho)
   \qquad\text{and}\qquad
   \calE_{s_1}(u) \le \Kflow(\rho).
 \end{equation}
-For every $\rho \in (0, 1)$, the following hold:
+Moreover, for every $\rho \in (0, 1)$, $\gamma > 0$, and $\lambda \in (2, 4]$, $Q_\lambda'(\rho) < 0$ on $(0, 1)$ with $\lim_{\rho \to 0^+} Q_\lambda(\rho) = \frac{\sqrt{2}}{8}(\lambda - 2) > 0$, and the following bounds hold:
 \begin{enumerate}
-\item For any odd $C^1$ function $\widetilde{F} \colon (-1, 1) \to \R$ satisfying $|\widetilde{F}'(t)| \le b(t) = \sqrt{\varphi'(t)}$ on $(-1, 1)$, we have $\calE_{s_1}(u) \ge \calE_2(\widetilde{F}(u)) = \sum_{|S| \ge 1} |S|\,\widehat{\widetilde{F}(u)}(S)^2$.
-\item Taking $\widetilde{F} = F$ yields the one-dimensional spectral-gap bound
+\item For any odd $C^1$ function $\widetilde{F} \colon (-1, 1) \to \R$ satisfying $|\widetilde{F}'(t)| \le b(t)$ on $(-1, 1)$ (including $\widetilde{F} = F$) and $\beta = \gamma b(m)$,
+\begin{equation}\label{eq:alg-sg}
+  \calE_{s_1}(u) \ge \calE_2\bigl(\widetilde{F}(u)\bigr) \ge \E\!\left[2\beta(u - m)\bigl(\widetilde{F}(u) - \widetilde{F}(m)\bigr) - \frac{1}{2}\beta^2(u - m)^2\right] - 2\beta^2\rho^2 W_1(g).
+\end{equation}
+\item Taking $\widetilde{F} = F$ in~\eqref{eq:alg-sg} gives
 \begin{equation}\label{eq:1d-pe}
-  \calE_{s_1}(u) \ge 3\bigl(D(m) - \E[D(u)]\bigr) - \frac{1}{2}b(m)^2\rho^2\Bigl((1 - \rho^4)W_1(f) + \rho^4(1 - m^2)\Bigr) + \E\bigl[\Psi_{s_1}(u; m)\bigr],
+  \calE_{s_1}(u) \ge \lambda\bigl(D(m) - \E[D(u)]\bigr) - 2\gamma^2 b(m)^2 \rho^2 W_1(g) + \E\bigl[\Psi_{\gamma, \lambda}(u; m)\bigr],
 \end{equation}
-where $\Psi_{s_1}(m; m) = \partial_z\Psi_{s_1}(m; m) = 0$ and
+where $\Psi_{\gamma, \lambda}(m; m) = \partial_z\Psi_{\gamma, \lambda}(m; m) = 0$ and
 \begin{equation}\label{eq:psi-d2}
-  \partial_z^2 \Psi_{s_1}(z; m) = 4 b(m)b(z) + 2 b(m)(z - m)b'(z) - b(m)^2 - 3 b(z)^2.
+  \partial_z^2 \Psi_{\gamma, \lambda}(z; m) = 4\gamma b(m)b(z) + 2\gamma b(m)(z - m)b'(z) - \gamma^2 b(m)^2 - \lambda b(z)^2.
 \end{equation}
-Hence, for any $C \ge 0$, if $\partial_z^2\Psi_{s_1}(z; m) + 12 C(z - m)^2 \ge 0$ for all $z \in (-1, 1)$, then $\Psi_{s_1}(z; m) + C(z - m)^4 \ge 0$ for all $z \in [-1, 1]$.
-\item On $(0, 1)$, $Q_1(\rho) = (3v(\rho) - \Kflow(\rho))/\rho^2$ is strictly decreasing.
+For any $C \ge 0$ and $m \ge 0$, $g_C(m, z) = \partial_z^2\Psi_{\gamma, \lambda}(z; m) + 12C(z - m)^2$ obeys $g_C(m, -z) - g_C(m, z) = 4\gamma m b(m)b'(z) + 48 C m z \ge 0$ on $z \in [0, 1)$, so $g_C(m, z) \ge 0$ on $[0, 1)$ implies $\Psi_{\gamma, \lambda}(z; m) + C(z - m)^4 \ge 0$ on $[-1, 1]$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-By evenness of $D$ and oddness of $\varphi$, $u = -T_\rho f$ shares $\E[D(\cdot)]$ and $\calE_{s_1}(\cdot)$ with $T_\rho f$. Because $\Delta$ is continuous on $[0, 1]$, smooth on $(0, 1)$, and positive at $\rho_0$, the last crossing $\rho = \sup\{s \in [\rho_1, \rho_0] : \Delta(s) \le 0\}$ lies in $[\rho_1, \rho_0)$ with $\Delta(\rho) = 0$ and $\Delta'(\rho) \ge 0$. Under the Ornstein--Uhlenbeck generator $Lh(x) = \frac{1}{2}\sum_{i=1}^n(h(x) - h(x^{\oplus i}))$, we have $\frac{d}{d\rho}T_\rho f = \frac{1}{\rho}L T_\rho f$. Differentiating $\E[D(T_\rho f)]$ with $D' = -\varphi$ and symmetrizing across edges gives $\frac{d}{d\rho}\E[D(T_\rho f)] = -\frac{1}{\rho}\calE_{s_1}(u)$. Since $v'(\rho) = \varphi(\rho)$, we get $\rho\Delta'(\rho) = \Kflow(\rho) - \calE_{s_1}(u) \ge 0$, proving~\eqref{eq:crossing}.
+Because $\Delta$ is continuous on $[0, 1]$, smooth on $(0, 1)$, and positive at $\rho_0$, the last crossing $\rho = \sup\{s \in [\rho_1, \rho_0] : \Delta(s) \le 0\}$ lies in $[\rho_1, \rho_0)$ with $\Delta(\rho) = 0$ and $\Delta'(\rho) \ge 0$. Under the Ornstein--Uhlenbeck generator $Lh(x) = \frac{1}{2}\sum_{i=1}^n (h(x) - h(x^{\oplus i}))$, differentiating $\E[D(T_\rho f)]$ with $\frac{d}{d\rho}T_\rho f = \frac{1}{\rho} L T_\rho f$ and $D' = -\varphi$ gives $\frac{d}{d\rho}\E[D(T_\rho f)] = -\frac{1}{\rho}\calE_{s_1}(u)$ by edge symmetrization; since $v'(\rho) = \varphi(\rho)$, we obtain $\rho\Delta'(\rho) = \Kflow(\rho) - \calE_{s_1}(u) \ge 0$, proving~\eqref{eq:crossing}.
 
-For~(1), along any cube edge with values $x_a < x_b$ in $(-1, 1)$, $|\widetilde{F}'| \le \sqrt{\varphi'}$ and Cauchy--Schwarz give $(\widetilde{F}(x_b) - \widetilde{F}(x_a))^2 = (\int_{x_a}^{x_b} \widetilde{F}'(t)\,dt)^2 \le (\varphi(x_b) - \varphi(x_a))(x_b - x_a)$; averaging over edges yields $\calE_{s_1}(u) \ge \calE_2(\widetilde{F}(u))$.
+For~(1), along any cube edge with values $a < b$ in $(-1, 1)$, Cauchy--Schwarz gives $(\widetilde{F}(b) - \widetilde{F}(a))^2 \le \bigl(\int_a^b \varphi'(t)\,dt\bigr)(b - a)$, whence $\calE_{s_1}(u) \ge \calE_2(\widetilde{F}(u)) = \sum_{|S| \ge 1} |S|\widehat{H}(S)^2$ for $H = \widetilde{F}(u) - \widetilde{F}(m)$. Completing the square level by level via $|S|\widehat{H}(S)^2 \ge 2\beta\widehat{u}(S)\widehat{H}(S) - \frac{1}{2}\beta^2\widehat{u}(S)^2$ for $|S| \ge 2$ and $\widehat{H}(S)^2 \ge 2\beta\widehat{u}(S)\widehat{H}(S) - \beta^2\widehat{u}(S)^2$ for $|S| = 1$, and noting $\sum_{|S|=1} \widehat{u}(S)^2 = 4\rho^2 W_1(g)$, proves~\eqref{eq:alg-sg}.
 
-For~(2), set $H = F(u) - F(m)$. Because $u - m$ has mean zero, Parseval gives $\E[2b(m)(u - m)H - \frac{1}{2}b(m)^2(u - m)^2] = \sum_{|S|\ge 1}(2b(m)\widehat{u}(S)\widehat{H}(S) - \frac{1}{2}b(m)^2\widehat{u}(S)^2)$. Completing the square level by level yields
-\begin{align*}
-  |S|\widehat{H}(S)^2 - \left(2b(m)\widehat{u}(S)\widehat{H}(S) - \frac{1}{2}b(m)^2\widehat{u}(S)^2\right) &\ge 2\left(\widehat{H}(S) - \frac{1}{2}b(m)\widehat{u}(S)\right)^2 \ge 0 && (|S| \ge 2), \\
-  \widehat{H}(S)^2 - \Bigl(2b(m)\widehat{u}(S)\widehat{H}(S) - b(m)^2\widehat{u}(S)^2\Bigr) &= \Bigl(\widehat{H}(S) - b(m)\widehat{u}(S)\Bigr)^2 \ge 0 && (|S| = 1).
-\end{align*}
-Summing over nonempty $S$, applying $\sum_{|S|=1}\widehat{u}(S)^2 = \rho^2 W_1(f) \le \rho^2((1-\rho^4)W_1(f) + \rho^4(1 - m^2))$ (since $W_1(f) \le \Var(f) = 1 - m^2$, retaining the slightly conservative $\rho^4(1-m^2)$ term to match the odd-variance envelope certified by the companion verifier), and adding $3\E[V_m(u)] = 3(D(m) - \E[D(u)])$ proves~\eqref{eq:1d-pe}.
-
-To establish the second-derivative criterion, we differentiate $\Psi_{s_1}(z; m)$ using $F' = b$, $V_m'(z) = \varphi(z) - \varphi(m)$, and $V_m'' = b^2$:
-\[
-  \partial_z\Psi_{s_1}(z; m) = 2b(m)\bigl(F(z) - F(m)\bigr) + 2b(m)(z - m)b(z) - b(m)^2(z - m) - 3\bigl(\varphi(z) - \varphi(m)\bigr),
-\]
-which vanishes at $z = m$, and differentiating once more yields~\eqref{eq:psi-d2}. Integrating $\partial_z^2[\Psi_{s_1}(z; m) + C(z-m)^4] \ge 0$ twice from $z = m$ gives $\Psi_{s_1}(z; m) + C(z-m)^4 \ge 0$ on $(-1, 1)$, and continuity extends the bound to $[-1, 1]$.
-
-For~(3), $N(\rho) = \rho^3 Q_1'(\rho) = 4\rho\varphi(\rho) - \rho^2\varphi'(\rho) - 6v(\rho)$ satisfies $N(0) = N'(0) = 0$ and $N''(\rho) = -\rho^2\varphi'''(\rho) < 0$ on $(0, 1)$, so $Q_1' < 0$.
+Statement~(2) follows by adding $\lambda\E[V_m(u)] = \lambda(D(m) - \E[D(u)])$, differentiating~\eqref{eq:psi-Q-def} twice, using evenness of $b$ and oddness of $b' \ge 0$ on $[0, 1)$, and integrating twice from $z = m$. Finally, writing the Taylor series $\varphi(t) = \sum_{k=0}^\infty c_{2k+1} t^{2k+1}$ ($c_{2k+1} > 0$) gives $Q_\lambda(\rho) = \sum_{k=0}^\infty (\frac{\lambda}{2k+2} - 1)c_{2k+1}\rho^{2k}$, whose coefficients are nonpositive for $k \ge 1$ and strictly negative for all $k \ge 2$ whenever $\lambda \le 4$; hence $Q_\lambda'(\rho) < 0$ on $(0, 1)$.
 \end{proof}
 
-\section{Upper half: 11-cell, 2-deck linear-shifted induction}
+\section{High correlation \texorpdfstring{$[9/10, 1)$}{[9/10, 1)}: one universal pure-square-root band}
 
-Following Proposition~4.16 of~\cite{JMW26}, we parameterize $\rho \in (0, 1)$ by $s_\rho = \sqrt{1 - \rho^2} = 2\sqrt{d(1-d)}$ and $r = \sqrt{1 + s_\rho} \in (1, \sqrt{2})$, so $s_\rho = r^2 - 1$ and $s_1(d) = r - 1$. Given rational $(L_G, U_G, V_G)$ with $\lambda_G(h) = L_G + U_G h + V_G h^2 > 0$ on $[0, 1]$ and $h_G(p) = 2\sqrt{p(1-p)}$, set
+In the geometric-mean induction of~\cite{JMW26} (Theorem~3.10), holding the pair-mixing weight $\alpha$ constant forces nineteen separate $d$-bands across $(0, 1/20]$ because the small-$p$ corner and the bulk inductive step compete across scales (a single constant-$\alpha$ band fails at $d \ge 0.0063$). Conversely, letting $\alpha(s)$ vary affinely in $s = b_T(d)$ breaks $s$-concavity of the inductive coefficients once the slope exceeds $0.072$, destroying the exact two-endpoint reduction. We eliminate both obstructions simultaneously by noticing that $\Kode(d) = 4d(1-d)/b_T(d)^2$ equals $(1 + s/4)^2$ identically and by parameterizing the \emph{reciprocal dual ratio} $p_2(s) = (1 - \alpha(s))/\Lambda(s)$ affinely in $s$.
+
+Fix the exact rational kernel parameters $(L, U, V) = (84/125, -87/500, 197/1000)$, so $\lambda(h) = L + U h + V h^2 \ge L - U^2/(4V) = 499260/788000 > 633/1000$ on $\R$, and define on $p \in [0, 1]$:
 \[
-  \Gmid(p) = s_1(p)\,\frac{2p + h_G(p)\lambda_G(h_G(p))}{1 + h_G(p)\lambda_G(h_G(p))}, \qquad p \in [0, 1],
+  G(p) = b_T(p)\!\left(1 + \frac{2p - 1}{1 + b_T(p)\,\lambda(b_T(p))}\right),
+  \qquad
+  f_{\mathrm{sh}}(p) = p - \frac{G(p)}{4L}.
 \]
-which satisfies $\Gmid(0) = \Gmid(1) = 0$, $\Gmid \ge 0$, $\Gmid(p) + \Gmid(1-p) = 2s_1(p)$, and $\Gmid'(0^+) = 2L_G > 0$. To introduce our linear shift, for rational $\beta \ge 0$ and $\alpha \in [0, 1]$, we put $\widetilde{G}(p) = \Gmid(p) + \beta p$ and $\widetilde{S}(p_0, p_1) = \alpha\widetilde{G}(p_1) + (1-\alpha)\widetilde{G}(p_0)$.
+Then $G(0) = G(1) = 0$, $G(p) + G(1 - p) = 2 b_T(p)$, $G'(0^+) = 4L$, and $G''(p) < 0$ on $(0, 1)$ (certified across $288$ \texttt{Arb} intervals in our archive). For monotone $g$ and its monotone dual $g^*(x) = 1 - g(-x)$, define $y(g) = \E[G(T_\rho g)]/b_T(d)$ and $z(g) = y(g^*) = \E[G(1 - T_\rho g)]/b_T(d)$, so $(y(g) + z(g))/2 = \E[s_1(T_\rho g)]/s_1(d)$.
 
-\begin{proposition}\label{prop:upper}
-Set $r_{\min} = 599/500$ and $r_{\max} = 547/400$, with corresponding correlations $\rho_+ = \rho(r_{\min}) = 0.90033187\dots > 9/10$ and $\rho_- = \rho(r_{\max}) = 0.49295245\dots < \rho_0 = 493/1000$. For every $n \ge 1$, every $\rho \in [\rho_-, 1)$, and every monotone Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$ of mean $c \in (0, 1/2)$, strict inequality~\eqref{eq:strict-goal} holds. In particular, $\Delta(\rho_0) > 0$.
+\begin{lemma}[Exact $\Kode(d)$ cancellation and universal one-band $s$-concavity]\label{lem:huniv}
+Fix exact rationals $\mu_0 = 161/200$, $\Lambda_0 = 203/250$, $p_{2,0} = 237/1000$, and $p_{2,1} = 23/100$, and put $r_0 = \mu_0/\Lambda_0 = 805/812$. For $d \in (0, 1/20]$ with $s = b_T(d) \in (0, b_T(1/20)]$, define
+\[
+  \mu(s) = \mu_0\!\left(1 + \frac{s}{4}\right)^{\!2},
+  \qquad
+  \Lambda(s) = \Lambda_0\!\left(1 + \frac{s}{4}\right)^{\!2},
+  \qquad
+  p_2(s) = p_{2,0} + p_{2,1} s,
+  \qquad
+  \alpha(s) = 1 - \Lambda(s)\,p_2(s).
+\]
+Then:
+\begin{enumerate}
+\item We have $4d(1 - d) = s^2(1 + s/4)^2$, so $\mu(s) b_T(d)^2 = 4\mu_0 d(1 - d)$ identically. Furthermore, $\alpha(s) \in [0.67802, 0.80756] \subset (1/2, 1)$ and $\Lambda(s) \ge 203/250 > 1/2$ across $[0, b_T(1/20)]$.
+\item Suppose the pointwise two-point inequality
+\begin{equation}\label{eq:c2}
+  D_{\mathrm{pair}}(\xi_0, \xi_1; d)\Bigl(S_{\mathrm{pair}}(\xi_0, \xi_1; s) + \Lambda(s)\,D_{\mathrm{pair}}(\xi_0, \xi_1; d)\Bigr) \ge 4\mu_0\,d(1 - d)\bigl(f_{\mathrm{sh}}(\xi_1) - f_{\mathrm{sh}}(\xi_0)\bigr)^2
+\end{equation}
+holds for $0 \le \xi_0 < \xi_1 \le 1$, where $D_{\mathrm{pair}} = \frac{1}{2}(G((1-d)\xi_0 + d\xi_1) + G(d\xi_0 + (1-d)\xi_1) - G(\xi_0) - G(\xi_1))$ and $S_{\mathrm{pair}} = \alpha(s)G(\xi_1) + (1-\alpha(s))G(\xi_0)$. For any monotone $g$ split along an active coordinate into fibers $g_0 \le g_1$ with $x = \E[g_1 - g_0]$ and any $t_1, t_2 \in [0, 1)$, setting $p_1(s) = \alpha(s)/\Lambda(s)$ and
+\[
+  c_0(t) = \sqrt{r_0(1 - t^2)},
+  \qquad
+  c_1(t, s) = \frac{1}{2} - \frac{1 - t}{2}p_1(s) - \frac{s}{4L}c_0(t),
+  \qquad
+  c_2(t, s) = \frac{1}{2} - \frac{1 - t}{2}p_2(s) + \frac{s}{4L}c_0(t),
+\]
+whenever $c_1(t_j, s), c_2(t_j, s) > 0$ for $j = 1, 2$, we have
+\begin{equation}\label{eq:gm-rec}
+  \sqrt{y(g)z(g)} \ge A(s)\sqrt{y(g_1)z(g_1)} + B(s)\sqrt{y(g_0)z(g_0)} + \sqrt{c_0(t_1)c_0(t_2)}\,x,
+\end{equation}
+where $A(s) = \sqrt{c_1(t_1, s)c_2(t_2, s)}$ and $B(s) = \sqrt{c_2(t_1, s)c_1(t_2, s)}$.
+\item For fixed $t_1, t_2 \in [0, 1)$, $c_1(t_j, s)$ is strictly concave in $s$ and $c_2(t_j, s)$ is affine in $s$. Hence if $c_1(t_j, s), c_2(t_j, s) > 0$ at both endpoints $s \in \{0, b_T(1/20)\}$, they stay strictly positive on $[0, b_T(1/20)]$, $A(s)$ and $B(s)$ are concave on $[0, b_T(1/20)]$, and $s \mapsto A(s)u_+ + B(s)u_- + \sqrt{c_0(t_1)c_0(t_2)}\,x$ ($u_\pm \ge 0$) attains its minimum at $s \in \{0, b_T(1/20)\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Squaring $1 + s/2 = \sqrt{d} + \sqrt{1-d}$ gives $2\sqrt{d(1-d)} = s + s^2/4 = s(1 + s/4)$, and squaring again gives $4d(1-d) = s^2(1 + s/4)^2$; monotonicity of $\Lambda(s)$ and $p_2(s)$ on $[0, b_T(1/20)]$ yields the bounds on $\alpha(s)$ and $\Lambda(s)$.
+
+For~(2), set $\xi_j = T_\rho g_j$, $y_j = y(g_j)$, $z_j = z(g_j)$, $D_{\mathrm{avg}} = \E[D_{\mathrm{pair}}(\xi_0, \xi_1; d)]/s$, and $W = x - \frac{s}{4L}(y_1 - y_0)$. Then $y(g) = (y_1 + y_0)/2 + D_{\mathrm{avg}}$ and $\E[f_{\mathrm{sh}}(\xi_1) - f_{\mathrm{sh}}(\xi_0)] = W$. Dividing~\eqref{eq:c2} by $s^2$, using $\mu(s)s^2 = 4\mu_0 d(1-d)$, and applying Cauchy--Schwarz yields $D_{\mathrm{avg}}(w + \Lambda D_{\mathrm{avg}}) \ge \mu W^2$ with $w = \alpha y_1 + (1-\alpha)y_0$. Completing the square gives $(2\Lambda D_{\mathrm{avg}} + w)^2 \ge w^2 + 4\Lambda\mu W^2$, so for $u_1 = \sqrt{1 - t_1^2}$, $2\Lambda D_{\mathrm{avg}} + w \ge t_1 w + 2u_1\sqrt{\Lambda\mu}\,W$. Rearranging and adding $(y_1 + y_0)/2$ yields
+\[
+  y(g) \ge c_1(t_1, s)\,y_1 + c_2(t_1, s)\,y_0 + c_0(t_1)\,x.
+\]
+Applying the same estimate to the dual $g^*$ (which swaps the fibers, sending $y_1 \mapsto z_0$ and $y_0 \mapsto z_1$) with $t_2$ gives $z(g) \ge c_2(t_2, s)\,z_1 + c_1(t_2, s)\,z_0 + c_0(t_2)\,x$. Multiplying these two positive lower bounds and applying Cauchy--Schwarz to the three-term product proves~\eqref{eq:gm-rec}.
+
+For~(3), $p_1(s) = \Lambda_0^{-1}(1 + s/4)^{-2} - p_2(s)$ has $p_1''(s) = \frac{3}{8\Lambda_0(1+s/4)^4} > 0$, so $\partial_s^2 c_1 = -\frac{1-t}{2}p_1''(s) < 0$ while $\partial_s^2 c_2 \equiv 0$. Since the geometric mean of two positive concave functions is concave by Cauchy--Schwarz, $A(s)$ and $B(s)$ are concave on $[0, b_T(1/20)]$.
+\end{proof}
+
+To close the induction with pure-$\sqrt{\cdot}$ algebra, put $t(c) = 1 - 2\sqrt{c(1-c)} = \frac{(1-2c)^2}{1 + 2\sqrt{c(1-c)}} \in [0, 1]$ on $c \in [0, 1/2]$ and define
+\[
+  \Ysqrt(c) = 1 - \frac{15711}{10000}t + \frac{381}{1000}t^2 + \frac{629}{10000}t^3 + \frac{1837}{10000}t^4 - \frac{889}{5000}t^5 + \frac{239}{2000}t^6.
+\]
+Because $\Ysqrt$ is nonzero at $c = 0$ ($\Ysqrt(0) = -9/5000$) and has nonzero $t$-derivative at $t = 1$ ($-36/625$), its slope $\Ysqrt'(c)$ and curvature product $-\Ysqrt(c)\Ysqrt''(c)$ blow up in magnitude as $c \to 0^+$ (like $c^{-1/2}$ and $c^{-3/2}$, respectively). We therefore splice $\Ysqrt$ onto a linear tail $\kappa_0 c$ on $[0, 1/256]$ via an intermediate collar $[1/256, 1/4]$ so that the combined profile is globally $C^{1,1}$ with $\Ssqrt(0) = 0$ and zero curvature on the small-$c$ collar. At the dyadic knots $a_1 = 1/256$ and $a_2 = 1/4$, set $Y_j = \Ysqrt(a_j)$, $Y'_j = \Ysqrt'(a_j)$, $W_j = Y_j - a_j Y'_j$, $\rho_{\mathrm{iso}} = W_2/(W_2 - W_1) \in \Q(\sqrt{3}, \sqrt{255})$, and $\kappa_0 = Y'_2 + \rho_{\mathrm{iso}}(Y'_1 - Y'_2) \in \Q(\sqrt{3}, \sqrt{255})$. Define $\Ssqrt(1-c) = \Ssqrt(c)$ and
+\[
+  \Ssqrt(c) = \begin{cases}
+    \kappa_0 c, & c \in [0, 1/256], \\
+    \kappa_0 c - \rho_{\mathrm{iso}}\bigl(Y_1 + Y'_1(c - 1/256) - \Ysqrt(c)\bigr), & c \in [1/256, 1/4], \\
+    \Ysqrt(c), & c \in [1/4, 1/2].
+  \end{cases}
+\]
+Our companion pure-$\sqrt{\cdot}$ verifier certifies the curvature bound $0 < -\Ssqrt(c)\Ssqrt''(c)/8 < K_{\mathrm{sup}}$, where $K_{\mathrm{sup}} = 7925/10000$, on $[1/256, 1/2]$ ($220$ centered leaves). It also certifies the profile-to-deficit inequality $s_1(1/20)(1 - \Ssqrt(c)) < s_1(1/2) - s_1(c)$ for all $c \in (0, 1/2)$ by verifying $H_{\mathrm{def}}''(c) = -s_1''(c) + s_1(1/20)\Ssqrt''(c) > 0$ (analytically on $(0, 1/256)$ where $\Ssqrt'' = 0$ and in $17$ leaves on $[1/256, 1/2]$, with $H_{\mathrm{def}}(1/2) = H'_{\mathrm{def}}(1/2) = 0$).
+
+\begin{proposition}[One-band universal high-correlation closure]\label{prop:high-rho}
+For every $n \ge 1$, every $\rho \in [9/10, 1)$ ($d \in (0, 1/20]$), and every monotone Boolean function $g \colon \{-1, 1\}^n \to \{0, 1\}$ of mean $c \in [0, 1]$, we have $\sqrt{y(g)z(g)} \ge \Ssqrt(c)$, with strict inequality unless $g$ is constant or a monotone dictator. Consequently, strict inequality~\eqref{eq:strict-goal} holds for every monotone non-dictator Boolean $g$ with $c \in (0, 1/2]$ and $\rho \in [9/10, 1)$.
 \end{proposition}
 
 \begin{proof}
-We certify $\E[\Gmid(T_\rho g)] \ge (r - 1)\widehat{B}(y)$ for every monotone Boolean $g$ of signed mean $y = \E[f] \in [-1, 1]$ across $11$ contiguous rational $r$-cells $[r_0, r_1]$ spanning $[599/500, 547/400]$ in two decks (Table~\ref{tab:upper}), each carrying a profile polynomial $\widehat{B}(y) = (1 - y^2)P(y)$ with $\widehat{B}(0) = 1$ and $P > 0$ on $[-1, 1]$.
+We induct on the number of active coordinates $|\act(g)|$ using the universal band of Lemma~\ref{lem:huniv}. Constant functions and dictators ($|\act(g)| \le 1$) hold with equality, and all $15$ non-constant, non-dictator monotone functions on three variables ($M(3) = 20$) are certified strictly across the interval $d \in (0, 81/1600] \supset (0, 1/20]$ in our pure-$\sqrt{\cdot}$ archive (minimum margin at least $0.028239$).
 
-To push the lower deck past $\rho_0 = 493/1000$, we upgrade the minimal active influence ceiling from $b_4$ to $b_6$: tightening the peak influence ceiling from $3/8$ to $5/16$ by raising the base-case exhaustion from $7$ $S_3$-orbits to $207$ $S_5$-orbits shrinks the inductive domain $\Omega_6$ inside $\Omega_4$ enough to sustain the polynomial margin all the way to $r_{\max} = 547/400$. If monotone $f$ has signed mean $y$ and at least $k \in \{4, 6\}$ active coordinates $i_1, \dots, i_k$ with minimal active influence $x > 0$, testing against the Rademacher sum $Z_k = X_{i_1} + \dots + X_{i_k}$ gives $kx \le \E[f(X)Z_k] = ty + \E[f(X)(Z_k - t)] \le ty + \E[|Z_k - t|]$ for all $t \in \R$. Evaluating at the parity-matched integers $t = 2j - k$ ($j = 0, \dots, k$) yields the piecewise-linear ceilings
-\[
-  b_4(y) = \min\!\left\{\frac{3}{8},\; \frac{9}{16} - \frac{|y|}{2},\; 1 - |y|\right\},
-  \qquad
-  b_6(y) = \min\!\left\{\frac{5}{16},\; \frac{5}{12} - \frac{|y|}{3},\; \frac{65}{96} - \frac{2|y|}{3},\; 1 - |y|\right\}.
-\]
-
-Splitting $g$ along an active coordinate attaining $x$ into monotone fibers $g_0 \le g_1$ (signed means $y \mp x$) and putting $p_j = T_\rho g_j$, the noise-averaged values $(1-d)p_1 + d p_0$ and $d p_1 + (1-d)p_0$ have midpoint $(p_0 + p_1)/2$. The linear term $\beta p$ is therefore identically invariant under coordinate averaging: $\E[\widetilde{G}(T_\rho g)] = \frac{1}{2}(\E[\widetilde{G}(p_0)] + \E[\widetilde{G}(p_1)]) + \E[\Dmid(p_0, p_1)]$, where $\Dmid(p_0, p_1) = s_\rho^2 z^2 \Kmid$ ($z = p_1 - p_0$) is the midpoint increment of $\Gmid$ and $\wmid(p_0, p_1) = z - (\Gmid(p_1) - \Gmid(p_0))/(2L_G) = z\Tmid$. Given positive rational cell parameters $\Lambda, \mu > 0$ and a noise interval $[d_0, d_1] \subset (0, 1/2)$, the pointwise pair inequality~(S1),
-\begin{equation}\label{eq:s1}
-  \Delta_G = \Kmid\bigl(\widetilde{S} + \Lambda \Dmid\bigr) - \mu \Tmid^2 \ge 0
-  \qquad (0 \le p_0 < p_1 \le 1,\; d \in [d_0, d_1]),
+Suppose $|\act(g)| \ge 4$ and choose an active coordinate attaining the minimal active influence $x = \E[g_1 - g_0] > 0$. Testing $f = 2g - 1$ (signed mean $y = 2c - 1$) against the four-variable Rademacher sum $Z_4 = X_{i_1} + \dots + X_{i_4}$ at $t \in \{0, \pm 2, \pm 4\}$ via $4x \le \E[f Z_4] \le ty + \E[|Z_4 - t|]$ yields the ceiling
+\begin{equation}\label{eq:b4}
+  0 < x \le b_4(y) = \min\!\left\{\frac{3}{8},\; \frac{9}{16} - \frac{|y|}{2},\; 1 - |y|\right\}.
 \end{equation}
-implies by Cauchy--Schwarz that
+In the companion pure-$\sqrt{\cdot}$ module (strictly audited to use zero $\ln/\exp$), continuous ball arithmetic certifies three components across the entire band $d \in (0, 1/20]$:
+\begin{enumerate}
+\item \emph{Pairwise inequality~\eqref{eq:c2} ($11{,}976$ leaves):} Writing $\delta = \sqrt{d} \in [0, 28/125]$ (since $(28/125)^2 = 784/15625 > 1/20$) makes $s(\delta)$, $\Lambda(\delta)$, and $\alpha(\delta)$ analytic down to $\delta = 0$. Since $(13/16)^2 + (19/32)^2 = 1037/1024 > 1$, three closed coordinate boxes---$(\xi_0, \xi_1) = (u^2 v^2, v^2)$ and $(1 - \xi_1, 1 - \xi_0) = (u^2 v^2, v^2)$ with $v \in [0, 13/16]$, plus $(\xi_0, 1 - \xi_1) = (l^2, u^2)$ with $l, u \in [0, 19/32]$---cover $\{0 \le \xi_0 < \xi_1 \le 1\}$, with exact two-triangle polar blow-ups at $(u, \delta) = (0, 0)$ desingularizing~\eqref{eq:c2} completely under quadratic Taylor models in three variables and shared divided differences.
+\item \emph{Small-$x$ and linear collar ($64$ $s$-subintervals):} When $c \in (0, 1/512]$ (where $c \pm x/2 \in [0, 1/256]$ lies in the linear piece $\Ssqrt(p) = \kappa_0 p$) or $x \le 0.002\,\Ssqrt(c)$ on $c \in [1/512, 1/2]$, taking symmetric $t_1 = t_2$ in~\eqref{eq:gm-rec} and balancing $\sqrt{1 - t_1^2}$ against $x$ using the curvature ceiling $K_{\mathrm{sup}} = 7925/10000$ gives strict margin ($\ge 0.002112$) across all $s \in [0, b_T(1/20)]$.
+\item \emph{Bulk inductive step ($3{,}757$ leaves):} On $c \in [1/512, 1/2]$ and $x \in [0.002\,\Ssqrt(c), b_4(2c - 1)]$, Lemma~\ref{lem:huniv}(3) reduces the induction to verifying
 \[
-  \E[\Dmid] \ge \frac{s_\rho^2 \mu (\E[\wmid])^2}{\E[\widetilde{S}] + \Lambda \E[\Dmid]},
+  A(s)\Ssqrt(c + x/2) + B(s)\Ssqrt(c - x/2) + \sqrt{c_0(t_1)c_0(t_2)}\,x > \Ssqrt(c)
 \]
-where $\E[\widetilde{S}] = \alpha\E[\Gmid(p_1)] + (1-\alpha)\E[\Gmid(p_0)] + \beta((1+y)/2 + (\alpha - 1/2)x)$. Because $\beta$ enters solely as an additive constant in the denominator $\E[\widetilde{S}]$, the partial derivatives with respect to $\E[\Gmid(p_j)]$ are unchanged. Consequently, the monotonicity condition~(S5),
+at the two endpoints $s \in \{0, b_T(1/20)\}$ for explicit witnesses $t_1, t_2 \in (0, 1)$, certified continuously via third-order Taylor models with exact mean-value remainder cancellation.
+\end{enumerate}
+By induction, every monotone non-constant non-dictator $g$ satisfies $\sqrt{y(g)z(g)} > \Ssqrt(c)$. AM--GM and the profile-to-deficit inequality (which strengthens as $s_1(d) \le s_1(1/20)$ decreases) then give
 \[
-  1 - \frac{\max(\alpha, 1-\alpha)}{\Lambda} - \frac{r_1^2 - 1}{L_G}\sqrt{\frac{\mu}{\Lambda}} > 0,
+  \E\bigl[s_1(T_\rho g)\bigr] = s_1(d)\,\frac{y(g) + z(g)}{2} \ge s_1(d)\sqrt{y(g)z(g)} > s_1(d)\,\Ssqrt(c) \ge s_1(c) - \bigl(s_1(1/2) - s_1(d)\bigr),
 \]
-guarantees that substituting the inductive lower bounds $(r-1)\widehat{B}(y \mp x)$ only weakens the inequality.
-
-To desingularize~\eqref{eq:s1} at the boundary, note that $(13/16)^2 + (19/32)^2 = 1037/1024 > 1$, so three closed coordinate boxes cover $0 \le p_0 < p_1 \le 1$ and remove every corner and diagonal singularity via exact divided differences.
-
-Near the upper corner $p_0 = 1 - \eta^2$, $p_1 = 1 - \eta^2\xi^2$ ($\eta \in [0, 13/16]$, $\xi \in [0, 1]$), writing $\Gmid(1 - \eta^2) = \eta R(\eta)$ with smooth $R > 0$ gives $\Kmid = Z_2/\eta^3$ (smooth $Z_2 > 0$ up to $\eta = 0$), $\Dmid = O(\eta)$, and $\Tmid = O(\eta^{-1})$. The asymptotic contrast between unshifted and shifted surrogates is then immediate:
-\begin{align*}
-  \beta = 0:\quad & \widetilde{S} = O(\eta) \implies \eta^2 \Delta_G\big|_{\eta=0} = \lim_{\eta\to 0^+}\!\left(\frac{Z_2(\widetilde{S} + \Lambda\Dmid)}{\eta} - \mu\eta^2\Tmid^2\right), \\
-  \beta > 0:\quad & \widetilde{S} = \beta + O(\eta) \implies \eta^3 \Delta_G\big|_{\eta=0} = \beta Z_2\big|_{\eta=0} > 0,
-\end{align*}
-so any $\beta > 0$ removes the $\eta \to 0$ boundary ceiling altogether.
-
-For the shifted polynomial inductive step~(S3), define the divided differences
-\[
-  C(y, x) = \frac{\widehat{B}(y+x) - \widehat{B}(y-x)}{2x},
-  \qquad
-  A(y, x) = \frac{\widehat{B}(y) - \frac{1}{2}\bigl(\widehat{B}(y+x) + \widehat{B}(y-x)\bigr)}{x^2}
-\]
-on the inductive domain $\Omega_k = \{(y, x) : |y| \le 1,\; 0 \le x \le b_k(y)\}$. Substituting the inductive bounds $\E[\Gmid(p_0)] \ge (r-1)\widehat{B}(y-x)$ and $\E[\Gmid(p_1)] \ge (r-1)\widehat{B}(y+x)$ into the Cauchy--Schwarz bound above and dividing through by $x^2(r-1)^2$ shows that the inductive step holds for every $r \in [r_0, r_1]$ and $(y, x) \in \Omega_k$ whenever $1 - \frac{r_1 - 1}{L_G} C > 0$ and, whenever $A > 0$,
-\begin{equation}\label{eq:s3-shifted}
-  \mu(r+1)^2\left(1 - \frac{r-1}{L_G} C\right)^2 > A\!\left(\widehat{B}(y) + \frac{\beta}{r-1}\left(\frac{1+y}{2} + \Bigl(\alpha - \frac{1}{2}\Bigr)x\right) + (2\alpha - 1)xC + (\Lambda - 1)x^2 A\right).
-\end{equation}
-When $\beta = 0$, $s_\rho$-concavity reduces~\eqref{eq:s3-shifted} to the endpoints $r \in \{r_0, r_1\}$; when $\beta > 0$, our verifier certifies~\eqref{eq:s3-shifted} directly over three-dimensional $(r, y, x)$ boxes.
-
-Induction on the number of active coordinates of $f$ therefore establishes $\E[\Gmid(T_\rho g)] \ge (r - 1)\widehat{B}(y)$ once each cell satisfies~\eqref{eq:s1}, positivity $P > 0$~(S2), the polynomial inductive step~(S3) above, base cases~(S4), monotonicity~(S5), and the noise-interval linkage $[d(r_0), d(r_1)] \subseteq [d_0, d_1]$~(S6) (noting that $s_\rho = r^2 - 1$ increases, $\rho(r)$ decreases, and hence $d(r) = (1 - \rho(r))/2$ is strictly increasing in $r$). Because the trivial base cases with at most one active coordinate (constants $y = \pm 1$ and dictators $y = 0$) hold with equality, condition~(S4) reduces to exact verification over the nontrivial monotone $S_{k-1}$-orbits: $7$ orbits of $M(3) = 20$ for $k = 4$, and $207$ orbits of $M(5) = 7{,}581$ for $k = 6$.
-
-Averaging $\E[\Gmid(T_\rho g)] \ge (r - 1)\widehat{B}(-m)$ with the monotone dual $g^*(x) = 1 - g(-x)$ via $\Gmid(p) + \Gmid(1-p) = 2s_1(p)$ gives $\E[s_1(T_\rho g)] \ge (r - 1)\Beven(m)$, where $\Beven(m) = \frac{1}{2}(\widehat{B}(m) + \widehat{B}(-m))$. Setting $w = \sqrt{1 - m^2} \in [0, 1]$ and rationalizing twice removes both endpoint singularities:
-\[
-  \frac{s_1(1/2) - s_1((1+m)/2)}{m^2} = \frac{\sqrt{2} - \sqrt{1+w}}{1 - w^2} = \frac{1}{(\sqrt{2} + \sqrt{1+w})(1+w)}.
-\]
-Hence~\eqref{eq:strict-goal} holds on $[r_0, r_1]$ once condition~(S7), $[(\sqrt{2}+\sqrt{1+w})(1+w)]^{-1} - (r_1 - 1)\Qeven(1 - w^2) > 0$ on $w \in [0, 1]$, holds for the polynomial $\Qeven(u) = (1 - \Beven(\sqrt{u}))/u$.
-
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-Deck & Cells & Kernel $(L_G, U_G, V_G)$ & $\beta$ & Ceiling & $\deg P$ ($\deg \widehat{B}$) & Exact $r$-Interval ($\rho$-Interval) \\
-\midrule
-Deck 1 & $3$ & $(\tfrac{327}{500},\, -\tfrac{6}{25},\, \tfrac{113}{1000})$ & $0$ & $b_4$ & $20$ ($22$) & $[\tfrac{599}{500},\, \tfrac{131}{100}]$ ($[0.69800,\, 0.90033]$) \\
-Deck 2 & $8$ & $(\tfrac{319}{500},\, -\tfrac{43}{200},\, \tfrac{17}{200})$ & $\tfrac{3}{200}$ & $b_6$ & $24, 26$ ($26, 28$) & $[\tfrac{131}{100},\, \tfrac{547}{400}]$ ($[0.49295,\, 0.69800]$) \\
-\bottomrule
-\end{tabular}
-\caption{The 11-cell, two-deck rational certificate covering $[\rho_-, \rho_+]$ (indexed in the companion archive as \texttt{deck\_A} and \texttt{deck\_C}, where \texttt{deck\_B} is empty). Deck~1 knots are $599/500$, $5/4$, $161/125$, $131/100$; Deck~2 knots are $131/100$, $661/500$, $667/500$, $2697/2000$, $1357/1000$, $6807/5000$, $273/200$, $2733/2000$, $547/400$, with $\deg P = 26$ on $[1357/1000, 6807/5000]$ and $[6807/5000, 273/200]$ and $\deg P = 24$ on the other six cells.}
-\label{tab:upper}
-\end{table}
-
-Our companion \texttt{Arb} verifier certifies~(S1)--(S7) continuously across all $11$ cells of Table~\ref{tab:upper} via Taylor models. Exact rational arithmetic confirms both endpoint overlaps:
-\begin{align*}
-  (r_{\min}^2 - 1)^2 &= \frac{11837657601}{62500000000} < \frac{19}{100} = 1 - \left(\frac{9}{10}\right)^2, \\
-  (r_{\max}^2 - 1)^2 &= \frac{19379145681}{25600000000} > \frac{756951}{1000000} = 1 - \left(\frac{493}{1000}\right)^2,
-\end{align*}
-so $\rho_+ > 9/10$ and $\rho_- < \rho_0 = 493/1000$. Combining with Theorem~3.10 on $[9/10, 1)$ finishes the proof.
+proving strict inequality~\eqref{eq:strict-goal} on $[9/10, 1)$.
 \end{proof}
 
-\section{Central bias: \texorpdfstring{$(0, 1/2] \times [1/4, 1/2)$}{(0, 1/2] x [1/4, 1/2)} via convexity and Rademacher bounds}
+\section{Upper half \texorpdfstring{$[0.47942, 0.90033]$}{[0.47942, 0.90033]}: single-sheet bivariate induction}
 
-On the central-bias rectangle $\rho \in (0, 1/2] \supset (0, 493/1000]$ and $m = 1 - 2c \in (0, 1/2]$ ($c \in [1/4, 1/2)$), a monotone function at a crossing~\eqref{eq:crossing} faces a sharp dichotomy. If its largest influence $\widehat{f}(\{1\}) = 1 - \delta$ is close to $1$, then $f$ behaves like a dictator perturbed by two coupled $(n-1)$-variable fibers $h_\pm$; we therefore look for a decoupling inequality that splits their joint Tsallis expectation into two independent one-variable marginals controllable by hypercontractivity. Away from dictators, $\delta$ is bounded away from $0$, yet a mean-only envelope cannot detect that the top influence is capped; testing $f$ against its normalized linear part shifted by a threshold $s \ge 0$ brings the fourth and sixth Rademacher cumulants into play and pushes $W_1(f)$ below the spectral-gap threshold in~\eqref{eq:1d-pe}. The horizontal partition cut sits at $c = 1/4$ ($m = 1/2$) because $\partial_z^4\Psi_{s_1}(m; m) = 2(b'(m))^2\bigl(b(m)b''(m)/(b'(m))^2 - 3\bigr)$ stays strictly positive on $[0, 1/2]$ and changes sign near $m \approx 0.606$, so $\Psi_{s_1}(z; m) \ge 0$ holds globally without quartic compensation throughout $m \in [0, 1/2]$, whereas larger $m$ require Section~5's quartic correction.
+Below $\rho = 9/10$, unshifted ($\beta = 0$) $b_4$-induction stalls near $\rho \approx 0.621$ because the pair surrogate vanishes as $p \to 1^-$, while stepping cell-by-cell in $r$ forces many separate univariate profiles. Adding a linear shift $+\beta p$ lifts the $p \to 1^-$ surrogate floor to $\beta > 0$ without altering coordinate averaging, and letting the profile depend affinely on $r$ with a quadratic-in-$s_\rho^2$ Cauchy--Schwarz weight $\mu(s_\rho^2)$ collapses the entire upper half into a single bivariate polynomial sheet reaching past $\rho_0 = 12/25$ (pushing past $12/25$ is essential, since pure one-dimensional continuation fails above $\rho \approx 0.484$, whereas single-sheet $b_6$-induction becomes LP-infeasible below $23/50$).
 
-Fix monotone $f = 2g - 1$ with $\E[f] = -m \le 0$ ($m \in (0, 1/2]$) and maximal influence $\widehat{f}(\{1\}) = 1 - \delta \in [0, 1]$ ($\delta \in [m, 1]$). Decomposing along coordinate~$1$ as $f(+1, x') = 1 - 2h_+(x')$ and $f(-1, x') = -1 + 2h_-(x')$ yields Boolean fibers $h_\pm$ of means $p_\pm = (\delta \pm m)/2 \in [0, 1]$.
+Set $s_\rho = \sqrt{1 - \rho^2} = 2\sqrt{d(1-d)}$ and $r = \sqrt{1 + s_\rho} \in (1, \sqrt{2})$, so $s_\rho = r^2 - 1$, $s_\rho^2 = (r^2 - 1)^2 = 4d(1-d)$, and $s_1(d) = r - 1$. Fix the single rational kernel $(L_G, U_G, V_G) = (159/250, -27/125, 87/1000)$, shift $\beta = 19/1000$, $\alpha = 283/500$, $\Lambda = 669/500$, and quadratic parameter
+\[
+  \mu(s_\rho^2) = \frac{2895}{12500} - \frac{6}{125}\!\left(\frac{77}{100} - s_\rho^2\right)^{\!2}.
+\]
+With $h_G(p) = 2\sqrt{p(1-p)}$ and $\lambda_G(h) = L_G + U_G h + V_G h^2 > 0$ on $[0, 1]$, define
+\begin{align*}
+  \Gmid(p) &= s_1(p)\,\frac{2p + h_G(p)\lambda_G(h_G(p))}{1 + h_G(p)\lambda_G(h_G(p))}, \\
+  \widetilde{G}(p) &= \Gmid(p) + \beta p,
+  \qquad
+  \widetilde{S}(p_0, p_1) = \alpha\widetilde{G}(p_1) + (1 - \alpha)\widetilde{G}(p_0),
+\end{align*}
+satisfying $\Gmid(0) = \Gmid(1) = 0$, $\Gmid(p) + \Gmid(1-p) = 2s_1(p)$, and $\Gmid'(0^+) = 2L_G$. On $[r_{\min}, r_{\max}] = [599/500, 5481/4000]$ with normalized coordinate $t(r) = (r - r_{\min})/(r_{\max} - r_{\min}) \in [0, 1]$, define the single affine-in-$r$ bivariate polynomial sheet
+\begin{equation}\label{eq:sheet}
+  \widehat{B}(r, y) = (1 - y^2)\Bigl((1 - t(r))P_0(y) + t(r)P_1(y)\Bigr),
+  \qquad
+  P_k(y) = 1 + 10^{-6}\sum_{j=1}^{24} c_{k,j} y^j,
+\end{equation}
+whose $48$ exact integer numerators ($c_{0,19} = \dots = c_{0,24} = 0$) are stored in the companion archive.
 
-\begin{lemma}\label{lem:supermod}
-With $h_\pm$ as above, $U = T_\rho h_+$, $V = T_\rho h_-$, and $\phi_\rho(\xi) = \frac{1}{2}(D_2(\rho - (1+\rho)\xi) + D_2(\rho + (1-\rho)\xi)) - D_2(\rho)$, we have
-\begin{equation}\label{eq:coord1-supermod}
+\begin{proposition}[Single-sheet upper anchor past $\rho_0 = 12/25$]\label{prop:upper}
+Set $r_{\min} = 599/500$ and $r_{\max} = 5481/4000$, so $\rho_+ = \rho(r_{\min}) = 0.90033187\ldots > 9/10$ and $\rho_- = \rho(r_{\max}) = 0.47942096\ldots < \rho_0 = 12/25$. For every $n \ge 1$, every $\rho \in [\rho_-, 1)$, and every monotone non-dictator Boolean function $g \colon \{-1, 1\}^n \to \{0, 1\}$ of mean $c \in (0, 1/2]$, strict inequality~\eqref{eq:strict-goal} holds. In particular, $\Delta(12/25) > 0$.
+\end{proposition}
+
+\begin{proof}
+We certify $\E[\Gmid(T_\rho g)] \ge (r - 1)\widehat{B}(r, y)$ for every monotone Boolean $g$ of signed mean $y = \E[2g - 1] \in [-1, 1]$ on $[r_{\min}, r_{\max}]$, with strict inequality whenever $|\act(g)| \ge 2$. Testing $2g - 1$ against the six-variable Rademacher sum $Z_6 = X_{i_1} + \dots + X_{i_6}$ at $t \in \{0, \pm 2, \pm 4, \pm 6\}$ shows that any monotone $g$ with $|\act(g)| \ge 6$ has minimal active influence $x$ obeying
+\[
+  0 < x \le b_6(y) = \min\!\left\{\frac{5}{16},\; \frac{5}{12} - \frac{|y|}{3},\; \frac{65}{96} - \frac{2|y|}{3},\; 1 - |y|\right\}.
+\]
+Splitting along an active coordinate attaining $x$ into monotone fibers $g_0 \le g_1$ (signed means $y \mp x$, $p_j = T_\rho g_j$) leaves $\beta p$ invariant under noise averaging: $\E[\widetilde{G}(T_\rho g)] = \frac{1}{2}(\E[\widetilde{G}(p_0)] + \E[\widetilde{G}(p_1)]) + \E[\Dmid(p_0, p_1)]$, where $\Dmid(p_0, p_1) = s_\rho^2 z^2 \Kmid$ ($z = p_1 - p_0$) is the midpoint increment of $\Gmid$ and $\wmid(p_0, p_1) = z - (\Gmid(p_1) - \Gmid(p_0))/(2L_G) = z\Tmid$.
+
+As in~\cite{JMW26} (Proposition~4.16), the companion \texttt{Arb} verifier certifies seven conditions continuously across the single sheet~\eqref{eq:sheet}:
+\begin{enumerate}
+\item[(S1)] $\Kmid > 0$ and $\Kmid(\widetilde{S} + \Lambda\Dmid) - \mu(s_\rho^2)\Tmid^2 > 0$ across all $0 \le p_0 < p_1 \le 1$ and $d \in [51/1024, 1067/4096]$ via the three-box desingularization of Section~3 ($6{,}670$ second-order Taylor-model leaves), where $\beta > 0$ lifts $\widetilde{S} = \beta + O(\eta)$ at the upper corner $p_0 = 1 - \eta^2$ so that $\eta^3(\Kmid(\widetilde{S} + \Lambda\Dmid) - \mu\Tmid^2)$ tends to a strictly positive multiple of $\beta$ as $\eta \to 0^+$.
+\item[(S2)] Strict positivity $P_0(y), P_1(y) > 0$ on $[-1, 1]$ ($12$ leaves).
+\item[(S3)] Strict three-dimensional inductive positivity on $[r_{\min}, r_{\max}] \times \{|y| \le 1,\; 0 \le x \le b_6(y)\}$: with $C = \frac{\widehat{B}(r, y+x) - \widehat{B}(r, y-x)}{2x}$ and $A = \frac{\widehat{B}(r, y) - \frac{1}{2}(\widehat{B}(r, y+x) + \widehat{B}(r, y-x))}{x^2}$, we verify $1 - \frac{r-1}{L_G}C > 0$ and, wherever $A > 0$,
+\[
 \begin{aligned}
-  W_1(f) &\le (1 - \delta)^2 + \bigl(\Belem(p_+) + \Belem(p_-)\bigr)^2, \\
-  \sqrt{2}\,\Delta(\rho) &\ge \E\bigl[\phi_\rho(U)\bigr] + \E\bigl[\phi_\rho(V)\bigr] + \bigl(2 - D_2(m)\bigr).
+  \mu(s_\rho^2)(r + 1)^2\left(1 - \frac{r - 1}{L_G}C\right)^{\!2}
+  > A\biggl(&\widehat{B}(r, y) + \frac{\beta}{r - 1}\!\left(\frac{1+y}{2} + \Bigl(\alpha - \frac{1}{2}\Bigr)x\right) \\
+  &+ (2\alpha - 1)xC + (\Lambda - 1)x^2 A\biggr)
+\end{aligned}
+\]
+using polynomial ball-arithmetic shifts ($60{,}619$ leaves).
+\item[(S4)] Strict base-case inequality $\E[\Gmid(T_\rho g)] > (r - 1)\widehat{B}(r, y)$ across all $207$ non-constant, non-dictator $S_5$-orbits of $M(5) = 7{,}581$ on $[r_{\min}, r_{\max}]$.
+\item[(S5)] Monotonicity $1 - \frac{\max(\alpha, 1-\alpha)}{\Lambda} - \frac{r^2-1}{L_G}\sqrt{\mu(s_\rho^2)/\Lambda} > 0$ ($3$ leaves), ensuring the inductive substitution only weakens the Cauchy--Schwarz bound because $\beta$ enters $\E[\widetilde{S}]$ as an additive constant.
+\item[(S6)] Exact noise-interval enclosure $[d(r_{\min}), d(r_{\max})] \subseteq [51/1024, 1067/4096]$.
+\item[(S7)] Profile-to-deficit inequality $[(\sqrt{2} + \sqrt{1+w})(1+w)]^{-1} - (r - 1)\Qeven(r, 1 - w^2) > 0$ on $[r_{\min}, r_{\max}] \times [0, 1]$ ($204$ two-dimensional leaves), where $\Beven(r, m) = \frac{1}{2}(\widehat{B}(r, m) + \widehat{B}(r, -m))$ and $\Qeven(r, u) = (1 - \Beven(r, \sqrt{u}))/u$.
+\end{enumerate}
+Induction on $|\act(g)|$ gives $\E[\Gmid(T_\rho g)] > (r - 1)\widehat{B}(r, y)$ strictly for every monotone non-dictator. Averaging with the monotone dual $g^*$ gives $\E[s_1(T_\rho g)] > (r - 1)\Beven(r, m)$, which equals $s_1(d)$ at $m = 0$ ($c = 1/2$) and exceeds $s_1(c) - v(\rho)$ for $m \in (0, 1)$ by~(S7) (since $(s_1(1/2) - s_1((1+m)/2))/m^2 = [(\sqrt{2} + \sqrt{1+w})(1+w)]^{-1}$ for $w = \sqrt{1 - m^2}$). Finally, exact rational arithmetic verifies both overlaps:
+\begin{align*}
+  (r_{\min}^2 - 1)^2 &= \frac{11837657601}{62500000000} < \frac{19}{100} = 1 - \left(\frac{9}{10}\right)^{\!2}, \\
+  (r_{\max}^2 - 1)^2 &= \frac{197159818732321}{256000000000000} > \frac{481}{625} = 1 - \left(\frac{12}{25}\right)^{\!2}.
+\end{align*}
+Combining with Proposition~\ref{prop:high-rho} on $[9/10, 1)$ completes the proof.
+\end{proof}
+
+\section{Central bias \texorpdfstring{$(0, 1/2] \times [7/40, 1/2]$}{(0, 1/2] x [7/40, 1/2]}}
+
+A monotone non-dictator at a crossing~\eqref{eq:crossing} on $(0, 1/2] \times [7/40, 1/2]$ faces a dichotomy controlled by its largest influence $\widehat{f}(\{1\}) = 1 - \alpha \in [0, 1]$ (where $\alpha \in [m, 1]$ and $\alpha > 0$ because $f$ is not a dictator). Decomposing along coordinate~$1$ as $f(+1, x') = 1 - 2h_+(x')$ and $f(-1, x') = -1 + 2h_-(x')$ produces Boolean fibers $h_\pm$ of means $p_\pm = (\alpha \pm m)/2 \in [0, 1]$ (with $p_+ > 0$). By Minkowski's inequality, Lemma~\ref{lem:belem}, and concavity of $\Belem$ on $[0, 1]$,
+\begin{equation}\label{eq:w1-split}
+  W_1(f) \le (1 - \alpha)^2 + \bigl(\Belem(p_+) + \Belem(p_-)\bigr)^2 \le (1 - \alpha)^2 + 4\Belem(\alpha/2)^2.
+\end{equation}
+When $\alpha$ is small, supermodular decoupling isolates the near-dictator deficit directly; when $\alpha$ is bounded away from $0$, a degree-$6$ sum-of-squares Rademacher polynomial forces $W_1(f)$ below the spectral-gap threshold of Proposition~\ref{prop:flow}. Meanwhile, extending central bias from $m \le 1/2$ down to $c = 7/40$ ($m = 13/20$) uses the shifted pair $(\gamma, \lambda) = (103/100, 76/25)$---near the sharp ceiling $m \approx 0.66$ where the uncompensated $(\gamma, \lambda)$-region empties---and a singularity-free radical factorization certified by exact integer Bernstein coefficients.
+
+\begin{lemma}[Supermodular decoupling and global $\phi_\rho$ bound]\label{lem:supermod}
+With $U = T_\rho h_+$, $V = T_\rho h_-$, and $\phi_\rho(\xi) = \frac{1}{2}(D_2(\rho - (1+\rho)\xi) + D_2(\rho + (1-\rho)\xi)) - D_2(\rho)$, we have
+\[
+  \sqrt{2}\,\Delta(\rho) \ge \E\bigl[\phi_\rho(U)\bigr] + \E\bigl[\phi_\rho(V)\bigr] + \bigl(2 - D_2(m)\bigr),
+\]
+and across all $(\rho, \xi) \in [0, 1/2] \times [0, 1]$,
+\begin{equation}\label{eq:phi-lb}
+  \phi_\rho(\xi) \ge \rho|D_2'(\rho)|\,\xi - \left(\frac{3}{10} + \frac{1}{2}\rho\right)\xi^2 - \frac{3}{10}\xi^6.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Averaging $T_\rho f(\pm 1, x') = \pm\rho - (1\pm\rho)U + (1\mp\rho)V$ over $x_1$ gives $\E[D_2(T_\rho f)] = \E[\Phi_\rho(U, V)]$ for $\Phi_\rho(\xi, \zeta) = \frac{1}{2}(D_2(\rho - (1+\rho)\xi + (1-\rho)\zeta) + D_2(\rho + (1-\rho)\xi - (1+\rho)\zeta))$. Since $D_2'' < 0$ on $(-1, 1)$, $\partial_{\xi\zeta}\Phi_\rho = -\frac{1-\rho^2}{2}(D_2''(\cdot) + D_2''(\cdot)) > 0$; integrating over $[0, U] \times [0, V]$ yields the decoupling bound.
+
+For~\eqref{eq:phi-lb}, put $\kappa = \frac{1-\rho}{1+\rho} \in [1/3, 1]$ and $\eta(t) = 1 + t/2 - \sqrt{1+t} = \frac{t^2}{4(1 + t/2 + \sqrt{1+t})} \ge 0$ ($t \ge -1$). Expanding the radicals gives the exact one-variable splitting identity
+\[
+  \rho|D_2'(\rho)|\,\xi - \phi_\rho(\xi) = \frac{\sqrt{1+\rho} + \sqrt{1-\rho}}{2}\,\eta(-\xi) + \frac{\sqrt{1+\rho}}{2}\,\eta(\kappa\xi) + \frac{\sqrt{1-\rho}}{2}\,\eta(\kappa^{-1}\xi).
+\]
+On $\rho \in [0, 1/2]$, $s_\pm(\rho) = 1 \pm \frac{\rho}{2} - \frac{\rho^2}{8} \pm \frac{\rho^3}{16} > 0$ satisfy $s_\pm(\rho)^2 - (1 \pm \rho) = \frac{\rho^4((\rho \mp 2)^2 + 16)}{256} \ge 0$, so $\sqrt{1 \pm \rho} \le s_\pm(\rho)$ and $\frac{1}{2}(\sqrt{1+\rho} + \sqrt{1-\rho}) \le 1 - \rho^2/8$. On $\xi \in [0, 1]$, the polynomial $R_5(\xi) = 1 - \frac{\xi}{2} - \frac{\xi^2}{8} - \frac{\xi^3}{16} - \frac{5\xi^4}{128} - \frac{7\xi^5}{256} - \frac{63\xi^6}{256} \ge 0$ satisfies
+\[
+  (1 - \xi) - R_5(\xi)^2 = \xi^6(1-\xi)\!\left(\frac{231}{512} + \frac{99}{512}\xi + \frac{2079}{16384}\xi^2 + \frac{385}{4096}\xi^3 + \frac{4851}{65536}\xi^4 + \frac{3969}{65536}\xi^5\right) \ge 0,
+\]
+yielding $\eta(-\xi) \le \xi^2(\frac{1}{8} + \frac{\xi}{16} + \frac{5\xi^2}{128} + \frac{7\xi^3}{256} + \frac{63\xi^4}{256})$.
+
+For $t \ge 0$, $(1+t)(4+t)^2 - (4+3t)^2 = t^3 \ge 0$ gives $\sqrt{1+t} \ge \frac{4+3t}{4+t}$ and $\eta(t) \le \frac{t^2(4+t)}{2(16+12t+t^2)}$. Substituting these three rational bounds, dividing by $\xi^2$, and clearing the positive denominator $4(1-\rho^2)Q_1(\rho,\xi)Q_2(\rho,\xi)$ with $Q_{1,2} = 16(1\pm\rho)^2 + 12(1-\rho^2)\xi + (1\mp\rho)^2\xi^2$ produces an exact bidegree-$(9, 8)$ rational polynomial whose $90$ rational two-dimensional Bernstein coefficients on $[0, 1/2] \times [0, 1]$ are all strictly positive, with minimum at least $8.85$.
+\end{proof}
+
+Applying~\eqref{eq:phi-lb} to $U = T_\rho h_+$ (and symmetrically to $V$), Bonami--Beckner hypercontractivity bounds $\E[U^2] \le p_+^{2/(1+\rho^2)}$ (supplemented for $p_+ \le 1/2$ by Parseval and Lemma~\ref{lem:belem}) and $\E[U^6] \le p_+^{6/(1+5\rho^2)}$.
+
+To cap $W_1(f)$ away from dictators, testing $f$ against its shifted linear part $Z - 1/3$ rather than $Z$ extracts a linear $-m/3$ bias gain via $|Z - 1/3|$ and symmetry of $Z$; degree $6$ is minimal here because even quartic majorants of $\max(|z|, 1/3)$ cannot clear the spectral-gap threshold up to $\rho = 1/2$.
+
+\begin{lemma}[Exact sum-of-squares Rademacher majorant]\label{lem:rademacher}
+The polynomial $P(z) = \frac{17}{50} + \frac{41}{50}z^2 - \frac{13}{100}z^4 + \frac{1}{100}z^6$ satisfies $P(z) > \max(|z|, 1/3)$ for all $z \in \R$. Consequently, for every Boolean $f \colon \{-1, 1\}^n \to \{-1, 1\}$ with $\E[f] = -m$, $W_1(f) > 0$, maximal influence $1 - \alpha$, and $\gamma_R^2 = \min(1, (1-\alpha)^2/W_1(f))$,
+\begin{equation}\label{eq:rad}
+  \sqrt{W_1(f)} \le \frac{23}{25} + \max\!\left(-\frac{1}{25} + \frac{4}{25}\gamma_R^2,\, 0\right)\gamma_R^2 - \frac{m}{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $[0, 1/3]$, $P(z) - \frac{1}{3} = \frac{1}{150} + z^2(\frac{41}{50} - \frac{13}{100}z^2) + \frac{1}{100}z^6 > 0$, while on all of $\R$,
+\[
+  100\bigl(P(z) - z\bigr) = \left(z^3 - \frac{17}{2}z + \frac{23}{4}\right)^{\!2} + \left(2z^2 - \frac{23}{8}z\right)^{\!2} + \frac{95}{64}\left(z - \frac{72}{95}\right)^{\!2} + \frac{129}{1520} > 0,
+\]
+and evenness of $P$ gives $P(z) > \max(|z|, 1/3)$ everywhere. Writing $Z = W_1(f)^{-1/2}\sum_{i=1}^n \widehat{f}(\{i\})x_i = \sum_i u_i x_i$ ($\sum u_i^2 = 1$, $S_4 = \sum u_i^4 \le \gamma_R^2$, $S_6 = \sum u_i^6 \le \gamma_R^2 S_4$), symmetry of $Z$ and $|f| = 1$ give $\sqrt{W_1(f)} + m/3 = \E[f(Z - 1/3)] \le \E[\max(|Z|, 1/3)] \le \E[P(Z)]$. Expanding $\E[Z^2] = 1$, $\E[Z^4] = 3 - 2S_4$, and $\E[Z^6] = 15 - 30S_4 + 16S_6$ yields~\eqref{eq:rad}.
+\end{proof}
+
+\begin{lemma}[Global convexity of $\Psi_{s_1}$ on {$[0, 1/2] \times [-1, 1]$}]\label{lem:psi-convex}
+For all $m \in [0, 1/2]$ and $z \in (-1, 1)$, we have $\partial_z^2 \Psi_{s_1}(z; m) \ge 0$; hence $\Psi_{s_1}(z; m) \ge 0$ on $[0, 1/2] \times [-1, 1]$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:flow}(2) at $(\gamma, \lambda) = (1, 3)$, parity restricts attention to $z \in [0, 1)$. Set $r = \sqrt{(1-z)/(1+z)} \in (0, 1]$.
+
+On $(m, z) \in [0, 1/2]^2$ ($r \in [1/\sqrt{3}, 1]$), exact differentiation gives
+\[
+  \frac{b(z)b''(z)}{(b'(z))^2} - \frac{7}{2} = \frac{20r^7 + 54r^5 + 20r^3 - 7r^{10} - 7}{6(1-r)^2(r^4 + r^3 + r^2 + r + 1)^2} > 0,
+\]
+because the numerator has positive derivative $140r^6 + 270r^4 + 60r^2 - 70r^9 > 0$ on $(0, 1]$ and is positive at $r = 1/\sqrt{3}$ (since $362^2 \cdot 27 > 1708^2$). Thus $b^{-5/2}$ is concave on $[0, 1/2]$, giving $(z - m)b'(z) \ge \frac{2}{5}b(z)((b(z)/b(m))^{5/2} - 1)$ and $5\,\partial_z^2\Psi_{s_1}/b(m)^2 \ge (s - 1)^2(4s^5 + 8s^4 + 12s^3 + s^2 - 10s - 5) \ge 0$ for $s = \sqrt{b(z)/b(m)} > 7/8$.
+
+On $z \in [1/2, 3/5]$ ($r \in [1/2, 1/\sqrt{3}]$), $5r^3 + 12r^5 \ge 1$ and $5r^7 > r^{10}$ give $b b''/(b')^2 > 3$, making $b^{-2}$ concave on $[0, 3/5]$ and yielding $\partial_z^2\Psi_{s_1}/b(m)^2 \ge (b(z)/b(m) - 1)^3 \ge 0$.
+
+On $z \in [3/5, 1)$, put $x = \sqrt{r} \in (0, 1/\sqrt{2}]$, $q(r) = (1 - r^5)/(1 + r^3) \in [31/36, 1)$, and $G_z(m) = \partial_z^2\Psi_{s_1}(z; m)/b(z)$. On each subinterval $[0, 7/16]$ and $[7/16, 1/2]$, bounding $(1 + x^4)\frac{1-z}{\frac{3}{4}b(m)} G_z'(m) \le -A + B x^4 - C x^7 < 0$ via weighted AM--GM ($3^3 \cdot 4^4 B^7 < 7^7 A^3 C^4$ in exact integer arithmetic) proves $G_z'(m) < 0$, reducing to $m = 1/2$.
+
+At $m = 1/2$, we use $(b(1/2)^2 - 1/2)^2 = 1/108$, the concave secants $(1 + r^2)^{3/4} \ge 1 + \frac{91}{125}r^2$ and $(1 + r^3)^{1/2} \ge 1 + \frac{31}{64}r^3$, and the upper bound $(1 + r^2)^{3/2} \le 1 + \frac{3}{2}r^2 + \frac{3}{8}r^4$ on $r \in [0, 1/2]$. Substituting these bounds yields $(1+r^3)(1+r^2)^{3/4}(1+r^3)^{1/2} r^2 G_z(1/2) \ge Q_H(x)$, an exact degree-$24$ rational polynomial whose $25$ Bernstein coefficients on $[0, 71/100]$ are all strictly positive, with minimum at least $0.000904$.
+\end{proof}
+
+For $m > 1/2$, passing to the quartic M\"obius coordinates $y = ((1-m)/(1+m))^{1/4}$ and $x = ((1-z)/(1+z))^{1/4}$ rationalizes the $(1-m)^{-3/4}$ and $(1-z)^{-3/4}$ boundary singularities of $b$ and cancels $(1 + x^4)$ identically from $(z - m)b'(z)/b(z)$, permitting global exact integer Bernstein certification with no boundary-tail splitting.
+
+\begin{lemma}[Singularity-free $(y, x)$ radical factorization]\label{lem:yx-fact}
+Set $y = ((1-m)/(1+m))^{1/4} \in (0, 1]$, $x = ((1-z)/(1+z))^{1/4} \in (0, 1]$, and $A(t) = (1 + t^2)^{3/4}(1 + t^3)^{1/2}$. Then $(1 + x^4)$ cancels identically from $(z - m)b'(z)/b(z) = \frac{3(y^4 - x^4)(1 - x^{10})}{4x^4(1+y^4)(1+x^6)}$, giving
+\begin{multline*}
+  16 x^7 y^6 (1+y^4)(1+x^6)\,\partial_z^2\Psi_{\gamma, \lambda}(z; m)
+  = \gamma A(y^2)A(x^2)\,y^3 K_{\mathrm{br}}(y, x) \\
+  - \gamma^2 A(y^2)^2 x^7(1+y^4)(1+x^6) - \lambda A(x^2)^2 x y^6(1+y^4)(1+x^6),
+\end{multline*}
+where $K_{\mathrm{br}}(y, x) = 4(1+y^4)x^4(1+x^6) + \frac{3}{2}(y^4 - x^4)(1 - x^{10}) > 0$ on $(0, 1] \times [0, 1]$. Moreover, the degree-$4$ Taylor polynomials
+\begin{align*}
+  L_{34}(u) &= 1 + \frac{3}{4}u - \frac{3}{32}u^2 + \frac{5}{128}u^3 - \frac{45}{2048}u^4, \\
+  L_{12}(v) &= 1 + \frac{1}{2}v - \frac{1}{8}v^2 + \frac{1}{16}v^3 - \frac{5}{128}v^4, \\
+  U_{32}(u) &= 1 + \frac{3}{2}u + \frac{3}{8}u^2 - \frac{1}{16}u^3 + \frac{3}{128}u^4
+\end{align*}
+satisfy $1 \le L_{34}(u) \le (1+u)^{3/4}$, $1 \le L_{12}(v) \le (1+v)^{1/2}$, and $(1+u)^{3/2} \le U_{32}(u)$ on $[0, 1]$. Setting $A_{\mathrm{lo}}(t) = L_{34}(t^2)L_{12}(t^3)$ and $A_{\mathrm{sq,hi}}(t) = U_{32}(t^2)(1 + t^3)$, the bivariate rational polynomial
+\begin{equation}\label{eq:G0-poly}
+\begin{aligned}
+  G_0^{(\gamma, \lambda)}(y, x) &= \gamma A_{\mathrm{lo}}(y^2)A_{\mathrm{lo}}(x^2)\,y^3 K_{\mathrm{br}}(y, x) \\
+  &\quad - \gamma^2 A_{\mathrm{sq,hi}}(y^2) x^7(1+y^4)(1+x^6) - \lambda A_{\mathrm{sq,hi}}(x^2) x y^6(1+y^4)(1+x^6)
 \end{aligned}
 \end{equation}
+lower-bounds $16 x^7 y^6(1+y^4)(1+x^6)\,\partial_z^2\Psi_{\gamma, \lambda}(z; m)$ across all $(y, x) \in (0, 1] \times [0, 1]$.
 \end{lemma}
 
 \begin{proof}
-For every $i \ge 2$, $\widehat{f}(\{i\}) = \widehat{h_-}(\{i\}) - \widehat{h_+}(\{i\})$, so Minkowski's inequality and Lemma~\ref{lem:belem} give the first bound in~\eqref{eq:coord1-supermod}. For the second, expanding $T_\rho f(\pm 1, x') = \pm\rho - (1\pm\rho)U + (1\mp\rho)V$ and averaging over $x_1$ by evenness of $D_2$ gives $\E[D_2(T_\rho f)] = \E[\Phi_\rho(U, V)]$, where
-\[
-  \Phi_\rho(\xi, \zeta) = \frac{1}{2}\Bigl(D_2\bigl(\rho - (1+\rho)\xi + (1-\rho)\zeta\bigr) + D_2\bigl(\rho + (1-\rho)\xi - (1+\rho)\zeta\bigr)\Bigr).
-\]
-Because $D_2'' < 0$ strictly on $(-1, 1)$, $\partial_{\xi\zeta}\Phi_\rho = -\frac{1-\rho^2}{2}(D_2''(\cdot) + D_2''(\cdot)) > 0$ on $(0, 1)^2$. Integrating $\partial_{\xi\zeta}\Phi_\rho \ge 0$ over $[0, U] \times [0, V]$ with $\Phi_\rho(0, 0) = D_2(\rho)$ and $\Phi_\rho(\xi, 0) = \Phi_\rho(0, \xi) = D_2(\rho) + \phi_\rho(\xi)$ yields the second bound in~\eqref{eq:coord1-supermod}.
+Expressing $b(z) = \frac{1}{4} x^{-3}(1 + x^4)^{3/4}(1 + x^6)^{1/2} = \frac{1}{4} x^{-3} A(x^2)$ and $z - m = \frac{2(y^4 - x^4)}{(1+y^4)(1+x^4)}$ gives the exact identity upon substituting into~\eqref{eq:psi-d2}. Positivity of $K_{\mathrm{br}}$ is immediate for $y \ge x$, and for $x > y$ we have $4x^4 > \frac{3}{2}x^4 \ge \frac{3}{2}(x^4 - y^4)(1 - x^{10})$. Exact one-dimensional rational Bernstein positivity on $[0, 1]$ of the $u^5$- and $v^5$-quotients of $(1+u)^3 - L_{34}(u)^4$, $(1+v) - L_{12}(v)^2$, and $U_{32}(u)^2 - (1+u)^3$ certifies the three Taylor enclosures, and substituting them into the positive first term and negative second and third terms proves~\eqref{eq:G0-poly}.
 \end{proof}
 
-For any certified two-term lower bound $\phi_\rho(\xi) \ge \rho|D_2'(\rho)|\xi - c_2\xi^2 - c_{10}\xi^{10}$ on $[0, 1]$ ($c_2, c_{10} \ge 0$), Bonami--Beckner hypercontractivity bounds $\E[U^2] \le p_+^{2/(1+\rho^2)}$ and $\E[U^{10}] \le p_+^{10/(1+9\rho^2)}$ (and symmetrically for $V$). For $p_+ \le 1/2$, Parseval and Lemma~\ref{lem:belem} also yield $\E[U^2] \le p_+^2 + \rho^4 p_+(1-p_+) + \rho^2(1-\rho^2)\Belem(p_+)^2$, which increases in $\rho$ because $\Belem(p_+)^2 \le p_+(1-p_+)$.
-
-\begin{lemma}\label{lem:rademacher}
-Let $P(z) = c_0 + c_2 z^2 + c_4 z^4 + c_6 z^6$ ($c_6 \ge 0$) satisfy $P(z) \ge \max(|z|, s)$ on $\R$ for some $s \ge 0$, and put $B_0 = c_0 + c_2 + 3c_4 + 15c_6$, $B_4 = -2c_4 - 30c_6$, and $B_6 = 16c_6$. For every Boolean $f \colon \{-1,1\}^n \to \{-1,1\}$ with $\E[f] = -m$, $W_1(f) > 0$, and $\gamma^2 = \min(1, (1-\delta)^2/W_1(f))$, we have
-\begin{equation}\label{eq:deg6}
-  \sqrt{W_1(f)} \le B_0 + \max\bigl(B_4 + B_6\gamma^2,\, 0\bigr)\,\gamma^2 - m s.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Set $Z(x) = W_1(f)^{-1/2}\sum_{i=1}^n \widehat{f}(\{i\})x_i = \sum_{i=1}^n u_i x_i$. Then $\sum u_i^2 = 1$, $S_4 = \sum u_i^4 \le \gamma^2$, and $S_6 = \sum u_i^6 \le \gamma^2 S_4$. Because $|f| = 1$ and $Z$ is symmetric, $\sqrt{W_1(f)} + ms = \E[f(Z - s)] \le \E[|Z - s|] = \E[\max(|Z|, s)] \le \E[P(Z)]$. Expanding the exact Rademacher moments $\E[Z^2] = 1$, $\E[Z^4] = 3 - 2S_4$, and $\E[Z^6] = 15 - 30S_4 + 16S_6$ yields $\E[P(Z)] = B_0 + B_4 S_4 + B_6 S_6 \le B_0 + \max(B_4 + B_6\gamma^2, 0)\gamma^2$.
-\end{proof}
-
-To apply~\eqref{eq:1d-pe} without ever evaluating the hyperelliptic antiderivative $F$, we prove $\Psi_{s_1}(z; m) \ge 0$ globally on $[0, 1/2] \times [-1, 1]$ by differentiating twice via~\eqref{eq:psi-d2}. The proof exploits concavity of negative powers $g_p(z) = b(z)^{-p}$ ($p \in \{4/3, 5/2, 2\}$): the tangent inequality $(z - m)g_p'(z) \le g_p(z) - g_p(m)$ replaces the sole derivative term $(z - m)b'(z)$ in~\eqref{eq:psi-d2} directly by a polynomial in the ratio $t = b(z)/b(m)$. In particular, Reverse-Minkowski concavity of $b^{-4/3}$ holds on all of $(-1, 1)$ and controls the singular $|z| \to 1$ boundary tails uniformly in both Lemma~\ref{lem:psi-convex} and Subsection~5.2.
-
-\begin{lemma}\label{lem:psi-convex}
-For every $m \in [0, 1)$ and $z \in (-1, 1)$ satisfying $t = b(z)/b(m) \ge 8$, we have the Reverse-Minkowski boundary bound
-\begin{equation}\label{eq:rev-mink}
-  \frac{\partial_z^2 \Psi_{s_1}(z; m)}{b(m)^2} \ge t^2\!\left(\frac{3}{2} t^{1/3} - 3\right) + \frac{5}{2} t - 1 \ge 19 > 0.
-\end{equation}
-For all $m \in [0, 1/2]$ and $z \in (-1, 1)$, we have $\partial_z^2 \Psi_{s_1}(z; m) \ge 0$; hence $\Psi_{s_1}(z; m) \ge 0$ across $[0, 1/2] \times [-1, 1]$.
-\end{lemma}
-
-\begin{proof}
-We first prove~\eqref{eq:rev-mink}. By the Reverse Minkowski inequality for exponent $p = -3/2 < 1$, the function
-\[
-  g_{4/3}(z) = b(z)^{-4/3} = 16^{2/3}\!\left(\left(\frac{1-z}{2}\right)^{-3/2} + \left(\frac{1+z}{2}\right)^{-3/2}\right)^{-2/3}
-\]
-is strictly concave on all of $(-1, 1)$. Concavity $(z - m)g_{4/3}'(z) \le g_{4/3}(z) - g_{4/3}(m)$ reads $-\frac{4}{3}(z - m)b(z)^{-7/3}b'(z) \le b(z)^{-4/3} - b(m)^{-4/3}$, so $2(z - m)b'(z) \ge -\frac{3}{2}b(z) + \frac{3}{2}b(z)t^{4/3}$ for $t = b(z)/b(m)$ (valid for both signs of $z$). Substituting into~\eqref{eq:psi-d2} gives
-\[
-  \frac{\partial_z^2 \Psi_{s_1}(z; m)}{b(m)^2} \ge 4t + \left(\frac{3}{2}t^{7/3} - \frac{3}{2}t\right) - 1 - 3t^2 = t^2\!\left(\frac{3}{2}t^{1/3} - 3\right) + \frac{5}{2}t - 1.
-\]
-For $t \ge 8$, $t^{1/3} \ge 2$ makes both $t^2(\frac{3}{2}t^{1/3} - 3) \ge 0$ and $\frac{5}{2}t - 1 \ge 19 > 0$, proving~\eqref{eq:rev-mink}.
-
-Now let $m \in [0, 1/2]$ and $z \in (-1, 1)$. Because $b(-z) = b(z)$ and $b'(-z) = -b'(z) \le 0$ for $z \in [0, 1)$,~\eqref{eq:psi-d2} gives $\partial_z^2\Psi_{s_1}(-z; m) - \partial_z^2\Psi_{s_1}(z; m) = 4 m b(m) b'(z) \ge 0$, so we may restrict to $z \in [0, 1)$. Set $r = \sqrt{(1-z)/(1+z)} \in (0, 1]$.
-
-On the interior square $(m, z) \in [0, 1/2]^2$, we have $r \in [1/\sqrt{3}, 1] \subset [57/100, 1]$. Exact rational differentiation gives
-\[
-  \frac{b(z)b''(z)}{(b'(z))^2} - \frac{7}{2} = \frac{20 r^7 + 54 r^5 + 20 r^3 - 7 r^{10} - 7}{6(1-r)^2(r^4 + r^3 + r^2 + r + 1)^2} > 0,
-\]
-certified in one-dimensional \texttt{Arb} on $[57/100, 1]$ (with $(57/100)^2 < 1/3$). Thus $g_{5/2}(z) = b(z)^{-5/2}$ is strictly concave on $[0, 1/2]$, giving $(z - m)g_{5/2}'(z) \le g_{5/2}(z) - g_{5/2}(m)$, i.e., $(z - m)b'(z) \ge \frac{2}{5}b(z)(t^{5/2} - 1)$ where $t = b(z)/b(m) \ge b(0)/b(1/2) > 49/64$. Setting $s = \sqrt{t} > 7/8$,~\eqref{eq:psi-d2} yields
-\[
-  \frac{5\,\partial_z^2\Psi_{s_1}(z; m)}{b(m)^2} \ge 4s^7 - 15s^4 + 16s^2 - 5 = (s - 1)^2\bigl(4s^5 + 8s^4 + 12s^3 + s^2 - 10s - 5\bigr) \ge 0,
-\]
-since $Q(s) = 4s^5 + 8s^4 + 12s^3 + s^2 - 10s - 5$ has $Q'(s) > 0$ on $[7/8, \infty)$ and $Q(7/8) > 0$.
-
-On the transition band $m \in [0, 1/2]$, $z \in [1/2, 3/5]$, we have $r \in [1/2, 1]$, where $5r^3 + 12r^5 \ge 5/8 + 12/32 = 1$ and $5r^7 > r^{10}$ give
-\[
-  \frac{b(z)b''(z)}{(b'(z))^2} - 3 = \frac{2\bigl(5r^7 + 12r^5 + 5r^3 - r^{10} - 1\bigr)}{3(1-r)^2(r^4 + r^3 + r^2 + r + 1)^2} > 0.
-\]
-Hence $b(z)^{-2}$ is strictly concave on $[0, 3/5]$, giving $(z - m)b'(z) \ge \frac{1}{2}b(z)(t^2 - 1)$; since $t \ge 1$ for $m \le 1/2 \le z$, we obtain $\partial_z^2\Psi_{s_1}(z; m)/b(m)^2 \ge t^3 - 3t^2 + 3t - 1 = (t - 1)^3 \ge 0$.
-
-On the outer band $z \in [3/5, 63/64]$, differentiating~\eqref{eq:psi-d2} gives
-\[
-  \frac{\partial_z^3\Psi_{s_1}(z; m)}{2b(m)} = H_z(m) = (z - m)b''(z) - 3\left(\frac{b(z)}{b(m)} - 1\right)b'(z).
-\]
-Because $b(m)^{-2}$ is concave and positive on $[0, 1/2]$, $b(m)^{-1}$ is also concave, so $b'(m)/b(m)^2$ increases on $[0, 1/2]$ with $\max_{m \in [0, 1/2]} 3b'(m)/b(m)^2 = 3b'(1/2)/b(1/2)^2 < 5$. Our archive certifies $b''(z) - 5 b(z)b'(z) > 0$ and $H_z(1/2) > 0$ across $z \in [3/5, 63/64]$ in $353$ one-dimensional \texttt{Arb} leaves; therefore $\partial_m H_z(m) < 0$, $H_z(m) \ge H_z(1/2) > 0$, and $\partial_z^2\Psi_{s_1}(z; m) \ge \partial_z^2\Psi_{s_1}(3/5; m) \ge 0$.
-
-Finally, on the tail $z \in [63/64, 1)$, ball arithmetic verifies $b(63/64) > 8b(1/2) \ge 8b(m)$, so~\eqref{eq:rev-mink} gives $\partial_z^2\Psi_{s_1}(z; m) > 0$. Proposition~\ref{prop:flow}(2) then yields $\Psi_{s_1}(z; m) \ge 0$ on $[0, 1/2] \times [-1, 1]$.
-\end{proof}
-
-\begin{proposition}\label{prop:smallm}
-No monotone Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$ with $c \in [1/4, 1/2)$ ($m = 1 - 2c \in (0, 1/2]$) can violate~\eqref{eq:strict-goal} or attain a crossing~\eqref{eq:crossing} at any correlation $\rho \in (0, 1/2]$.
+\begin{proposition}[Central-bias closure]\label{prop:central}
+No monotone non-dictator Boolean function $g$ with $c \in [7/40, 1/2]$ ($m = 1 - 2c \in [0, 13/20]$) can attain a crossing~\eqref{eq:crossing} at any correlation $\rho \in (0, 1/2]$.
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:flow}(2) and Lemma~\ref{lem:psi-convex}, at any crossing~\eqref{eq:crossing} on $(0, 1/2] \times [0, 1/2]$ we have $\calE_{s_1}(u) > \Kflow(\rho)$ whenever
-\begin{equation}\label{eq:w1-thresh}
-  (1 - \rho^4)W_1(f) + \rho^4(1 - m^2) < \frac{Q_1(\rho)}{\frac{1}{2}b(m)^2}.
-\end{equation}
-Our companion \texttt{Arb} verifier certifies three exact-rational degree-$6$ Rademacher majorants $P_0, P_1, P_2$ satisfying $P_j(z) \ge \max(|z|, s_j)$ on $[0, \infty)$ for Lemma~\ref{lem:rademacher}, with parameter tuples $(s, c_0, c_2, c_4, c_6)$ given by
-\begin{gather*}
-  \Bigl(\frac{33}{100},\, \frac{33350}{10^5},\, \frac{81552}{10^5},\, -\frac{13635}{10^5},\, \frac{993}{10^5}\Bigr),
+We divide $m \in [0, 13/20]$ into $m \in [0, 1/2]$ and $m \in [1/2, 13/20]$.
+
+On the strip $\rho \in (0, 1/20]$ and $m \in [0, 1/2]$, Proposition~\ref{prop:flow}(2) and Lemma~\ref{lem:psi-convex} rule out any crossing whenever $\frac{1}{2}b(m)^2 W_1(f) < Q_1(\rho)$, where $Q_1(\rho) \ge \frac{\sqrt{2}}{8}(1 - \frac{19}{50}\rho^2)$. Balancing this against Lemma~\ref{lem:belem}'s linear-$m$ slack sets the $O(\rho^2)$ cutoffs $m = 4\rho^2$ and $\alpha = \frac{3}{5}\rho^2$. Lemma~\ref{lem:belem} closes $4\rho^2 \le m \le 1/2$ directly; coordinate-$1$ splitting~\eqref{eq:w1-split} and Lemma~\ref{lem:rademacher} close $0 \le m \le 4\rho^2$ whenever $\alpha \ge \frac{3}{5}\rho^2$; and Lemma~\ref{lem:supermod} certifies $\Delta(\rho) > 0$ directly whenever $0 \le m \le \alpha \le \frac{3}{5}\rho^2$ (since $\alpha > 0$ forces $p_+ > 0$).
+
+On $[1/20, 1/2] \times [0, 1/2]$, our companion verifier closes all $(\rho, m, \alpha)$ in $160$ \texttt{Arb} leaves (including $28$ leaves for strict monotonicity of $b(1-2c)^2\Belem(c)^2$ from Lemma~\ref{lem:belem}): on each $(\rho, m)$ box, monotone $\Belem$, analytic $\alpha$-peeling via Lemma~\ref{lem:rademacher} and the zero-slack near-dictator bound from Lemma~\ref{lem:supermod}, and one-dimensional automatic differentiation of the Jensen bound~\eqref{eq:w1-split} close the entire $\alpha$-interval (at $m = 0$, $\alpha > 0$ still forces $p_+ = \alpha/2 > 0$).
+
+On $(0, 1/2] \times [1/2, 13/20]$, put $(\gamma, \lambda) = (103/100, 76/25)$, so that $y = ((1-m)/(1+m))^{1/4}$ lies in $[(7/33)^{1/4}, 3^{-1/4}] \subset [3393/5000, 19/25]$. By Lemma~\ref{lem:yx-fact}, exact integer two-dimensional Bernstein positivity across three boxes ($x \in [0, 1/2], [1/2, 3/4], [3/4, 1]$) certifies $G_0^{(103/100, 76/25)}(y, x) > 0$ on $[3393/5000, 19/25] \times [0, 1]$, giving $\Psi_{103/100, 76/25}(z; m) \ge 0$ globally by Proposition~\ref{prop:flow}(2). Since $Q_{76/25}(\rho) \ge Q_{76/25}(1/2)$, four one-dimensional automatic-differentiation leaves certify
+\[
+  Q_{76/25}(1/2) - 2\left(\frac{103}{100}\right)^{\!2} b(m)^2 \Belem\!\left(\frac{1 - m}{2}\right)^{\!2} > 0
+\]
+across $c \in [7/40, 1/4]$, contradicting~\eqref{eq:crossing} via~\eqref{eq:1d-pe}.
+\end{proof}
+
+\section{Large imbalance \texorpdfstring{$(0, 12/25] \times (0, 7/40]$}{(0, 12/25] x (0, 7/40]}}
+
+\subsection{Band A: exact degree-\texorpdfstring{$7$}{7} proof on \texorpdfstring{$(0, 1/2] \times (0, 23/500]$}{(0, 1/2] x (0, 23/500]}}
+
+For any Boolean $g$ of mean $c \in (0, 1/2)$, applying Borell $q = 1/2$ reverse hypercontractivity to $g$ and $1 - g$ with exponent $\theta = (2 - \rho^2)^{-1} = \frac{1}{2} + \delta$, where $\delta = \frac{\rho^2}{2(2-\rho^2)}$, yields
+\[
+  s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] \le \Gamma_\rho(c),
   \qquad
-  \Bigl(\frac{60}{100},\, \frac{60050}{10^5},\, \frac{46870}{10^5},\, -\frac{3310}{10^5},\, \frac{120}{10^5}\Bigr), \\
-  \Bigl(\frac{90}{100},\, \frac{90060}{10^5},\, \frac{26620}{10^5},\, \frac{370}{10^5},\, 0\Bigr).
-\end{gather*}
-
-On the analytic strip $\rho \in (0, 1/20]$ and $m \in [0, 1/2]$, balancing the small-$\rho$ expansion $Q_1(\rho) = \frac{\sqrt{2}}{8} - O(\rho^2)$ against Lemma~\ref{lem:belem}'s $O(m)$ slack, the coordinate-$1$ influence drop, and supermodular decoupling leads to the $O(\rho^2)$ cutoffs $m = 4\rho^2$ and $\delta = \frac{3}{5}\rho^2$, splitting the strip into three subcases. First, when $4\rho^2 \le m \le 1/2$, Lemma~\ref{lem:belem} gives $2 b(m)^2 \Belem((1-m)/2)^2 \le \frac{\sqrt{2}}{8}(1 - m/5) \le \frac{\sqrt{2}}{8}(1 - \frac{4}{5}\rho^2)$, which satisfies~\eqref{eq:w1-thresh}.
-
-When $0 \le m \le 4\rho^2$, we separate by the top influence gap $\delta$. If $\delta \ge \frac{3}{5}\rho^2$, coordinate-$1$ splitting~\eqref{eq:coord1-supermod} closes~\eqref{eq:w1-thresh} across the full range of $\delta$: convexity of $\Belem^2$ on $[0, 1/100]$ handles $\delta \in (0, 1/50]$, \texttt{Arb} enclosures handle $[1/50, 9/20]$, and the Rademacher majorant $P_0$ handles $[9/20, 1]$. If instead $0 \le m \le \delta \le \frac{3}{5}\rho^2$, Lemma~\ref{lem:supermod} with $\phi_\rho(\xi) \ge \rho|D_2'(\rho)|\xi - \frac{3}{5}\xi^2$ certifies $\Delta(\rho) > 0$ directly.
-
-On $[1/20, 1/2] \times [0, 1/2]$, we partition $[1/20, 1/2]$ into seven contiguous rational $\rho$-cells with knots $1/20$, $1/10$, $9/40$, $7/20$, $71/160$, $151/320$, $311/640$, $1/2$. Across 1,179 adaptive \texttt{Arb} leaves in $(m, \delta)$, each leaf certifies either~\eqref{eq:w1-thresh} via Lemma~\ref{lem:belem},~\eqref{eq:coord1-supermod}, or~\eqref{eq:deg6}, or $\Delta(\rho) > 0$ directly via Lemma~\ref{lem:supermod}.
-\end{proof}
-
-\section{Large imbalance: \texorpdfstring{$(0, 493/1000] \times (0, 1/4]$}{(0, 493/1000] x (0, 1/4]} and proof of Theorem~\ref{thm:main}}
-
-It remains to cover the rectangle $\rho \in (0, 493/1000]$ and $c \in (0, 1/4]$ ($m = 1 - 2c \in [1/2, 1)$), split along the two constant lines $c_A = 23/500 = 0.046$ ($m_A = 227/250$) and $\rho = 1/8 = 0.125$. These cuts match three distinct analytic mechanisms. Under extreme bias $c \le 23/500$ (Band~A), Borell reverse hypercontractivity bounds the Tsallis drop directly without continuation as $c \to 0^+$. On the bottom strip $\rho \le 1/8$, adding a quartic correction compensates for negative $\partial_z^4\Psi_{s_1}(m; m)$ on $m > 1/2$ at an $O(\rho^4)$ hypercontractive cost that remains negligible for small $\rho$. On the midband $\rho \ge 1/8$, one-dimensional marginals lose to the antipodal parity obstruction quantified in Remark~\ref{rem:obstructions}(5), so we pass to two-dimensional antipodal pairs.
-
-\subsection{Band A: extreme imbalance \texorpdfstring{$(0, 1/2] \times (0, 23/500]$}{(0, 1/2] x (0, 23/500]}}
-For any Boolean $g$ of mean $c \in (0, 1/2)$, applying Borell's $q = 1/2$ reverse hypercontractivity to $g$ and $1 - g$ with exponent $\theta = 1/(2 - \rho^2) \in (1/2, 1)$ gives $\E[\sqrt{T_\rho g}] \ge c^\theta$ and $\E[\sqrt{1 - T_\rho g}] \ge (1 - c)^\theta$. Hence
-\[
-  s_1(c) - \E\bigl[s_1(T_\rho g)\bigr] \le \bigl(\sqrt{c} - c^\theta\bigr) + \bigl(\sqrt{1 - c} - (1 - c)^\theta\bigr) = \Gamma_\rho(c).
+  \Gamma_\rho(c) = \bigl(\sqrt{c} - c^\theta\bigr) + \bigl(\sqrt{1-c} - (1-c)^\theta\bigr),
 \]
-Because $p \mapsto p^{1/2} - p^\theta$ is strictly concave on $(0, 1)$, $\Gamma_\rho'(c) > 0$ on $(0, 1/2)$, so $\max_{c \in (0, c_A]} \Gamma_\rho(c) = \Gamma_\rho(23/500)$. Our \texttt{Arb} archive certifies $\Gamma_\rho(23/500) < v(\rho)$ across all $\rho \in (0, 1/2]$ directly---analytically on $(0, 1/50]$ using $v(\rho) \ge \frac{\sqrt{2}}{8}\rho^2$ and across $3{,}925$ one-dimensional leaves on $[1/50, 1/2]$---without needing continuation.
+which is strictly increasing on $(0, 1/2)$ by strict concavity of $p \mapsto \sqrt{p} - p^\theta$. As $\rho \to 0^+$, comparing $\Gamma_\rho(c) = \frac{\rho^2}{4}A_1(c) + O(\rho^4)$ with $v(\rho) = \frac{\sqrt{2}}{8}\rho^2 + O(\rho^4)$, where $A_1(c) = -\sqrt{c}\ln c - \sqrt{1-c}\ln(1-c)$, shows that direct Borell $q = 1/2$ reverse hypercontractivity closes without continuation whenever $A_1(c) < \sqrt{2}/2 \approx 0.7071$; we accordingly set $c_A = 23/500$, where $A_1(c_A) \approx 0.7064 < 883/1250$.
 
-\subsection{Bottom strip: \texorpdfstring{$(0, 1/8] \times [23/500, 1/4]$}{(0, 1/8] x [23/500, 1/4]} via a single closed-form quartic weight}
-On $\rho \in (0, 1/8]$ and $c \in [23/500, 1/4]$ ($m \in [1/2, 227/250]$), the diagonal fourth derivative obeys $\partial_z^4 \Psi_{s_1}(m; m) = 2b(m)b''(m) - 6(b'(m))^2 = -\Theta((1 - m)^{-7/2}) < 0$ as $m \to 1^-$. Any global quartic compensation $C_4(m)(z - m)^4$ must therefore scale as $(1 - m)^{-7/2}$, while multiplying by $m^2 - 6/25$ keeps the weight small near $m = 1/2$ where $\partial_z^4\Psi_{s_1}(m; m) > 0$. We accordingly define the single closed-form positive, strictly increasing weight
+Put $u = 1 - \sqrt{1 - \rho^2} \in (0, 1 - \sqrt{3}/2] \subset (0, 7/50]$ (since $43^2 \cdot 4 < 3 \cdot 50^2$). Then $\rho^2 = u(2-u)$, $\delta = \frac{u(2-u)}{2 D_u}$ with $D_u = 2 - 2u + u^2 > 0$, and
 \[
-  C_4(m) = \frac{11}{250}\,\frac{m^2 - 6/25}{(1 - m)^{7/2}} > 0, \qquad m \in \left[\frac{1}{2}, \frac{227}{250}\right].
+  v(\rho) = \sqrt{2}\!\left(1 - \sqrt{1 - \frac{u}{2}}\right) > \frac{7071}{20000}\,u\!\left(1 + \frac{u}{8}\right),
 \]
-We certify $\Psi_{s_1}(z; m) + C_4(m)(z - m)^4 \ge 0$ across $[1/2, 227/250] \times [-1, 1]$ via Proposition~\ref{prop:flow}(2) by verifying $\partial_z^2\Psi_{s_1}(z; m) + 12 C_4(m)(z - m)^2 \ge 0$ on $(-1, 1)$, using a single closed-form quartic weight rather than a piecewise tabulated constant and without evaluating any integrals. On the boundary tails $|z| \in [1023/1024, 1)$, ball arithmetic verifies $\min_{|z| \ge 1023/1024} b(z) > \frac{1}{4}\cdot 2048^{3/4} > 8 b(227/250) \ge 8 b(m)$, so Lemma~\ref{lem:psi-convex} (inequality~\eqref{eq:rev-mink}) yields $\partial_z^2\Psi_{s_1}(z; m) \ge 19 b(m)^2 > 0$. On the compact core $[1/2, 227/250] \times [-1023/1024, 1023/1024]$, two-dimensional \texttt{Arb} subdivision certifies the second-derivative lower bound across 52,611 leaves, using the fourth derivative $\partial_z^4[\Psi_{s_1} + C_4(m)(z - m)^4] > 0$ near the diagonal $z = m$ where the value and first three $z$-derivatives vanish.
+using $(1 - u/4 - u^2/32)^2 - (1 - u/2) = \frac{u^3(16+u)}{1024} > 0$ and $7071^2 \cdot 8 < 20000^2$. Applying $1 - e^{-x} \le x - x^2/2 + x^3/6$ ($x \ge 0$) at $x = \delta L_j$ with $L_1 = -\ln c_A$ and $L_2 = -\ln(1-c_A)$, and writing $A_k = \frac{1}{k!}(\sqrt{c_A}\,L_1^k + \sqrt{1-c_A}\,L_2^k)$, the single-point bounds $A_1 < 883/1250$, $A_2 > 101/100$, and $A_3 < 21/20$ give
+\[
+  \frac{8 D_u^3\bigl(v(\rho) - \Gamma_\rho(c_A)\bigr)}{u} > P_{\mathrm{bA}}(u) > 0
+\]
+across all $u \in (0, 7/50]$, where
+\[
+  P_{\mathrm{bA}}(u) = \frac{14}{625} + u\!\left(\frac{19047}{2500} - \frac{37993}{2500}u\right) + u^3\!\left(\frac{41543}{5000} - \frac{47109}{10000}u^2\right) + \frac{528}{125}u^4 + \frac{7071}{10000}u^6 + \frac{7071}{20000}u^7
+\]
+is manifestly positive on $(0, 7/50]$. This closes $(0, 1/2] \times (0, 23/500]$ directly without continuation.
 
-Since $\sqrt{3}\rho \le \sqrt{3}/8 < 1$, Bonami--Beckner $(4, 2)$ hypercontractivity gives
-\[
-  \E\bigl[(u - m)^4\bigr] = 16\,\|T_\rho(g - c)\|_4^4 \le 16\,\|T_{\sqrt{3}\rho}(g - c)\|_2^4 \le 16\rho^4\Bigl(3W_1(g) + 9\rho^2 c(1 - c)\Bigr)^2.
-\]
-Combining~\eqref{eq:1d-pe} with $W_1(g) \le \Belem(c)^2$ (Lemma~\ref{lem:belem}), decreasing $Q_1(\rho) \ge Q_1(1/8)$ (Proposition~\ref{prop:flow}(3)), and dividing cleanly by $\rho^2$ eliminates any $0/0$ singularity as $\rho \to 0^+$: at any crossing~\eqref{eq:crossing}, $\calE_{s_1}(u) > \Kflow(\rho)$ follows once
-\[
-  Q_1(1/8) - \frac{1}{2}b(m)^2\Bigl(4\Belem(c)^2 + \frac{1 - m^2}{8^4}\Bigr) - \frac{16}{8^2}C_4(m)\Bigl(3\Belem(c)^2 + \frac{9}{8^2}c(1 - c)\Bigr)^2 > 0,
-\]
-which our archive certifies across all $m \in [1/2, 227/250]$ in $79$ one-dimensional \texttt{Arb} leaves.
+\subsection{FKG-parity variance bound and bottom strip \texorpdfstring{$(0, 7/25] \times [23/500, 1/4]$}{(0, 7/25] x [23/500, 1/4]}}
 
-\subsection{Midband rectangle \texorpdfstring{$[1/8, 493/1000] \times [23/500, 1/4]$}{[1/8, 493/1000] x [23/500, 1/4]}: algebraic \texorpdfstring{$\Falg$}{F\_alg} and 19 mean-only duals}
-To eliminate hyperelliptic quadrature completely on the midband, we match the boundary expansion $b(2p - 1)\,dt = \bigl(\frac{1}{2}p^{-3/4} + \frac{1}{4}p^{3/4} + \cdots\bigr)\,dp$ as $p \to 0^+$, whose antiderivative begins $2p^{1/4} + \frac{1}{7}p^{7/4} + \cdots$. Shaving $1/7$ down to $1323/10000$ and adding two odd polynomial terms enforces $0 < \Falg' < b$ globally on $(-1, 1)$: for $p \in [0, 1]$ ($t = 2p - 1 \in [-1, 1]$), define
-\begin{equation}\label{eq:falg}
-  \Falg(2p - 1) = 2\bigl(p^{1/4} - (1-p)^{1/4}\bigr) + \frac{1323}{10000}\bigl(p^{7/4} - (1-p)^{7/4}\bigr) - \frac{3845}{10000}(2p - 1) + \frac{303}{50000}(2p - 1)^3.
-\end{equation}
-By oddness, checking $0 < \Falg'(t) < b(t) = \sqrt{\varphi'(t)}$ on $(-1, 1)$ reduces to $p = (1+t)/2 \in (0, 1/2]$. Substituting $p = u^4$ ($u \in (0, 17/20]$ since $(17/20)^4 > 1/2$) and multiplying by $4u^3 > 0$ desingularizes the boundary $u = 0$ completely:
-\[
-  0 < 1 + u^3\,R(u) < \sqrt{1 + u^6(1 - u^4)^{-3/2}},
-\]
-where
-\[
-  R(u) = (1 - u^4)^{-3/4} + \frac{7}{2}\cdot\frac{1323}{10000}\Bigl(u^3 + (1 - u^4)^{3/4}\Bigr) + 4\!\left(-\frac{3845}{10000} + 3\cdot\frac{303}{50000}(2u^4 - 1)^2\right).
-\]
-Exact rational evaluation gives $R(0) = -223/100000 < 0$ (settling $u \to 0^+$ at once), and our archive certifies the inequalities across $(0, 17/20]$ in $924$ one-dimensional \texttt{Arb} leaves. Proposition~\ref{prop:flow}(1) therefore guarantees $\calE_{s_1}(T_\rho f) \ge \calE_2(\Falg(T_\rho f))$.
+Monotonicity of $g$ restricts even Fourier mass via the Harris--FKG inequality, tightening both the fourth-moment $(4, 2)$-hypercontractive estimate on the bottom strip and the one-dimensional variance cap on the midband.
 
-Because one-dimensional marginals cannot separate even and odd Fourier parity (Remark~\ref{rem:obstructions}(5)), we lift to the antipodal pair $(P(x), Q(x)) = (T_\rho g(x), T_\rho g(-x))$. Recording $T_\rho g$ at both $x$ and $-x$ recovers the even and odd modes pointwise, unlocking both the even-level spectral factor $2$ and the Harris--FKG even-Parseval cap below. Let $\pi$ denote the symmetrized joint law of $(P(x), Q(x))$ on the triangle $\calT = \{(p, q) : 0 \le p \le q \le 1\}$, and set $A = (P + Q)/2 = (T_\rho g)_{\mathrm{even}}$.
-
-\begin{lemma}\label{lem:fkg-even}
-For every monotone Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$ of mean $c = \E[g] \in [0, 1]$ and every $\rho \in [-1, 1]$,
-\begin{equation}\label{eq:fkg-even}
-  \E_\pi\!\left[\left(\frac{p + q}{2}\right)^2\right] = \E[A^2] \le c^2 + \frac{1}{2}\rho^4 c(1 - c).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Because $A = (T_\rho g)_{\mathrm{even}}$ is supported solely on even Fourier levels ($|S| = 0$ and even $|S| \ge 2$), Parseval gives
-\[
-  \E[A^2] - c^2 = \sum_{|S|\ge 2\text{ even}} \rho^{2|S|}\,\widehat{g}(S)^2 \le \rho^4 \sum_{|S|\ge 2\text{ even}} \widehat{g}(S)^2 = \rho^4\!\left(\E\!\left[\left(\frac{g(x) + g(-x)}{2}\right)^2\right] - c^2\right).
-\]
-Since $g \in \{0, 1\}$ is monotone increasing, $x \mapsto g(-x)$ is monotone decreasing, so the Harris--FKG inequality yields $\E[g(x)g(-x)] \le \E[g(x)]\E[g(-x)] = c^2$. Substituting $\E[((g(x) + g(-x))/2)^2] = \frac{1}{4}(2c + 2\E[g(x)g(-x)]) \le (c + c^2)/2$ gives $\E[A^2] - c^2 \le \rho^4((c + c^2)/2 - c^2) = \frac{1}{2}\rho^4 c(1 - c)$.
-\end{proof}
-
-With $\Falg$ and Lemma~\ref{lem:fkg-even}, every constraint on the midband depends solely on $(\rho, c)$, without conditioning on individual coordinate influences. At any crossing~\eqref{eq:crossing}, $\E_\pi[(s_1(p) + s_1(q))/2] = s_1(c) - v(\rho)$. Decomposing $H = \Falg(2 T_\rho g - 1)$ into even and odd parts $\He = (\Falg(2P-1) + \Falg(2Q-1))/2$ and $\Ho = (\Falg(2P-1) - \Falg(2Q-1))/2$, Proposition~\ref{prop:flow}(1) and $W_1(H) \le \E[\Ho^2]$ yield, for every weight $\gamma_o \in [1, 3]$,
-\[
-  \calE_{s_1}(T_\rho f) \ge \calE_2(H) \ge 2\Var(\He) + 3\E[\Ho^2] - 2W_1(H) \ge 2\Var(\He) + \gamma_o \E[\Ho^2] - (\gamma_o - 1)W_1(H).
-\]
-Interpolating with $\gamma_o \in [1, 3]$ lets us set $\gamma_o = 1$ whenever possible, dropping the $W_1(H)$ term altogether (which suffices on $92$ of the $100$ energy subintervals below). For $\gamma_o \in (1, 3]$, writing $\Podd = (P - Q)/2$ and applying Young's inequality $\|w_1 + w_2\|_2^2 \le (1+t)\|w_1\|_2^2 + (1+1/t)\|w_2\|_2^2$ ($t > 0$) to the level-$1$ projection $\Pi_1 \Ho = \alpha\,\Pi_1\Podd + \Pi_1(\Ho - \alpha\Podd)$ gives
-\[
-  W_1(H) \le (1+t)\alpha^2\rho^2 W_1(g) + \Bigl(1 + \frac{1}{t}\Bigr)\E\bigl[(\Ho - \alpha\Podd)^2\bigr],
-\]
-with $W_1(g) \le \Belem(c)^2$.
-
-To remove the sole nonlinear term $-(\E[\He])^2$ in the law $\pi$, we localize $\mu = \E[\He]$ to a subinterval $[\mu_a, \mu_b]$ and linearize the even-part variance via the exact identity
-\[
-  \Var(\He) = \E\bigl[(\He - \mu_a)(\He - \mu_b)\bigr] + (\mu - \mu_a)(\mu_b - \mu) \ge \E\bigl[(\He - \mu_a)(\He - \mu_b)\bigr] - \frac{(\mu_b - \mu_a)^2}{4},
-\]
-retaining the conservative slack $-(\mu_b - \mu_a)^2/4$ used by the companion verifier. Setting $b_o = (\gamma_o - 1)(1 + 1/t)$ and $a_o = (\gamma_o - 1)(1+t)\alpha^2$ (both zero when $\gamma_o = 1$), we obtain
-\begin{equation}\label{eq:2d-energy}
-  \calE_{s_1}(T_\rho f) \ge \E_\pi\!\left[2(\He - \mu_a)(\He - \mu_b) + \gamma_o \Ho^2 - b_o(\Ho - \alpha\Podd)^2\right] - \frac{(\mu_b - \mu_a)^2}{2} - a_o\,\rho^2\Belem(c)^2.
-\end{equation}
-
-Every monotone $g$ of mean $c$ obeys $\E_\pi[(p+q)/2] = c$ together with 17 elementary linear moment inequalities under $\pi$. Five are quadratic Parseval and Harris--FKG bounds (using $W_1(g) \le \Belem(c)^2$ and $\sum_{|S|\text{ odd}} \widehat{g}(S)^2 = \frac{1}{2}\E[g(x)(1 - g(-x))] \le c/2$), namely $\E_\pi[pq] \le c^2$ (from Harris--FKG on increasing $P$ and decreasing $Q$) together with
+\begin{lemma}[Harris--FKG even-Parseval and variance bounds]\label{lem:fkg-var}
+For every monotone Boolean function $g \colon \{-1, 1\}^n \to \{0, 1\}$ of mean $c = \E[g]$ and every $\rho \in [0, 1]$ ($P = T_\rho g$), we have $W_{\ge 2,\,\mathrm{even}}(g) = \sum_{|S| \ge 2,\,\mathrm{even}} \widehat{g}(S)^2 \le \frac{1}{2}c(1-c)$, $W_1(g) + W_{\ge 3,\,\mathrm{odd}}(g) \le c/2$, and both upper bounds $\Var(P) \le \Vfkg^{(0)}(\rho, c)$ and $\Var(P) \le \Vfkg^{(1)}(\rho, c)$, where
 \begin{align*}
-  \E_\pi\!\left[\left(\frac{p-q}{2}\right)^2\right] &\le (\rho^2 - \rho^6)\Belem(c)^2 + \frac{1}{2}\rho^6 c, \\
-  \E_\pi\!\left[\left(\frac{p+q}{2}\right)^2\right] &\le c^2 + \frac{1}{2}\rho^4 c(1-c), \\
-  \E_\pi\!\left[\frac{p^2 + q^2}{2}\right] &\le c^2 + (\rho^2 - \rho^4)\Belem(c)^2 + \rho^4 c(1-c), \\
-  \E_\pi\!\left[\rlo^2\left(\frac{p+q}{2}\right)^2 + \left(\frac{p-q}{2}\right)^2\right] &\le \rlo^2 c^2 + (\rho^2 - \rho^6)\Belem(c)^2 + \rho^6 c(1-c) \qquad (0 \le \rlo \le \rho),
+  \Vfkg^{(0)}(\rho, c) &= (\rho^2 - \rho^6)\Belem(c)^2 + \frac{1}{2}(\rho^4 + \rho^6)c(1 - c), \\
+  \Vfkg^{(1)}(\rho, c) &= (\rho^2 - \rho^4)\Belem(c)^2 + \rho^4 c(1 - c).
 \end{align*}
-where the weight $\rlo^2 \le \rho^2$ in the fourth bound aligns the even $|S| \ge 2$ decay $\rho^4$ with the odd $|S| \ge 3$ decay $\rho^6$. The remaining twelve are six global Borell reverse hypercontractivity bounds for $s \in \{1/4, 1/2, 3/4\}$,
-\[
-  \E_\pi\!\left[\frac{p^s + q^s}{2}\right] \ge c^{s/(1 + (s-1)\rho^2)},
-  \qquad
-  \E_\pi\!\left[\frac{(1-p)^s + (1-q)^s}{2}\right] \ge (1-c)^{s/(1 + (s-1)\rho^2)},
-\]
-and six global Bonami--Beckner forward hypercontractivity bounds for $s \in \{2, 3, 4\}$,
-\[
-  \E_\pi\!\left[\frac{p^s + q^s}{2}\right] \le c^{s/(1 + (s-1)\rho^2)},
-  \qquad
-  \E_\pi\!\left[\frac{(1-p)^s + (1-q)^s}{2}\right] \le (1-c)^{s/(1 + (s-1)\rho^2)}.
-\]
-
-We recast ruling out crossings on each $(\rho, c)$ box as linear-programming duality over $\pi$ on $\calT$. Write the 17 moment inequalities above in upper-bound form $\E_\pi[\phi_i(p, q)] \le R_i(\rho, c)$ ($1 \le i \le 17$, negating both sides of the six reverse hypercontractivity bounds); on an energy subinterval $[\mu_a, \mu_b]$, append $\phi_{18}(p, q) = \He \le \mu_b$ and $\phi_{19}(p, q) = -\He \le -\mu_a$ (giving $M = 19$ inequality constraints instead of $M = 17$). For any target functional $J(p, q)$ on $\calT$ and multipliers $\lambda_0, \lambda_1, \lambda_2 \in \R$ and $\nu_i \ge 0$ ($1 \le i \le M$, with $\lambda_2 = 0$ for infeasibility), define the dual Lagrangian
-\[
-  \mathcal{L}(p, q) = J(p, q) - \lambda_0 - \lambda_1\,\frac{p + q}{2} - \lambda_2\,\frac{s_1(p) + s_1(q)}{2} + \sum_{i=1}^{M} \nu_i \phi_i(p, q).
-\]
-If $\mathcal{L}(p, q) > 0$ pointwise on $\calT$, then taking expectations under $\pi$ gives $\E_\pi[\mathcal{L}] > 0$, whence
-\[
-  \E_\pi[J] > \lambda_0 + \lambda_1 c + \lambda_2\bigl(s_1(c) - v(\rho)\bigr) - \sum_{i=1}^{M} \nu_i R_i(\rho, c).
-\]
-This single dual template serves all three roles: (i)~taking $J(p, q) = (s_1(p) + s_1(q))/2$, $\lambda_2 = 0$, $M = 17$ rules out crossings directly when the right-hand side exceeds $s_1(c) - v(\rho)$; (ii)~taking $J(p, q) = \He$ and $J(p, q) = -\He$ with $M = 17$ certifies two bounding duals $\mu_{\mathrm{lo}} < \E_\pi[\He] < \mu_{\mathrm{hi}}$, localizing $\mu = \E[\He]$ into the union $[\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}]$ of contiguous $\mu$-subintervals; and (iii)~taking $J(p, q) = 2(\He - \mu_a)(\He - \mu_b) + \gamma_o \Ho^2 - b_o(\Ho - \alpha\Podd)^2$ with $M = 19$ certifies via~\eqref{eq:2d-energy} that $\calE_{s_1}(T_\rho f) > \Kflow(\rho)$ whenever the right-hand side minus $\frac{1}{2}(\mu_b - \mu_a)^2 + a_o \rho^2 \Belem(c)^2$ exceeds $\Kflow(\rho)$.
-
-\begin{proposition}\label{prop:largem}
-No monotone Boolean function $g \colon \{-1,1\}^n \to \{0,1\}$ with $c \in (0, 1/4]$ ($m \in [1/2, 1)$) can violate~\eqref{eq:strict-goal} or attain a crossing~\eqref{eq:crossing} at any correlation $\rho \in (0, 493/1000]$.
-\end{proposition}
+\end{lemma}
 
 \begin{proof}
-Subsections~5.1 and~5.2 settle $(0, 1/2] \times (0, 23/500]$ and $(0, 1/8] \times [23/500, 1/4]$. On the remaining midband rectangle $[1/8, 493/1000] \times [23/500, 1/4]$, our companion archive provides an exact gapless tiling by $19$ mean-only $(\rho, c)$ boxes ($42$ atomic tiling cells, without conditioning on individual coordinate influences). For every dual certificate on each box, exact-rational multipliers $(\lambda_0, \lambda_1, \lambda_2, \nu \ge 0)$ certify strict pointwise positivity $\mathcal{L}(p, q) > 0$ on $\calT$ in \texttt{Arb}, applying nonsingular quartic boundary charts $x = u^4$ near $0$ and $1 - x = v^4$ near $1$ to both coordinates $p$ and $q$ with first-order mean-value enclosures, and using second-order Taylor and Hessian enclosures on strictly interior sub-boxes.
-
-Simultaneously, automatic differentiation in $(\rho, c)$ (using monotonicity of $\Belem'$ from $\Belem'' < 0$) certifies strict positivity of the corresponding dual margin across the entire $(\rho, c)$ box. Two boxes certify crossing infeasibility directly via role~(i). On each of the remaining $17$ energy boxes, two linear bounding duals via role~(ii) localize $\mu = \E[\He]$ into $[\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}]$, which is covered by contiguous $\mu$-subintervals ($100$ subintervals in total: $92$ with $\gamma_o = 1$, and $8$ with $\gamma_o = 3/2$, $t = 1$, $\alpha = 9/5$), and role~(iii) certifies $\calE_{s_1}(T_\rho f) > \Kflow(\rho)$ on every subinterval.
+Since $g$ is increasing and $x \mapsto g(-x)$ is decreasing, Harris--FKG gives $\E[g(x)g(-x)] \le c^2$. Hence $W_{\ge 2,\,\mathrm{even}}(g) = \frac{1}{4}(2c + 2\E[g(x)g(-x)]) - c^2 \le \frac{1}{2}c(1-c)$ and $W_1(g) + W_{\ge 3,\,\mathrm{odd}}(g) = \frac{1}{2}\E[g(x)(1-g(-x))] \le c/2$. Partitioning nonempty $S$ into $|S| = 1$, even $|S| \ge 2$ ($\rho^{2|S|} \le \rho^4$), and odd $|S| \ge 3$ ($\rho^{2|S|} \le \rho^6$) gives $\Var(P) \le \rho^6 c(1-c) + (\rho^2 - \rho^4)W_1(g) + (\rho^4 - \rho^6)(W_1(g) + W_{\ge 2,\,\mathrm{even}}(g))$. Bounding $W_1 + W_{\ge 2,\,\mathrm{even}}$ either by $\Belem(c)^2 + \frac{1}{2}c(1-c)$ or by $c(1-c)$ yields $\Vfkg^{(0)}$ and $\Vfkg^{(1)}$.
 \end{proof}
 
-\subsection{Completion of the proof of Theorem~\ref{thm:main} and structural obstructions}
+Past $m \approx 0.66$, no shifted pair $(\gamma, \lambda)$ keeps $\Psi_{\gamma, \lambda}(z; m) \ge 0$ globally without compensation. On $\rho \in (0, 7/25]$ and $c \in [23/500, 1/4]$ (corresponding to $m \in [1/2, 227/250]$ and $y \in [(23/477)^{1/4}, 3^{-1/4}] \subset [2343/5000, 19/25]$), we therefore add a quartic term $+C_4(m)(z - m)^4$. Choosing a rational weight $C_4(m)$ that vanishes at $m = 1/2$ (where $\Psi_{\gamma, \lambda}$ is already convex) and scales as $(1 - m)^{-3}$ keeps the cleared inequality polynomial in $y$ while growing steeply enough across the finite range $m \in [1/2, 227/250]$ to compensate the negative region of $\partial_z^2\Psi_{\gamma, \lambda}$, and $(4, 2)$-hypercontractivity renders the resulting penalty $\E[(u - m)^4]/\rho^2 = O(\rho^2)$ negligible throughout $\rho \le 7/25$. Set $\gamma = 51/50$, $\lambda = 147/50$, and
+\[
+  C_4(m) = \frac{1}{14}\left(\frac{m - 1/2}{1 - m}\right)^{\!3} = \frac{1}{14}\left(\frac{1 - 3y^4}{4y^4}\right)^{\!3} \ge 0.
+\]
+Using Lemma~\ref{lem:yx-fact}, our companion archive certifies $\partial_z^2\Psi_{\gamma, \lambda}(z; m) + 12C_4(m)(z - m)^2 > 0$ across $[1/2, 227/250] \times [0, 1)$ in exact integer arithmetic: on $y \in [3/4, 19/25]$ (dropping $C_4 \ge 0$) via one integer two-dimensional Bernstein box of $G_0^{(51/50, 147/50)}(y, x)$, and on $y \in [2343/5000, 3/4]$ via eight integer two-dimensional Bernstein boxes of
+\[
+  y^6(1+x^4)^2(1+y^4)G_0^{(51/50, 147/50)}(y, x) + \frac{6}{7}x^7(1+x^6)(1 - 3y^4)^3(y^4 - x^4)^2 > 0.
+\]
+By Proposition~\ref{prop:flow}(2), $\Psi_{\gamma, \lambda}(z; m) + C_4(m)(z - m)^4 \ge 0$ on $[-1, 1]$.
 
-We now assemble Theorem~\ref{thm:main}. By Section~2, it suffices to verify~\eqref{eq:strict-goal} for every monotone Boolean $g$ with $c \in (0, 1/2)$ and every $\rho \in (0, 9/10)$. Proposition~\ref{prop:upper} establishes~\eqref{eq:strict-goal} on $[\rho_-, 1)$ with $\rho_- < \rho_0 = 493/1000$, giving in particular $\Delta(\rho_0) > 0$. Any violation at $\rho_1 \in (0, \rho_0)$ produces a crossing~\eqref{eq:crossing} at some $\rho \in [\rho_1, \rho_0) \subset (0, 493/1000]$ by Proposition~\ref{prop:flow}, contradicting Proposition~\ref{prop:smallm} when $c \in [1/4, 1/2)$ and Proposition~\ref{prop:largem} when $c \in (0, 1/4]$. This completes the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:ck}.
+Because $\sqrt{3}\cdot\frac{7}{25} < 1$, Bonami--Beckner $(4, 2)$ hypercontractivity applied to $u - m = -2T_\rho(g - c)$ together with Lemma~\ref{lem:fkg-var} bounds $\|T_{\sqrt{3}\rho}(g - c)\|_2^2 \le (3\rho^2 - 27\rho^6)\Belem(c)^2 + \frac{9}{2}\rho^4 c(1-c) + \frac{27}{2}\rho^6 c$, yielding
+\[
+  \frac{\E[(u - m)^4]}{\rho^2} \le 16\left[(3\rho - 27\rho^5)\Belem(c)^2 + \frac{9}{2}\rho^3 c(1 - c) + \frac{27}{2}\rho^5 c\right]^2,
+\]
+which increases with $\rho$ on $(0, 7/25]$ since $135(7/25)^4 < 3$. Since $Q_\lambda(\rho) \ge Q_\lambda(7/25)$ by Proposition~\ref{prop:flow}, $20$ one-dimensional automatic-differentiation leaves certify
+\[
+  Q_\lambda(7/25) - 2\gamma^2 b(m)^2 \Belem(c)^2 - C_4(m)\,\frac{\E[(u-m)^4]}{\rho^2}\Big|_{\rho=7/25} > 0
+\]
+on $[23/500, 1/4]$, ruling out any crossing~\eqref{eq:crossing} on $(0, 7/25] \times [23/500, 1/4]$.
 
-\begin{remark}\label{rem:obstructions}
-Five ball-certified witnesses in our companion archive explain why the proof must combine uniform-hypercube hypercontractivity with two-dimensional antipodal parity separation rather than a simpler semigroup, Bellman, or one-dimensional reduction:
-\begin{enumerate}
-\item \emph{Biased reversible Markov semigroup.} On a single $\operatorname{Bernoulli}(1/10)$ bit under its reversible channel at $\rho = 1/10$, the order-$1/2$ Tsallis drop exceeds the uniform dictator drop $v(1/10)$ by a ratio of $1.5659 > 1$, ruling out any argument relying solely on general reversible semigroups or spectral gaps.
-\item \emph{Finite Riemannian geodesic length.} The total metric length $\int_{-1}^1 \sqrt{\varphi'(t)}\,dt = \int_0^1 \sqrt{|s_1''(p)|}\,dp$ lies inside $[3.5085, 3.5092] < 3.51$, forcing two-moment Bellman ODEs to fail at small mean where $s_1(c) \asymp \sqrt{c}$.
-\item \emph{Pointwise balanced-lift cusp smoothing.} Any balanced lift $H(x, z) = g(x)u_1(z) + (1 - g(x))u_0(z)$ with $u_0, u_1 \in [0, 1]$, $\E[H] = 1/2$, and $c = 1/4$ forces $\E[u_0] \ge 1/3$, replacing the infinite boundary slope $s_1'(0^+) = +\infty$ by the finite slope $s_1'(1/3) = 0.2537 < 13/50$.
-\item \emph{Discrete-vs-Gaussian Sturm--Liouville two-point gap.} At $c = 1/8$, $W_1(\mathrm{AND}_3) = 3/64 = 0.046875 > I(1/8)^2 \approx 0.04238$, while the rescaled Gaussian ODE limit $\lambda_* I(x/\lambda_*)$ ($\lambda_* \in [1.312, 1.313]$) violates the discrete two-point inequality at $(27/250, 1/2)$ with gap $\approx -6.38 \times 10^{-4} < 0$.
-\item \emph{One-dimensional vs.\ two-dimensional antipodal parity gap.} At $(\rho, c) = (493/1000, 89/1000)$, the explicit three-point marginal law supported on $\{82/10^4, 1155/10^4, 4426/10^4\}$ satisfies $\E[P] = c$, the crossing equality $\E[s_1(P)] = s_1(c) - v(\rho)$, the variance cap from $\Belem(c)^2$, and all six reverse and six forward one-dimensional hypercontractive moment inequalities ($s \in \{1/4, 1/2, 3/4, 2, 3, 4\}$), yet its one-dimensional spectral-gap energy bound falls strictly below $\Kflow(\rho)$ with ratio $0.9849 < 1$.
-\end{enumerate}
+\subsection{Pure-1D midband: \texorpdfstring{$\Ffour$}{F*\_4} and single Zone~B}
+
+On the remaining midband $\rho \in [7/25, 12/25]$ and $c \in [23/500, 7/40]$, we split at $c = 67/1000$ into a direct hypercontractive strip (Zone~A+) and a single one-dimensional moment-dual zone (Zone~B).
+
+\emph{Zone~A+ ($[7/25, 12/25] \times [23/500, 67/1000]$).} Replacing Borell reverse hypercontractivity on $\sqrt{1 - P}$ (which loses accuracy as $c$ grows) by a sharp quartic lower bound $R_4(P)$ bounded via the FKG variance cap and Bonami--Beckner forward hypercontractivity extends direct closure from $23/500$ to $67/1000$. On $p \in [0, 1]$, $R_4(p) = 1 - \frac{p}{2} - \frac{p^2}{8} - \frac{p^3}{16} - \frac{5}{16}p^4 \ge 0$ obeys $(1 - p) - R_4(p)^2 = \frac{1}{256}p^4(1-p)(140 + 56p + 35p^2 + 25p^3) \ge 0$, so $\sqrt{1-p} \ge R_4(p)$. Combining Borell $q = 1/2$ reverse hypercontractivity ($\E[\sqrt{P}] \ge c^{1/(2-\rho^2)}$), Lemma~\ref{lem:fkg-var} ($\E[P^2] \le c^2 + \Vfkg^{(0)}(\rho, c)$), and Bonami--Beckner forward hypercontractivity ($\E[P^k] \le c^{k/(1+(k-1)\rho^2)}$ for $k \in \{3, 4\}$) gives
+\[
+  \E[s_1(P)] - \bigl(s_1(c) - v(\rho)\bigr) \ge c^{\frac{1}{2-\rho^2}} - \frac{c}{2} - \frac{c^2 + \Vfkg^{(0)}(\rho, c)}{8} - \frac{c^{\frac{3}{1+2\rho^2}}}{16} - \frac{5}{16}c^{\frac{4}{1+3\rho^2}} - s_1(c) + v(\rho) > 0,
+\]
+certified continuously in $20$ two-dimensional \texttt{Arb} leaves without continuation.
+
+\emph{Four-term algebraic antiderivative $\Ffour$.} To apply Proposition~\ref{prop:flow}(1) directly in elementary arithmetic without numerical quadrature of the hyperelliptic integral $F$, we match the boundary expansion $b(2p-1)\,dt = (\frac{1}{2}p^{-3/4} + \frac{1}{4}p^{3/4} + \cdots)\,dp$ as $p \to 0^+$ with a four-term odd antiderivative (minimal in our polynomial-radical ansatz, as three-term variants fail numerically at $(\rho, c) = (12/25, 17/200)$): for $t = 2p - 1 \in [-1, 1]$ and $q = 1 - p$, define
+\begin{equation}\label{eq:f4}
+  \Ffour(2p - 1) = 2\bigl(p^{1/4} - q^{1/4}\bigr) + \frac{147}{1000}\bigl(p^{7/4} - q^{7/4}\bigr) - \frac{2}{5}(2p - 1) + \frac{7}{1000}(2p - 1)^3.
+\end{equation}
+To prove $0 < (\Ffour)'(t) < b(t)$ on $(-1, 1)$ algebraically, introduce
+\begin{gather*}
+  X = p^{1/4}, \qquad Y = q^{1/4} \quad (X^4 + Y^4 = 1), \qquad b_0 = XY = (pq)^{1/4} \in (0, 2^{-1/2}], \\
+  S = X^3 + Y^3 > 1, \qquad a_1 = \frac{1029}{2000}, \qquad \alpha_F = 1 + a_1 b_0^3 > 1, \\
+  \tilde{\beta} = -\frac{8}{5} + \frac{21}{250}(1 - 4b_0^4) \in \left[-\frac{8}{5}, -\frac{379}{250}\right].
+\end{gather*}
+Direct expansion yields $4b_0^3 b(t) = \sqrt{S^2 - 2b_0^3}$ and $4b_0^3(\Ffour)'(t) = \alpha_F S + b_0^3\tilde{\beta} > 1 - \frac{36}{100}\cdot\frac{8}{5} = \frac{53}{125} > 0$. Squaring $(\Ffour)'(t) < b(t)$, cancelling $S^2$, dividing by $b_0^3 > 0$, and squaring the resulting positive inequality $2\alpha_F(-\tilde{\beta})S > a_1(2 + a_1 b_0^3)S^2 + b_0^3\tilde{\beta}^2 + 2$ gives the exact equivalence
+\[
+  4\alpha_F^2\tilde{\beta}^2 S^2 - \Bigl(a_1(2 + a_1 b_0^3)S^2 + b_0^3\tilde{\beta}^2 + 2\Bigr)^{\!2} > 0.
+\]
+Noting $S^2 = (1 - b_0^2)\sqrt{1 + 2b_0^2} + 2b_0^3$ and substituting the zero-loss rational parameterization $b_0 = \frac{2v}{1 - 2v^2}$, $\sqrt{1 + 2b_0^2} = \frac{1 + 2v^2}{1 - 2v^2}$ on $v \in (0, 1 - 2^{-1/2}] \subset [0, 293/1000]$ (clearing $(1 - 2v^2)^{22} > 0$) produces an exact degree-$44$ rational polynomial whose $45$ Bernstein coefficients on $[0, 293/1000]$ are all strictly positive, with minimum at least $0.000716$. Hence Proposition~\ref{prop:flow}(1) applies to $\widetilde{F} = \Ffour$.
+
+\emph{Single small-denominator Zone~B.} On $[7/25, 12/25] \times [67/1000, 7/40]$, we certify a single explicit one-dimensional moment-dual certificate $\Phi(p; c) > 0$ combining the crossing equality $\E[s_1(P)] = s_1(c) - v(\rho)$, mean $\E[P] = c$, FKG variance cap on $\E[P^2]$, and Borell $q = 1/4$ moment on $\E[P^{1/4}]$. Centering in the inverse-root coordinate $y = c^{-1/2} - 3 \in [-61/100, 108/125]$ (exact rational checks give $10000/57121 > 7/40$ and $15625/233289 < 67/1000$) matches the growth of $b(1 - 2c)$ so that low-degree polynomials cover the entire zone (empirically, $15$-coefficient quadratic tuples fail near $(12/25, 17/200)$). Put $\gamma = 111/100$ with $\beta = \gamma b(1 - 2c)$, and define five $\rho$-independent polynomials with sixteen integer coefficients over denominator $500$:
+\begin{align*}
+  500\,\lambda(y) &= 1696 + 391 y + 488 y^2 + 55 y^3, & 500\,C_2(y) &= 296 + 968 y + 804 y^2, \\
+  500\,C_{14}(y) &= 27 + 170 y + 301 y^2, & 500\,\alpha(y) &= 1674 + 1229 y + 235 y^2, \\
+  500\,c_0(y) &= 270 - 114 y - 22 y^2.
+\end{align*}
+Both $C_2(y) > 0$ and $C_{14}(y) > 0$ hold on all of $\R$ by negative integer discriminants ($968^2 - 4\cdot 296\cdot 804 = -14{,}912 < 0$ and $170^2 - 4\cdot 27\cdot 301 = -3{,}608 < 0$). Writing $u = 1 - 2p$, across the quartic boundary charts $p = x^4$ and $1 - p = z^4$ ($x, z \in [0, 17/20]$), $2{,}177$ two-dimensional 96-bit \texttt{Arb} leaves certify pointwise positivity of
+\begin{multline*}
+  \Phi(p; c) = 2\beta(u - m)\bigl(\Ffour(u) - \Ffour(m)\bigr) - \frac{1}{2}\beta^2(u - m)^2 \\
+  + \lambda(y)s_1(p) + C_2(y)p^2 - C_{14}(y)p^{1/4} - \alpha(y)p - c_0(y) > 0
+\end{multline*}
+for $y \in [-61/100, 108/125]$ and $p \in [0, 1]$. Taking $\E[\Phi(P; c)] > 0$ at any crossing~\eqref{eq:crossing} and applying Proposition~\ref{prop:flow}(1) ($\widetilde{F} = \Ffour$), Lemma~\ref{lem:fkg-var} ($\E[P^2] \le c^2 + \min(\Vfkg^{(0)}, \Vfkg^{(1)})$), and Borell $q = 1/4$ reverse hypercontractivity ($\E[P^{1/4}] \ge c^{1/(4-3\rho^2)}$) yields
+\begin{multline*}
+  \calE_{s_1}(u) - \Kflow(\rho) > c_0(y) + \alpha(y)c - \lambda(y)\bigl(s_1(c) - v(\rho)\bigr) \\
+  - C_2(y)\Bigl(c^2 + \min\bigl(\Vfkg^{(0)}, \Vfkg^{(1)}\bigr)\Bigr) + C_{14}(y)\,c^{\frac{1}{4-3\rho^2}} - 2\beta^2\rho^2\Belem(c)^2 - \Kflow(\rho) > 0,
+\end{multline*}
+certified continuously on $[7/25, 12/25] \times [-61/100, 108/125]$ in $603$ two-dimensional leaves, contradicting $\calE_{s_1}(u) \le \Kflow(\rho)$. Assembling Subsections~6.1--6.3 establishes:
+
+\begin{proposition}[Large-imbalance closure]\label{prop:large}
+No monotone Boolean function $g$ with $c \in (0, 7/40]$ can violate~\eqref{eq:strict-goal} or attain a crossing~\eqref{eq:crossing} at any correlation $\rho \in (0, 12/25]$.
+\end{proposition}
+
+\section{Proofs of the main theorems, corollaries, and structural obstructions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounded}]
+We first finish the Boolean case ($n \ge 1$, $g \colon \{-1, 1\}^n \to \{0, 1\}$). By Section~2, it suffices to establish strict inequality~\eqref{eq:strict-goal} for every monotone non-dictator Boolean $g$ with $c \in (0, 1/2]$ and $\rho \in (0, 1)$. Propositions~\ref{prop:high-rho} and~\ref{prop:upper} establish~\eqref{eq:strict-goal} on $[\rho_-, 1) \supset [12/25, 1)$, giving in particular $\Delta(12/25) > 0$. By Proposition~\ref{prop:flow}, any violation or non-dictator equality at $\rho_1 \in (0, 12/25)$ produces a crossing~\eqref{eq:crossing} at some $\rho \in [\rho_1, 12/25)$, ruled out for $c \in [7/40, 1/2]$ by Proposition~\ref{prop:central} and for $c \in (0, 7/40]$ by Proposition~\ref{prop:large}.
+
+We now lift to all bounded $g \colon \{-1, 1\}^n \to [0, 1]$ ($n \ge 0$). When $\rho = 0$, $T_0 g \equiv c$ gives $0 = 0$; when $n = 0$ and $0 < |\rho| < 1$, $(T_\rho g)(\emptyset) = c$ gives $0 < v(\rho)$ strictly. At $|\rho| = 1$ ($n \ge 0$), $d = 0$ and $\E[s_1(T_{\pm 1}g)] = \E[s_1(g)] \ge 0$ give $s_1(c) - \E[s_1(T_{\pm 1}g)] \le s_1(c) \le s_1(1/2)$, with equality if and only if $s_1(g) \equiv 0$ (so $g$ is Boolean) and $c = 1/2$ (forcing $n \ge 1$).
+
+Fix $n \ge 1$ and $0 < |\rho| < 1$. Suppose first that $g$ takes dyadic values in $[0, 1] \cap 2^{-M}\mathbb{Z}$, and lift $g$ by $M$ dummy coordinates to $\tilde{g}(x, z) = g(x)$ on $\{-1, 1\}^{n+M}$. Then $(T_\rho^{(n+M)}\tilde{g})(x, z) = (T_\rho^{(n)}g)(x)$ and $K = \sum_{(x, z)} \tilde{g}(x, z) = \sum_x 2^M g(x) \in \mathbb{Z}$.
+
+In the integer-sum hypersimplex $\mathcal{P}_{n+M, K} = \{h \in [0, 1]^{2^{n+M}} : \sum_w h(w) = K\}$, a point cannot have exactly one fractional entry, and any $h$ with two fractional vertices splits along $\mathbf{1}_{\{w_1\}} - \mathbf{1}_{\{w_2\}}$ into a convex combination in $\mathcal{P}_{n+M, K}$ with strictly fewer fractional entries. Induction writes $\tilde{g} = \sum_{j=1}^L \lambda_j h_j$ ($\lambda_j > 0$, $\sum \lambda_j = 1$) for Boolean functions $h_j$ on $\{-1, 1\}^{n+M}$ all of mean $c = K/2^{n+M}$. Concavity of $s_1$ and the Boolean case give
+\[
+  \E\bigl[s_1(T_\rho^{(n)} g)\bigr] = \E\bigl[s_1(T_\rho^{(n+M)}\tilde{g})\bigr] \ge \sum_{j=1}^L \lambda_j \E\bigl[s_1(T_\rho^{(n+M)} h_j)\bigr] \ge s_1(c) - \bigl(s_1(1/2) - s_1(d)\bigr).
+\]
+Approximating arbitrary bounded $g \colon \{-1, 1\}^n \to [0, 1]$ by $g_M = 2^{-M}\lfloor 2^M g \rfloor \to g$ proves~\eqref{eq:s1-target} globally by continuity.
+
+Finally, to prove strictness whenever $g$ is non-Boolean ($0 < |\rho| < 1$), pick $x_0$ with $g(x_0) \in (0, 1)$, lift by one dummy coordinate to $\tilde{g}(x, x_{n+1}) = g(x)$ on $\{-1, 1\}^{n+1}$, and set $\tilde{g}_\pm = \tilde{g} \pm \varepsilon(\mathbf{1}_{\{(x_0, +1)\}} - \mathbf{1}_{\{(x_0, -1)\}})$ with $\varepsilon = \min(g(x_0), 1 - g(x_0)) > 0$. Then $\E[\tilde{g}_\pm] = c$, $\tilde{g} = \frac{1}{2}(\tilde{g}_+ + \tilde{g}_-)$, and $(T_\rho^{(n+1)}\tilde{g}_+)(x_0, +1) - (T_\rho^{(n+1)}\tilde{g}_-)(x_0, +1) = 2\varepsilon\rho(\frac{1+\rho}{2})^n \ne 0$. Strict concavity of $s_1$ yields $\E[s_1(T_\rho^{(n)}g)] > \frac{1}{2}\E[s_1(T_\rho^{(n+1)}\tilde{g}_+)] + \frac{1}{2}\E[s_1(T_\rho^{(n+1)}\tilde{g}_-)] \ge s_1(c) - (s_1(1/2) - s_1(d))$, reducing equality to the Boolean case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hellinger}]
+Set $a = \sqrt{2} - S(c) \ge 0$ and $b = \Delta_\rho - (S(c) - \E[S(T_\rho g)]) \ge 0$ (by Theorem~\ref{thm:bounded}). Using $S(p)^2 = 1 + h_H(p)$ and $S(d)^2 = 1 + \sqrt{1 - \rho^2}$, direct expansion gives
+\[
+  1 - \sqrt{1 - \rho^2} - \bigl(h_H(c) - \E[h_H(T_\rho g)]\bigr) = 2\Delta_\rho a + b\bigl(S(c) - \Delta_\rho + \E[S(T_\rho g)]\bigr) + \Var\bigl(S(T_\rho g)\bigr).
+\]
+Since $S(c), \E[S(T_\rho g)] \ge 1$ and $\Delta_\rho \le \sqrt{2} - 1$, we have $S(c) - \Delta_\rho + \E[S(T_\rho g)] \ge 3 - \sqrt{2} > 0$. Dropping the nonnegative middle term yields~\eqref{eq:hellinger}, with equality if and only if $a = b = \Var(S(T_\rho g)) = 0$, matching Theorem~\ref{thm:bounded}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+For~(1), differentiating $H(p) = \Psi_H(s_1(p))$ twice on $(0, 1/2)$ where $s_1' > 0$ gives $\Psi_H'(s_1(p)) = H'(p)/s_1'(p)$ and $\Psi_H''(s_1(p)) = (H''(p)s_1'(p) - H'(p)s_1''(p))/s_1'(p)^3$, yielding the differential criterion. Expanding $H(\frac{1-t}{2})/s_1'(\frac{1-t}{2})$ near $t = 0$ and $\Psi_H(s)/s$ as $s \to 0^+$ yields the two necessary conditions.
+
+For inequality~\eqref{eq:cone-target}, the cases $\rho = 0$, $|\rho| = 1$, and constant $g$ follow directly from strict monotonicity of $\Psi_H$. When $n \ge 1$, $0 < |\rho| < 1$, and $g$ is non-constant, $(T_\rho g)(x) \in (0, 1)$ everywhere, so $s_0 = \E[s_1(T_\rho g)] > 0$. Setting $\delta_* = s_1(1/2) - s_1(d)$, Jensen's inequality gives $\E[H(T_\rho g)] \ge \Psi_H(s_0)$, Theorem~\ref{thm:bounded} gives $s_0 \ge \max(0, s_1(c) - \delta_*)$ (strictly unless $g$ is a dictator or anti-dictator), and strict monotonicity plus convexity of $\Psi_H$ (with $\Psi_H(0) = 0$) yield
+\begin{align*}
+  \Psi_H\bigl(s_1(c)\bigr) - \Psi_H(s_0)
+  &\le \Psi_H\bigl(s_1(c)\bigr) - \Psi_H\bigl(\max(0, s_1(c) - \delta_*)\bigr) \\
+  &\le \Psi_H\bigl(s_1(1/2)\bigr) - \Psi_H\bigl(s_1(d)\bigr) = H(1/2) - H(d),
+\end{align*}
+strictly whenever $g$ is neither a dictator nor an anti-dictator.
+
+For~(2), substitute $p = (1 + t^2)^{-1} \in (0, 1/2)$ with $t = \sqrt{(1-p)/p} = e^u \in (1, \infty)$ ($u > 0$, $t'(p) < 0$), so $\Psi_H''(s_1(p)) > 0$ holds if and only if $\partial_t(\Psi_H'(s_1(p))) < 0$.
+
+\emph{Tsallis $H_q$.} Computing $H_q^{(4)}(1/2) - 15 H_q''(1/2) = -q 2^{3-q}(2q - 1)(2q - 9)$ forces $q \in [1/2, 9/2]$. Setting $\alpha = 2 - 2q \in [-7, 1)$, the logarithmic derivative of $\Psi_{H_q}'(s_1(p)) > 0$ is
+\[
+  \Phi_t(\alpha) = \frac{1}{u}\,g_{\mathrm{B}}(\alpha u) - \frac{1}{t - 1} - (1 - \alpha)\frac{t^2}{1 + t^2},
+  \qquad
+  g_{\mathrm{B}}(x) = \frac{x}{e^x - 1} \quad (g_{\mathrm{B}}(0) = 1).
+\]
+Since $g_{\mathrm{B}}''(x) = \frac{e^x((x - 2)e^x + x + 2)}{(e^x - 1)^3} > 0$, $\Phi_t$ is strictly convex in $\alpha$. Because $\Phi_t(1) \equiv 0$ and exact polynomial factorization yields
+\[
+  \Phi_t(-7) = -\frac{(t - 1)^3(t + 1)(t^4 + 4t^3 + 4t^2 + 4t + 1)}{(t^2 + 1)(t^6 + t^5 + t^4 + t^3 + t^2 + t + 1)} < 0,
+\]
+strict convexity gives $\Phi_t(\alpha) < 0$ for all $\alpha \in [-7, 1)$, i.e., $q \in (1/2, 9/2]$. At $q = 6$ and $\rho = 1/5$, $T_{1/5}\mathrm{AND}_2$ takes values $9/25, 6/25, 4/25$ with probabilities $1/4, 1/2, 1/4$, yielding the exact violation $-2136813251/2500000000000 < 0$.
+
+\emph{Arimoto $A_q$.} For $q \in (0, 1/2)$, $A_q(p) \sim \frac{1}{1-q}p^q$ violates $H(p) = O(\sqrt{p})$, and on balanced $\mathrm{Maj}_{2k+1}$ as $d \to 0^+$, $\E[H(T_\rho\mathrm{Maj}_{2k+1})]/H(d) \to \binom{2k+1}{k}2^{-2k}(k+1)^q \sim \frac{2}{\sqrt{\pi}}k^{q-1/2} \to 0 < 1$ for both $A_q$ and $R_q$ (with an explicit pure-$\sqrt{\cdot}$ violation on $\mathrm{Maj}_3$ at $q = 1/4$ and $d = 1/1000$ certified in the archive). At $q = \infty$, $A_\infty(p) = p$ on $[0, 1/2]$ has $A_\infty' = 1 > 0$ and $A_\infty'' = 0$. For $q \in [1/2, \infty)$, the positive derivative
+\[
+  f_A(t, q) = \Psi_{A_q}'\bigl(s_1(p)\bigr) = \frac{2q}{q - 1}\,\frac{t(t^{2q-2} - 1)(1 + t^{2q})^{1/q - 1}}{(t - 1)\sqrt{1 + t^2}}
+  \qquad \left(f_A(t, 1) = \frac{2t\ln t}{(t - 1)\sqrt{1 + t^2}}\right)
+\]
+has logarithmic derivative
+\[
+  \Phi_A(t, q) = \frac{t\,\partial_t f_A}{f_A} = \frac{1 + t^2}{u\,h_t(2(q - 1)u)} - \frac{1}{t - 1} - \frac{t^2}{1 + t^2},
+  \qquad
+  h_t(x) = \frac{t^2 e^x - e^{-x} - (t^2 - 1)}{x},
+\]
+the secant slope at $0$ of $f_t(x) = t^2 e^x - e^{-x} - (t^2 - 1)$. Since $f_t''(x) = e^{-x}(e^{2u + 2x} - 1) > 0$ for $x > -u$, $h_t$ is strictly increasing on $[-u, \infty)$, so $\Phi_A(t, q) \le \Phi_A(t, 1/2) = -\frac{t(t-1)}{(t+1)(t^2+1)} < 0$ for all $q \in [1/2, \infty)$.
+
+\emph{R\'enyi $R_q$.} Expanding $R_q(\frac{1-t}{2}) = \ln 2 - \frac{q}{2}t^2 - \frac{q(3 - q - q^2)}{12}t^4 + O(t^6)$ shows that $R_q^{(4)}(1/2) \ge 15 R_q''(1/2)$ holds if and only if $8q^2 + 8q - 9 \ge 0$, i.e., $q \ge q_R = (\sqrt{22} - 2)/4$. At $q = \infty$, $R_\infty(p) = -\ln(1-p)$ has $R_\infty' > 0$ and $R_\infty'' > 0$ on $(0, 1/2)$. For $q \in [q_R, \infty)$, $\Psi_{R_q}'(s_1(p))/f_A(t, q) = (1 + t^2)/(1 + t^{2q})^{1/q}$ gives
+\[
+  \Phi_R(t, q) = \frac{t\,\partial_t \Psi_{R_q}'}{\Psi_{R_q}'} = \Phi_A(t, q) + \frac{2t^2}{1 + t^2} - \frac{2t^{2q}}{1 + t^{2q}},
+\]
+which is strictly decreasing in $q \ge 1/2$ because both $\partial_q \Phi_A < 0$ and $\partial_q(-2t^{2q}/(1 + t^{2q})) < 0$. Setting $r_R = 1 - q_R \in (0, 1/2)$, at $q = q_R$ we have $\Phi_R(e^u, q_R) = r_R\coth(r_R u) - \frac{1}{2}\coth(\frac{u}{2}) + \frac{1}{2}\tanh u - q_R\tanh(q_R u)$. For $u \in (0, 1]$, the elementary power-series bounds $1 + \frac{x^2}{3} - \frac{x^4}{45} \le x\coth x \le 1 + \frac{x^2}{3}$ and $x - \frac{x^3}{3} < \tanh x < x - \frac{x^3}{3} + \frac{2x^5}{15}$ ($x > 0$) give
+\[
+  u\,\Phi_R(e^u, q_R) < -\frac{8q_R^2 + 8q_R - 9}{12}u^2 + \left(-\frac{119}{720} + \frac{q_R^4}{3}\right)u^4 + \frac{1}{15}u^6 = u^4\!\left(-\frac{119}{720} + \frac{q_R^4}{3} + \frac{1}{15}u^2\right) < 0,
+\]
+as $-\frac{119}{720} + \frac{q_R^4}{3} + \frac{1}{15} < 0$. For $u \ge 1$, strict monotonicity of $x \mapsto x\coth x$ gives $r_R\coth(r_R u) - \frac{1}{2}\coth(\frac{u}{2}) < 0$, while $B(u) = \frac{1}{2}\tanh u - q_R\tanh(q_R u)$ satisfies $B(1) < 0$ and
+\[
+  B'(u) = \frac{q_R^2}{\cosh^2 u}\left(\frac{1}{2q_R^2} - \frac{\cosh^2 u}{\cosh^2(q_R u)}\right) \le \frac{q_R^2}{\cosh^2 u}\left(\frac{1}{2q_R^2} - \frac{\cosh^2 1}{\cosh^2 q_R}\right) < 0.
+\]
+
+\emph{Jensen--Shannon $\Hjs$ and Vincze--Le Cam $\Hvl$.} For $\Hjs$, $\Psi_{\Hjs}'(s_1(p)) = \frac{t}{(t-1)\sqrt{1+t^2}}\ln u(t)$ with $u(t) = \frac{t^2(t^2+3)}{3t^2+1} > 1$ satisfies $\partial_t\Psi_{\Hjs}' = A_{\mathrm{JS}}(t)\ln u(t) + B_{\mathrm{JS}}(t)$ with $A_{\mathrm{JS}}(t) < 0 < B_{\mathrm{JS}}(t)$. Using $\ln u > \frac{2(u-1)}{u+1}$ for $u > 1$, exact rational factorization gives
+\[
+  \frac{2(u(t) - 1)}{u(t) + 1} + \frac{B_{\mathrm{JS}}(t)}{A_{\mathrm{JS}}(t)} = \frac{2t(t - 1)^5(t^2 + 1)(3t^2 + 2t + 3)}{(t + 1)(t^2 + 3)(3t^2 + 1)(t^2 - t + 1)(t^4 + 6t^2 + 1)} > 0,
+\]
+whence $\partial_t\Psi_{\Hjs}' < 0$. For $\Hvl$, setting $y = s_1(p)$ and $u(y) = y(y + 2) = 2\sqrt{p(1-p)} \in (0, 1)$ for $p \in (0, 1/2)$ ($u' > 0$, $u'' = 2 > 0$) gives $\Psi_{\Hvl}(y) = \psi(u(y))$ with $\psi(u) = \frac{8u^2}{3(3 + u^2)}$, $\psi'(u) = \frac{16u}{(3+u^2)^2} > 0$, and $\psi''(u) = \frac{48(1 - u^2)}{(3+u^2)^3} > 0$ on $(0, 1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gaussian}]
+The boundary cases $\rho = 0$ and $|\rho| = 1$ ($U_{\pm 1}g(x) = g(\pm x)$) are immediate. For $0 < |\rho| < 1$, $L^1(\gamma_n)$-density of bounded Lipschitz functions and $L^1$-contractivity of $U_\rho$ reduce~\eqref{eq:gaussian} to $L$-Lipschitz $g \colon \R^n \to [0, 1]$.
+
+For each $M \ge 1$, define $S_M(\varepsilon)_i = M^{-1/2}\sum_{j=1}^M \varepsilon_{i,j}$ and $g_M(\varepsilon) = g(S_M(\varepsilon))$ on $\{-1, 1\}^{nM}$. Conditioned on $\varepsilon$, the variables
+\[
+  W_M(\varepsilon, \varepsilon')_i = M^{-1/2}\sum_{j=1}^M \frac{\varepsilon'_{i,j} - \rho\varepsilon_{i,j}}{\sqrt{1 - \rho^2}}
+\]
+are sums of independent mean-$0$, variance-$1$ summands with uniformly bounded third moments at most $(1 + |\rho|)/\sqrt{1 - \rho^2}$. By the Lindeberg--Wasserstein central limit theorem,
+\[
+  \sup_{\varepsilon \in \{-1, 1\}^{nM}} \bigl|(T_\rho g_M)(\varepsilon) - (U_\rho g)(S_M(\varepsilon))\bigr| \to 0
+  \qquad (M \to \infty).
+\]
+Applying Theorem~\ref{thm:cone}(1) to $g_M$ and letting $M \to \infty$ proves~\eqref{eq:gaussian}.
+
+Finally, suppose $0 < |\rho| < 1$ and $\Psi_H$ is strictly convex. If $g$ is constant almost everywhere, $0 < H(1/2) - H(d)$ holds strictly. Otherwise $U_\rho g \in C^\infty(\R^n; (0, 1))$ is continuous and non-constant on connected $\R^n$, so $s_1(U_\rho g)$ is non-constant; strict Jensen's inequality gives
+\[
+  \E_{\gamma_n}\bigl[H(U_\rho g)\bigr] > \Psi_H\Bigl(\E_{\gamma_n}\bigl[s_1(U_\rho g)\bigr]\Bigr),
+\]
+which together with~\eqref{eq:gaussian} for $H = s_1$ forces strict inequality in~\eqref{eq:gaussian}.
+\end{proof}
+
+\begin{remark}[Structural obstructions]\label{rem:obstructions}
+Elementary direct checks (outside the companion proof verifier, which certifies only the positive proof) explain why the proof must use uniform-hypercube hypercontractivity and a discrete two-point envelope rather than simpler semigroup, Bellman, or balanced-lift reductions.
+
+First, a single $\operatorname{Bernoulli}(1/10)$ bit under its reversible channel at $\rho = 1/10$ exceeds the uniform dictator drop $v(1/10)$ by a ratio of $1.5659 > 1$, ruling out general reversible semigroup arguments. Likewise, any balanced lift $H(x, z) = g(x)u_1(z) + (1 - g(x))u_0(z)$ with $u_0, u_1 \in [0, 1]$ and $\E[H] = 1/2$ at $c = 1/4$ forces $\E[u_0] \ge 1/3$, smoothing the infinite boundary cusp $s_1'(0^+) = +\infty$ to finite slope $s_1'(\E[u_0]) \le s_1'(1/3) < 13/50$. Meanwhile, the finite Riemannian length $\int_0^1 \sqrt{|s_1''(p)|}\,dp \in [3.5085, 3.5092]$ causes two- and three-moment Bellman ODEs to break down via geodesic ramps at small mean ($c \le 0.060$, i.e., $m \ge 0.88$).
+
+Second, at $c = 1/8$, $W_1(\mathrm{AND}_3) = 3/64 = 0.046875 > I(1/8)^2 \approx 0.04238$, and the rescaled Gaussian isoperimetric profile $\lambda_* I(x/\lambda_*)$---where $\lambda_* \in [1.312, 1.313]$ is the unique positive root of $\lambda_* I(1/(2\lambda_*)) = 1/2$---violates the discrete two-point inequality at $(27/250, 1/2)$ by $-6.38 \times 10^{-4}$, motivating the elementary envelope $\Belem$.
 \end{remark}
 
 \section*{Verification and Acknowledgments}
 
-The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. Standalone verification scripts are archived at \url{https://doi.org/10.5281/zenodo.25080909}. The companion \texttt{python-flint} (\texttt{Arb}) archive \texttt{tsallis\_half\_audit\_bundle\_v2.tar.zst} (with SHA-256 digest {\footnotesize\texttt{e8648a39\allowbreak efa58618\allowbreak c3738dd2\allowbreak b0080e4c\allowbreak 698981c1\allowbreak 15c866a0\allowbreak 56adfe48\allowbreak a7813e77}}) certifies every finite inequality continuously over its real domain using only elementary square-root and logarithm arithmetic with zero floating-point grid trust (replayed cleanly in 90.07 seconds, including an independent hypercube check across all 168 monotone four-variable functions and five-variable witnesses); no Lean proof is claimed.
+The language models Gemini 4 Neon and Gemini 4 Carbon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. Standalone verification scripts are archived at \url{https://doi.org/10.5281/zenodo.25080909}.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{ABCJN17}
+V. Anantharam, A. Bogdanov, A. Chakrabarti, T. S. Jayram, and C. Nair, \emph{A conjecture regarding optimality of the dictator function under Hellinger distance}, Information Theory and Applications Workshop (ITA), 2017.
+
+\bibitem{Ari71}
+S. Arimoto, \emph{Information-theoretical considerations on estimation problems}, Information and Control \textbf{19} (1971), no.~3, 181--194.
 
 \bibitem{Bec75}
 W. Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182.
@@ -621,6 +857,9 @@ Z. Chen, A. Gohari, A. Javanmard, H. Lin, V. Mirrokni, C. Nair, and D. P. Woodru
 \bibitem{CK14}
 T. A. Courtade and G. R. Kumar, \emph{Which Boolean functions maximize mutual information on noisy inputs?}, IEEE Trans. Inf. Theory \textbf{60} (2014), no.~8, 4515--4525.
 
+\bibitem{DFR26}
+P. Durcik, M. Fraccaroli, and J. Roos, \emph{A weak Hellinger inequality for noisy Boolean channels}, arXiv:2609.28534, 2026.
+
 \bibitem{FKG71}
 C. M. Fortuin, P. W. Kasteleyn, and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), no.~2, 89--103.
 
@@ -633,11 +872,29 @@ A. Javanmard, V. Mirrokni, and D. P. Woodruff, \emph{A proof of the symmetric $q
 \bibitem{KT26}
 V. K. Ky and T. Tran, \emph{Dictators are most informative}, arXiv:2609.24184, 2026.
 
+\bibitem{LC86}
+L. Le Cam, \emph{Asymptotic Methods in Statistical Decision Theory}, Springer Series in Statistics, Springer-Verlag, New York, 1986.
+
+\bibitem{Lin91}
+J. Lin, \emph{Divergence measures based on the Shannon entropy}, IEEE Trans. Inf. Theory \textbf{37} (1991), no.~1, 145--151.
+
 \bibitem{MB26}
 H. Mahdavifar and A. Beirami, \emph{The most informative bit and beyond: A proof of the Courtade--Kumar conjecture and multibit extensions}, arXiv:2609.26444, 2026.
 
 \bibitem{MOS13}
 E. Mossel, K. Oleszkiewicz, and A. Sen, \emph{On reverse hypercontractivity}, Geom. Funct. Anal. \textbf{23} (2013), no.~3, 1062--1097.
+
+\bibitem{OpenAI26}
+OpenAI, \emph{Hellinger contraction with arbitrary Boolean output bias}, preprint, 2026, doi:10.83295/6ymg-f42p.
+
+\bibitem{Ren61}
+A. R\'enyi, \emph{On measures of entropy and information}, Proc. 4th Berkeley Sympos. Math. Statist. and Prob., Vol.~I, Univ. California Press, Berkeley, CA, 1961, pp.~547--561.
+
+\bibitem{Tsa88}
+C. Tsallis, \emph{Possible generalization of Boltzmann--Gibbs statistics}, J. Stat. Phys. \textbf{52} (1988), no.~1--2, 479--487.
+
+\bibitem{Vin81}
+I. Vincze, \emph{On the concept and measure of information contained in an observation}, Contributions to Probability, Academic Press, New York, 1981, pp.~207--214.
 
 \end{thebibliography}
 

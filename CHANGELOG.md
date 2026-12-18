@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.0.0 — 2026-12-17
+
+Major strengthening and structural collapse of both the manuscript (`RESEARCH_NOTE.pdf`, 21 pages; `OVERVIEW.pdf`, 1 page) and the standalone `python-flint` (`flint.arb`) verification bundle (`tsallis_half_audit_bundle_v4.tar.zst`):
+
+- **Strengthened Main Theorems:** Extended Conjecture 3.11 of `arXiv:2612.11578v1` from Boolean `{0, 1}`-valued functions to all bounded `[0, 1]`-valued functions across every dimension $n \ge 0$ and correlation $\rho \in [-1, 1]$ with exact dictator/anti-dictator equality characterization, generalized to the complete $\mathcal{C}_{s_1}^+$ relative-convexity cone (classifying Tsallis $q \in [1/2, 9/2]$, sharp Arimoto $q \in [1/2, \infty]$, non-concave Rényi $q \in [(\sqrt{22}-2)/4, \infty]$, Jensen–Shannon, and Vincze–Le Cam), added a quantitative Hellinger refinement, and established Gaussian Mehler transfer with strict non-attainment.
+- **100% Self-Contained (Zero 2026 Imports):** Independently proved the high-correlation regime $[9/10, 1)$ and balanced $c = 1/2$ from four classical inequalities (Bonami–Beckner, Borell, Harris–FKG, Bobkov–Chang), eliminating every external 2026 import and Reverse Minkowski.
+- **1-Band / 1-Sheet / 1-Zone / 0-Box Parameter-Plane Collapse:** Collapsed high correlation $[9/10, 1)$ into `1` universal pure-`sqrt` band (`H_univ`), collapsed the upper half into `1` affine-in-$r$ bivariate sheet (`S-0480-fast`, `48` integers over $10^6$), eliminated all `14`/`19` 2D Midband LP boxes (`0` lower-half JSON tables) via a pure-1D `16`-integer Zone B + `0`-leaf 4-term antiderivative $F^*_4$, and reduced all seven supporting algebraic/convexity lemmas to `0` `arb` subdivision leaves.
+- **Speed & Verification:** Clean-room single-core replay cut to **`52.33s`** (`87,085` total `arb` leaves, `7/7` SHA-256 OK, exit code `0`, runtime AST-audited across all `5` Python verifier files / `6,959` LOC); frozen archive `tsallis_half_audit_bundle_v4.tar.zst` (`61,576` B, SHA-256 `cc0cdb7085bbd0fb8a06db5ae83a1373ed5b289a13655a74e3c05fc60ec51da8`).
+
 ## v2.0.0 — 2026-12-11
 
 Complete structural simplification of both the analytic proof (`RESEARCH_NOTE.pdf`, 10 pages; `OVERVIEW.pdf`, 1 page) and the standalone `python-flint` (`flint.arb`) verification bundle (`tsallis_half_audit_bundle_v2.tar.zst`), preserving the exact Theorem 1 and Corollary 2 statements while eliminating all non-elementary functions, numerical quadrature, and influence-split casework:
