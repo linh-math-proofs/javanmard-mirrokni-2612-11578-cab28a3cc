@@ -1,16 +1,45 @@
 cff-version: 1.2.0
-message: "If you cite this work, please use the permanent Zenodo Concept DOI below."
-type: article
+message: "If you use this work or its formalization, please cite it as below."
 title: "Arbitrary-Mean Order-1/2 Tsallis, Symmetric Phi-Entropy, and Courtade-Kumar Stability on the Boolean Cube and Gaussian Space"
+version: "1.0.0"
+type: software
 authors:
-  - family-names: Le
-    given-names: Linh V. H.
+  - given-names: "Linh V. H."
+    family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-    email: vhlinhle@gmail.com
-    affiliation: "Unaffiliated, USA"
-version: "4.0.0"
-date-released: "2026-12-17"
-doi: "10.5281/zenodo.25080909"
-url: "https://doi.org/10.5281/zenodo.25080909"
+abstract: "We resolve the arbitrary-mean order-1/2 Tsallis stability conjecture of Javanmard, Mirrokni, and Woodruff (Conjecture 3.11 of arXiv:2612.11578v1) across bounded functions, symmetric Phi-entropies, and Gaussian space. For all n >= 0, rho in [-1, 1] with d = (1 - |rho|)/2, and g : -1, 1^n -> [0, 1], the entropy b_T(p) = 2(sqrt(p) + sqrt(1 - p) - 1) satisfies b_T(E[g]) - E[b_T(T_rho g)] <= b_T(1/2) - b_T(d), with equality on 0 < |rho| < 1 precisely for dictators and anti-dictators (n >= 1). Every symmetric continuous H with H(0) = 0 strictly increasing and convex in b_T inherits this bound without concavity, classifying Tsallis [1/2, 9/2] (including unbalanced Courtade-Kumar), sharp Arimoto [1/2, ∞], Renyi [(sqrt(22) - 2)/4, ∞], Jensen-Shannon, and Vincze-Le Cam entropies, alongside a quantitative Hellinger refinement and Gaussian Mehler transfer with strict non-attainment. Self-contained from classical hypercontractivity, Harris-FKG, and two-point induction, the proof combines one high-correlation band, one bivariate upper sheet, and a one-dimensional lower half."
+license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/javanmard-mirrokni-2612-11578-cab28a3cc"
-license: Apache-2.0
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25080909"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25080909"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Boolean functions"
+  - "Courtade-Kumar conjecture"
+  - "Tsallis entropy"
+  - "Arimoto entropy"
+  - "Renyi entropy"
+  - "Phi-entropy"
+  - "noise stability"
+  - "hypercontractivity"
+  - "Ornstein-Uhlenbeck semigroup"
+references:
+  - type: article
+    title: "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]"
+    authors:
+      - given-names: "Adel"
+        family-names: "Javanmard"
+      - given-names: "Vahab"
+        family-names: "Mirrokni"
+      - given-names: "David P."
+        family-names: "Woodruff"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.11578"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.11578"

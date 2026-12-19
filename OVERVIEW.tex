@@ -1,11 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,xcolor}
 \usepackage{tikz}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[shortlabels]{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \hypersetup{
   pdftitle={Overview: Arbitrary-Mean Tsallis, Symmetric Phi-Entropy, and Courtade-Kumar Stability},
   pdfauthor={Linh V. H. Le}
@@ -22,16 +21,16 @@
 \begin{document}
 
 {\large\textbf{Arbitrary-Mean Order-$1/2$ Tsallis and Symmetric $\Phi$-Entropy Stability}}\\[1pt]
-Linh V. H. Le \hfill \textit{Overview (Conjecture~3.11 of arXiv:2612.11578v1)}
+Linh V. H. Le \hfill \textit{Overview (Conjecture~3.11 of \href{https://arxiv.org/abs/2612.11578v1}{arXiv:2612.11578v1})}
 \vspace{3pt}\hrule\vspace{4pt}
 
 \textbf{Sharpest claim.} For every $n \ge 0$, $\rho \in [-1, 1]$ ($d = (1-|\rho|)/2$), bounded $g \colon \{-1,1\}^n \to [0,1]$, and symmetric $H \in \calC_{s_1}^+$ (continuous, $H(1-p)=H(p)$, $H(0)=0$, strictly increasing and convex in $s_1(p) = \sqrt{p}+\sqrt{1-p}-1$, \emph{not necessarily concave}),
 \[
   H\bigl(\E[g]\bigr) - \E\bigl[H(T_\rho g)\bigr] \;\le\; H(1/2) - H(d),
 \]
-strictly on $0 < |\rho| < 1$ unless $n \ge 1$ and $g$ is a dictator or anti-dictator. This settles Conjecture~3.11 of Javanmard--Mirrokni--Woodruff (\texttt{arXiv:2612.11578v1}), reproves their balanced $q = 1/2$ and high-$\rho$ theorems from first principles, classifies five families---Tsallis $q \in [1/2, 9/2]$ (Courtade--Kumar at $q=1$), sharp Arimoto $[1/2, \infty]$, R\'enyi $[(\sqrt{22}-2)/4, \infty]$ (including non-concave $q > 2$ and min-entropy), Jensen--Shannon, and Vincze--Le Cam---refines Hellinger stability quantitatively, and transfers to $(\mathbb{R}^n, \gamma_n, U_\rho)$ with strict non-attainment when $H \circ s_1^{-1}$ is strictly convex.
+strictly on $0 < |\rho| < 1$ unless $n \ge 1$ and $g$ is a dictator or anti-dictator. This settles Conjecture~3.11 of Javanmard, Mirrokni, and Woodruff (\href{https://arxiv.org/abs/2612.11578v1}{arXiv:2612.11578v1}), reproves their balanced $q = 1/2$ and high-$\rho$ theorems from first principles, classifies five families---Tsallis $q \in [1/2, 9/2]$ (Courtade--Kumar at $q=1$), sharp Arimoto $[1/2, \infty]$, R\'enyi $[(\sqrt{22}-2)/4, \infty]$ (including non-concave $q > 2$ and min-entropy), Jensen--Shannon, and Vincze--Le Cam---refines Hellinger stability quantitatively, and transfers to $(\mathbb{R}^n, \gamma_n, U_\rho)$ with strict non-attainment when $H \circ s_1^{-1}$ is strictly convex.
 
-\textbf{What blocked prior work.} On $|\rho| \ge 9/10$, holding $\alpha$ constant forced nineteen bands in~\texttt{arXiv:\allowbreak 2612.11578v1} (a single constant-$\alpha$ band fails at $d \ge 0.0063$; affine $\alpha(s)$ with slope $> 0.072$ breaks $s$-concavity). Below $9/10$, unshifted $b_4$-induction stalls near $0.621$, pure 1D continuation fails above $0.484$, biased reversible channels violate the bound, and finite metric length breaks Bellman ODEs.
+\textbf{What blocked prior work.} On $|\rho| \ge 9/10$, holding $\alpha$ constant forced nineteen bands in Javanmard, Mirrokni, and Woodruff (\href{https://arxiv.org/abs/2612.11578v1}{arXiv:2612.11578v1}) (a single constant-$\alpha$ band fails at $d \ge 0.0063$; affine $\alpha(s)$ with slope $> 0.072$ breaks $s$-concavity). Below $9/10$, unshifted $b_4$-induction stalls near $0.621$, pure 1D continuation fails above $0.484$, biased reversible channels violate the bound, and finite metric length breaks Bellman ODEs.
 
 \vspace{-5pt}
 \begin{center}
